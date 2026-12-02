@@ -11,10 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as FocusRouteImport } from './routes/_focus'
 import { Route as ShellRouteImport } from './routes/_shell'
+import { Route as FocusResetPasswordRouteImport } from './routes/_focus/reset-password'
+import { Route as FocusVerifyEmailRouteImport } from './routes/_focus/verify-email'
 import { Route as ShellIndexRouteImport } from './routes/_shell/index'
 import { Route as ShellSettingsRouteImport } from './routes/_shell/settings'
 import { Route as StudyIndexRouteImport } from './routes/study.index'
 import { Route as StudyDeckIdRouteImport } from './routes/study.$deckId'
+import { Route as FocusAuthIndexRouteImport } from './routes/_focus/auth.index'
+import { Route as FocusAuthForgotRouteImport } from './routes/_focus/auth.forgot'
 import { Route as FocusNotesNoteIdRouteImport } from './routes/_focus/notes.$noteId'
 import { Route as ShellDecksIndexRouteImport } from './routes/_shell/decks.index'
 import { Route as FocusDecksDeckIdAddRouteImport } from './routes/_focus/decks.$deckId.add'
@@ -28,6 +32,16 @@ const FocusRoute = FocusRouteImport.update({
 const ShellRoute = ShellRouteImport.update({
   id: '/_shell',
   getParentRoute: () => rootRouteImport,
+} as any)
+const FocusResetPasswordRoute = FocusResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => FocusRoute,
+} as any)
+const FocusVerifyEmailRoute = FocusVerifyEmailRouteImport.update({
+  id: '/verify-email',
+  path: '/verify-email',
+  getParentRoute: () => FocusRoute,
 } as any)
 const ShellIndexRoute = ShellIndexRouteImport.update({
   id: '/',
@@ -48,6 +62,16 @@ const StudyDeckIdRoute = StudyDeckIdRouteImport.update({
   id: '/study/$deckId',
   path: '/study/$deckId',
   getParentRoute: () => rootRouteImport,
+} as any)
+const FocusAuthIndexRoute = FocusAuthIndexRouteImport.update({
+  id: '/auth/',
+  path: '/auth/',
+  getParentRoute: () => FocusRoute,
+} as any)
+const FocusAuthForgotRoute = FocusAuthForgotRouteImport.update({
+  id: '/auth/forgot',
+  path: '/auth/forgot',
+  getParentRoute: () => FocusRoute,
 } as any)
 const FocusNotesNoteIdRoute = FocusNotesNoteIdRouteImport.update({
   id: '/notes/$noteId',
@@ -77,10 +101,14 @@ const ShellDecksDeckIdIndexRoute = ShellDecksDeckIdIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof ShellIndexRoute
+  '/reset-password': typeof FocusResetPasswordRoute
+  '/verify-email': typeof FocusVerifyEmailRoute
   '/settings': typeof ShellSettingsRoute
   '/study/$deckId': typeof StudyDeckIdRoute
   '/study/': typeof StudyIndexRoute
+  '/auth/forgot': typeof FocusAuthForgotRoute
   '/notes/$noteId': typeof FocusNotesNoteIdRoute
+  '/auth/': typeof FocusAuthIndexRoute
   '/decks/': typeof ShellDecksIndexRoute
   '/decks/$deckId/add': typeof FocusDecksDeckIdAddRoute
   '/decks/$deckId/import': typeof FocusDecksDeckIdImportRoute
@@ -88,10 +116,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof ShellIndexRoute
+  '/reset-password': typeof FocusResetPasswordRoute
+  '/verify-email': typeof FocusVerifyEmailRoute
   '/settings': typeof ShellSettingsRoute
   '/study/$deckId': typeof StudyDeckIdRoute
   '/study': typeof StudyIndexRoute
+  '/auth/forgot': typeof FocusAuthForgotRoute
   '/notes/$noteId': typeof FocusNotesNoteIdRoute
+  '/auth': typeof FocusAuthIndexRoute
   '/decks': typeof ShellDecksIndexRoute
   '/decks/$deckId/add': typeof FocusDecksDeckIdAddRoute
   '/decks/$deckId/import': typeof FocusDecksDeckIdImportRoute
@@ -101,11 +133,15 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_focus': typeof FocusRouteWithChildren
   '/_shell': typeof ShellRouteWithChildren
+  '/_focus/reset-password': typeof FocusResetPasswordRoute
+  '/_focus/verify-email': typeof FocusVerifyEmailRoute
   '/_shell/settings': typeof ShellSettingsRoute
   '/study/$deckId': typeof StudyDeckIdRoute
   '/_shell/': typeof ShellIndexRoute
   '/study/': typeof StudyIndexRoute
+  '/_focus/auth/forgot': typeof FocusAuthForgotRoute
   '/_focus/notes/$noteId': typeof FocusNotesNoteIdRoute
+  '/_focus/auth/': typeof FocusAuthIndexRoute
   '/_shell/decks/': typeof ShellDecksIndexRoute
   '/_focus/decks/$deckId/add': typeof FocusDecksDeckIdAddRoute
   '/_focus/decks/$deckId/import': typeof FocusDecksDeckIdImportRoute
@@ -115,10 +151,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/reset-password'
+    | '/verify-email'
     | '/settings'
     | '/study/$deckId'
     | '/study/'
+    | '/auth/forgot'
     | '/notes/$noteId'
+    | '/auth/'
     | '/decks/'
     | '/decks/$deckId/add'
     | '/decks/$deckId/import'
@@ -126,10 +166,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/reset-password'
+    | '/verify-email'
     | '/settings'
     | '/study/$deckId'
     | '/study'
+    | '/auth/forgot'
     | '/notes/$noteId'
+    | '/auth'
     | '/decks'
     | '/decks/$deckId/add'
     | '/decks/$deckId/import'
@@ -138,11 +182,15 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_focus'
     | '/_shell'
+    | '/_focus/reset-password'
+    | '/_focus/verify-email'
     | '/_shell/settings'
     | '/study/$deckId'
     | '/_shell/'
     | '/study/'
+    | '/_focus/auth/forgot'
     | '/_focus/notes/$noteId'
+    | '/_focus/auth/'
     | '/_shell/decks/'
     | '/_focus/decks/$deckId/add'
     | '/_focus/decks/$deckId/import'
@@ -172,6 +220,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_focus/reset-password': {
+      id: '/_focus/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof FocusResetPasswordRouteImport
+      parentRoute: typeof FocusRoute
+    }
+    '/_focus/verify-email': {
+      id: '/_focus/verify-email'
+      path: '/verify-email'
+      fullPath: '/verify-email'
+      preLoaderRoute: typeof FocusVerifyEmailRouteImport
+      parentRoute: typeof FocusRoute
+    }
     '/_shell/': {
       id: '/_shell/'
       path: '/'
@@ -199,6 +261,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/study/$deckId'
       preLoaderRoute: typeof StudyDeckIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_focus/auth/': {
+      id: '/_focus/auth/'
+      path: '/auth'
+      fullPath: '/auth/'
+      preLoaderRoute: typeof FocusAuthIndexRouteImport
+      parentRoute: typeof FocusRoute
+    }
+    '/_focus/auth/forgot': {
+      id: '/_focus/auth/forgot'
+      path: '/auth/forgot'
+      fullPath: '/auth/forgot'
+      preLoaderRoute: typeof FocusAuthForgotRouteImport
+      parentRoute: typeof FocusRoute
     }
     '/_focus/notes/$noteId': {
       id: '/_focus/notes/$noteId'
@@ -239,13 +315,21 @@ declare module '@tanstack/react-router' {
 }
 
 interface FocusRouteChildren {
+  FocusResetPasswordRoute: typeof FocusResetPasswordRoute
+  FocusVerifyEmailRoute: typeof FocusVerifyEmailRoute
+  FocusAuthForgotRoute: typeof FocusAuthForgotRoute
   FocusNotesNoteIdRoute: typeof FocusNotesNoteIdRoute
+  FocusAuthIndexRoute: typeof FocusAuthIndexRoute
   FocusDecksDeckIdAddRoute: typeof FocusDecksDeckIdAddRoute
   FocusDecksDeckIdImportRoute: typeof FocusDecksDeckIdImportRoute
 }
 
 const FocusRouteChildren: FocusRouteChildren = {
+  FocusResetPasswordRoute: FocusResetPasswordRoute,
+  FocusVerifyEmailRoute: FocusVerifyEmailRoute,
+  FocusAuthForgotRoute: FocusAuthForgotRoute,
   FocusNotesNoteIdRoute: FocusNotesNoteIdRoute,
+  FocusAuthIndexRoute: FocusAuthIndexRoute,
   FocusDecksDeckIdAddRoute: FocusDecksDeckIdAddRoute,
   FocusDecksDeckIdImportRoute: FocusDecksDeckIdImportRoute,
 }

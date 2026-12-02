@@ -5,6 +5,7 @@ import { ModePicker, PalettePicker } from "@/features/switch-theme";
 import { StudySettingsForm } from "@/features/update-study-settings";
 import { PageContent } from "@/shared/ui/page-content";
 import { TopBar } from "@/shared/ui/top-bar";
+import { AccountSection } from "./account-section";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -22,6 +23,9 @@ export function SettingsPage() {
     <>
       <TopBar title={t("settings.title")} />
       <PageContent className="grid gap-6">
+        <Section title={t("account.title")}>
+          <AccountSection />
+        </Section>
         <Section title={t("settings.study")}>
           <StudySettingsForm />
         </Section>
