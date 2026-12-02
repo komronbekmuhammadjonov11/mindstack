@@ -5,9 +5,11 @@ import {
   Check,
   Download,
   Dumbbell,
+  ListChecks,
   MoreVertical,
   Pencil,
   Plus,
+  Puzzle,
   Settings2,
   Trash2,
   Upload,
@@ -229,6 +231,30 @@ export function DeckPage({ deckId }: { deckId: string }) {
             <Dumbbell />
             {t("customStudy.title")}
           </button>
+          <div className="-mt-2 grid grid-cols-2 gap-2">
+            <Link
+              to="/test/$deckId"
+              params={{ deckId }}
+              className={buttonVariants({
+                variant: "ghost",
+                className: "h-11 rounded-full text-muted-foreground",
+              })}
+            >
+              <ListChecks />
+              {t("game.test")}
+            </Link>
+            <Link
+              to="/match/$deckId"
+              params={{ deckId }}
+              className={buttonVariants({
+                variant: "ghost",
+                className: "h-11 rounded-full text-muted-foreground",
+              })}
+            >
+              <Puzzle />
+              {t("game.match")}
+            </Link>
+          </div>
         </section>
 
         {children.length > 0 && (

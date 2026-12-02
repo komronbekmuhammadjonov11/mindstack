@@ -469,5 +469,20 @@
         "text": "Element symbols and names with atomic numbers. For school chemistry."
       }
     }
+  },
+  "game": {
+    "test": "Test",
+    "match": "Match",
+    "testDone": "Test complete",
+    "matchDone": "All pairs found",
+    "matchHint": "Tap a question and its answer",
+    "notEnough_one": "You need at least {{count}} card to play",
+    "notEnough_other": "You need at least {{count}} cards to play",
+    "next": "Next",
+    "correct": "Correct",
+    "time": "Time",
+    "mistakes": "Mistakes",
+    "playAgain": "Play again",
+    "backToDeck": "Back to deck"
   }
 }

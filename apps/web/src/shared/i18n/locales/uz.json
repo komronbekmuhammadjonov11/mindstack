@@ -469,5 +469,20 @@
         "text": "Element belgisi va nomi, atom raqami bilan. Maktab kimyosi uchun."
       }
     }
+  },
+  "game": {
+    "test": "Test",
+    "match": "Juftlash",
+    "testDone": "Test tugadi",
+    "matchDone": "Barcha juftlar topildi",
+    "matchHint": "Savolni va uning javobini bosing",
+    "notEnough_one": "O'ynash uchun kamida {{count}} ta karta kerak",
+    "notEnough_other": "O'ynash uchun kamida {{count}} ta karta kerak",
+    "next": "Keyingisi",
+    "correct": "To'g'ri",
+    "time": "Vaqt",
+    "mistakes": "Xatolar",
+    "playAgain": "Yana o'ynash",
+    "backToDeck": "Deckka qaytish"
   }
 }

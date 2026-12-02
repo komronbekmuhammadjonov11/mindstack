@@ -18,8 +18,10 @@ import { Route as ShellIndexRouteImport } from './routes/_shell/index'
 import { Route as ShellBrowseRouteImport } from './routes/_shell/browse'
 import { Route as ShellSettingsRouteImport } from './routes/_shell/settings'
 import { Route as ShellStatsRouteImport } from './routes/_shell/stats'
+import { Route as MatchDeckIdRouteImport } from './routes/match.$deckId'
 import { Route as StudyIndexRouteImport } from './routes/study.index'
 import { Route as StudyDeckIdRouteImport } from './routes/study.$deckId'
+import { Route as TestDeckIdRouteImport } from './routes/test.$deckId'
 import { Route as FocusAuthIndexRouteImport } from './routes/_focus/auth.index'
 import { Route as FocusAuthForgotRouteImport } from './routes/_focus/auth.forgot'
 import { Route as FocusImportAnkiRouteImport } from './routes/_focus/import.anki'
@@ -72,6 +74,11 @@ const ShellStatsRoute = ShellStatsRouteImport.update({
   path: '/stats',
   getParentRoute: () => ShellRoute,
 } as any)
+const MatchDeckIdRoute = MatchDeckIdRouteImport.update({
+  id: '/match/$deckId',
+  path: '/match/$deckId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudyIndexRoute = StudyIndexRouteImport.update({
   id: '/study/',
   path: '/study/',
@@ -80,6 +87,11 @@ const StudyIndexRoute = StudyIndexRouteImport.update({
 const StudyDeckIdRoute = StudyDeckIdRouteImport.update({
   id: '/study/$deckId',
   path: '/study/$deckId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestDeckIdRoute = TestDeckIdRouteImport.update({
+  id: '/test/$deckId',
+  path: '/test/$deckId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FocusAuthIndexRoute = FocusAuthIndexRouteImport.update({
@@ -131,7 +143,9 @@ export interface FileRoutesByFullPath {
   '/browse': typeof ShellBrowseRoute
   '/settings': typeof ShellSettingsRoute
   '/stats': typeof ShellStatsRoute
+  '/match/$deckId': typeof MatchDeckIdRoute
   '/study/$deckId': typeof StudyDeckIdRoute
+  '/test/$deckId': typeof TestDeckIdRoute
   '/study/': typeof StudyIndexRoute
   '/auth/forgot': typeof FocusAuthForgotRoute
   '/import/anki': typeof FocusImportAnkiRoute
@@ -150,7 +164,9 @@ export interface FileRoutesByTo {
   '/browse': typeof ShellBrowseRoute
   '/settings': typeof ShellSettingsRoute
   '/stats': typeof ShellStatsRoute
+  '/match/$deckId': typeof MatchDeckIdRoute
   '/study/$deckId': typeof StudyDeckIdRoute
+  '/test/$deckId': typeof TestDeckIdRoute
   '/study': typeof StudyIndexRoute
   '/auth/forgot': typeof FocusAuthForgotRoute
   '/import/anki': typeof FocusImportAnkiRoute
@@ -171,7 +187,9 @@ export interface FileRoutesById {
   '/_shell/browse': typeof ShellBrowseRoute
   '/_shell/settings': typeof ShellSettingsRoute
   '/_shell/stats': typeof ShellStatsRoute
+  '/match/$deckId': typeof MatchDeckIdRoute
   '/study/$deckId': typeof StudyDeckIdRoute
+  '/test/$deckId': typeof TestDeckIdRoute
   '/_shell/': typeof ShellIndexRoute
   '/study/': typeof StudyIndexRoute
   '/_focus/auth/forgot': typeof FocusAuthForgotRoute
@@ -193,7 +211,9 @@ export interface FileRouteTypes {
     | '/browse'
     | '/settings'
     | '/stats'
+    | '/match/$deckId'
     | '/study/$deckId'
+    | '/test/$deckId'
     | '/study/'
     | '/auth/forgot'
     | '/import/anki'
@@ -212,7 +232,9 @@ export interface FileRouteTypes {
     | '/browse'
     | '/settings'
     | '/stats'
+    | '/match/$deckId'
     | '/study/$deckId'
+    | '/test/$deckId'
     | '/study'
     | '/auth/forgot'
     | '/import/anki'
@@ -232,7 +254,9 @@ export interface FileRouteTypes {
     | '/_shell/browse'
     | '/_shell/settings'
     | '/_shell/stats'
+    | '/match/$deckId'
     | '/study/$deckId'
+    | '/test/$deckId'
     | '/_shell/'
     | '/study/'
     | '/_focus/auth/forgot'
@@ -248,7 +272,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   FocusRoute: typeof FocusRouteWithChildren
   ShellRoute: typeof ShellRouteWithChildren
+  MatchDeckIdRoute: typeof MatchDeckIdRoute
   StudyDeckIdRoute: typeof StudyDeckIdRoute
+  TestDeckIdRoute: typeof TestDeckIdRoute
   StudyIndexRoute: typeof StudyIndexRoute
 }
 
@@ -317,6 +343,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellStatsRouteImport
       parentRoute: typeof ShellRoute
     }
+    '/match/$deckId': {
+      id: '/match/$deckId'
+      path: '/match/$deckId'
+      fullPath: '/match/$deckId'
+      preLoaderRoute: typeof MatchDeckIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/study/': {
       id: '/study/'
       path: '/study'
@@ -329,6 +362,13 @@ declare module '@tanstack/react-router' {
       path: '/study/$deckId'
       fullPath: '/study/$deckId'
       preLoaderRoute: typeof StudyDeckIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/test/$deckId': {
+      id: '/test/$deckId'
+      path: '/test/$deckId'
+      fullPath: '/test/$deckId'
+      preLoaderRoute: typeof TestDeckIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_focus/auth/': {
@@ -439,7 +479,9 @@ const ShellRouteWithChildren = ShellRoute._addFileChildren(ShellRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   FocusRoute: FocusRouteWithChildren,
   ShellRoute: ShellRouteWithChildren,
+  MatchDeckIdRoute: MatchDeckIdRoute,
   StudyDeckIdRoute: StudyDeckIdRoute,
+  TestDeckIdRoute: TestDeckIdRoute,
   StudyIndexRoute: StudyIndexRoute,
 }
 export const routeTree = rootRouteImport
