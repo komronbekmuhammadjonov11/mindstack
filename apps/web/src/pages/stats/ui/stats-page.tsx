@@ -5,10 +5,10 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useStreak } from "@/entities/card";
 import { useNow } from "@/shared/lib/use-now";
-import { CalendarHeatmap } from "@/shared/ui/charts/calendar-heatmap";
-import { ColumnChart } from "@/shared/ui/charts/column-chart";
-import { SegmentedBar } from "@/shared/ui/charts/segmented-bar";
+import { CalendarHeatmap } from "@/shared/ui/calendar-heatmap";
+import { ColumnChart } from "@/shared/ui/column-chart";
 import { PageContent } from "@/shared/ui/page-content";
+import { SegmentedBar } from "@/shared/ui/segmented-bar";
 import { TopBar, topBarIconClass } from "@/shared/ui/top-bar";
 import { useStats } from "../model/use-stats";
 
