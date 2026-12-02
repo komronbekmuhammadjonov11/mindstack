@@ -1,11 +1,15 @@
 import {
   AuthErrorCode,
+  type AuthProviders,
   type AuthResponse,
   type AuthUser,
   forgotPasswordInputSchema,
+  googleLoginInputSchema,
   loginInputSchema,
   registerInputSchema,
   resetPasswordInputSchema,
+  type TelegramLoginInput,
+  telegramLoginInputSchema,
   verifyEmailInputSchema,
 } from "@flashcard/shared";
 import {
@@ -27,6 +31,7 @@ import { ENV } from "../../config/config-module.js";
 import type { Env } from "../../config/env.js";
 import { AuthGuard, CurrentAuth } from "./auth-guard.js";
 import { AuthService, type SignedIn } from "./auth-service.js";
+import { ProviderAuthService } from "./provider-auth-service.js";
 import { clearRefreshCookie, readRefreshCookie, setRefreshCookie } from "./refresh-cookie.js";
 import { requestLocale, userAgent } from "./request-context.js";
 import { type AccessClaims } from "./token-service.js";
@@ -38,6 +43,7 @@ import { type AccessClaims } from "./token-service.js";
 export class AuthController {
   constructor(
     private readonly auth: AuthService,
+    private readonly providers: ProviderAuthService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -66,6 +72,35 @@ export class AuthController {
     @Res({ passthrough: true }) reply: FastifyReply,
   ): Promise<AuthResponse> {
     return this.respond(await this.auth.login(body, { userAgent: userAgent(request) }), reply);
+  }
+
+  /** Which optional sign-in buttons the client should show. */
+  @Get("providers")
+  listProviders(): Promise<AuthProviders> {
+    return this.providers.providers();
+  }
+
+  @Post("google")
+  @HttpCode(200)
+  async google(
+    @Body(new ZodPipe(googleLoginInputSchema)) body: { credential: string },
+    @Req() request: FastifyRequest,
+    @Res({ passthrough: true }) reply: FastifyReply,
+  ): Promise<AuthResponse> {
+    return this.respond(
+      await this.providers.signInWithGoogle(body.credential, userAgent(request)),
+      reply,
+    );
+  }
+
+  @Post("telegram")
+  @HttpCode(200)
+  async telegram(
+    @Body(new ZodPipe(telegramLoginInputSchema)) body: TelegramLoginInput,
+    @Req() request: FastifyRequest,
+    @Res({ passthrough: true }) reply: FastifyReply,
+  ): Promise<AuthResponse> {
+    return this.respond(await this.providers.signInWithTelegram(body, userAgent(request)), reply);
   }
 
   /** Called by the client on start-up and whenever the access token has expired. */

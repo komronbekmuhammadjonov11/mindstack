@@ -76,3 +76,9 @@ export const AuthErrorCode = {
   TooManyRequests: "too_many_requests",
 } as const;
 export type AuthErrorCode = (typeof AuthErrorCode)[keyof typeof AuthErrorCode];
+
+/** Which optional sign-in methods the server has set up, and what the client needs to show them. */
+export interface AuthProviders {
+  googleClientId: string | null;
+  telegramBotUsername: string | null;
+}
