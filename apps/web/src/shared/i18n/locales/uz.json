@@ -263,5 +263,18 @@
     "syncedAt": "Sinxronlandi: {{time}}",
     "notYet": "Hali sinxronlanmagan",
     "now": "Hozir sinxronlash"
+  },
+  "data": {
+    "title": "Ma'lumotlar",
+    "export": "Ma'lumotlarni yuklab olish",
+    "exportText": "Barcha decklar, kartalar, rasmlar va takrorlash tarixi bitta JSON faylga saqlanadi.",
+    "exportError": "Faylni tayyorlab bo'lmadi. Qayta urinib ko'ring.",
+    "deleteAccount": "Hisobni o'chirish",
+    "deleteTitle": "Hisobni o'chirasizmi?",
+    "deleteText": "Hisobingiz, barcha kartalar, rasmlar va takrorlash tarixi serverdan va shu qurilmadan o'chiriladi.",
+    "deleteWarning": "Buni qaytarib bo'lmaydi. Kerak bo'lsa, avval ma'lumotlaringizni yuklab oling.",
+    "deleteConfirm": "Ha, hisobni o'chirish",
+    "cancel": "Bekor qilish",
+    "accountDeleted": "Hisobingiz o'chirildi"
   }
 }

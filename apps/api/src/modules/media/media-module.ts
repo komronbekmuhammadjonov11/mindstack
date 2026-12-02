@@ -7,5 +7,6 @@ import { StorageService } from "./storage-service.js";
   imports: [AuthModule],
   controllers: [MediaController],
   providers: [StorageService],
+  exports: [StorageService],
 })
 export class MediaModule {}

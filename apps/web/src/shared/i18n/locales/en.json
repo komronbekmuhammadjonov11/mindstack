@@ -263,5 +263,18 @@
     "syncedAt": "Synced {{time}}",
     "notYet": "Not synced yet",
     "now": "Sync now"
+  },
+  "data": {
+    "title": "Data",
+    "export": "Download my data",
+    "exportText": "All decks, cards, images and review history are saved to a single JSON file.",
+    "exportError": "Couldn't prepare the file. Please try again.",
+    "deleteAccount": "Delete account",
+    "deleteTitle": "Delete your account?",
+    "deleteText": "Your account, all cards, images and review history will be deleted from the server and from this device.",
+    "deleteWarning": "This can't be undone. If you need them, download your data first.",
+    "deleteConfirm": "Yes, delete my account",
+    "cancel": "Cancel",
+    "accountDeleted": "Your account was deleted"
   }
 }

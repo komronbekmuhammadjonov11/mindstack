@@ -2,6 +2,7 @@ import { Module } from "@nestjs/common";
 import { ThrottlerModule } from "@nestjs/throttler";
 import { ConfigModule } from "./config/config-module.js";
 import { DatabaseModule } from "./database/database-module.js";
+import { AccountModule } from "./modules/account/account-module.js";
 import { AuthModule } from "./modules/auth/auth-module.js";
 import { HealthModule } from "./modules/health/health-module.js";
 import { MailModule } from "./modules/mail/mail-module.js";
@@ -20,6 +21,7 @@ import { SyncModule } from "./modules/sync/sync-module.js";
     AuthModule,
     SyncModule,
     MediaModule,
+    AccountModule,
   ],
 })
 export class AppModule {}

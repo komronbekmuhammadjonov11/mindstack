@@ -6,6 +6,7 @@ import { StudySettingsForm } from "@/features/update-study-settings";
 import { PageContent } from "@/shared/ui/page-content";
 import { TopBar } from "@/shared/ui/top-bar";
 import { AccountSection } from "./account-section";
+import { DataSection } from "./data-section";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -41,6 +42,9 @@ export function SettingsPage() {
         </Section>
         <Section title={t("settings.language")}>
           <LanguagePicker />
+        </Section>
+        <Section title={t("data.title")}>
+          <DataSection />
         </Section>
       </PageContent>
     </>
