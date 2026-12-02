@@ -435,5 +435,39 @@
     "signOutOthers": "Sign out of all other devices",
     "signedOut": "Device signed out",
     "note": "A signed-out device loses access completely within 15 minutes."
+  },
+  "starterDecks": {
+    "entry": "Ready-made decks",
+    "title": "Ready-made decks",
+    "description": "Add one to your collection with a tap. You can edit the cards however you like afterwards.",
+    "add": "Add",
+    "added": "Deck added",
+    "open": "Open deck",
+    "items": {
+      "englishWords": {
+        "title": "English: everyday words",
+        "text": "The most common English words with translations."
+      },
+      "irregularVerbs": {
+        "title": "English: irregular verbs",
+        "text": "Common irregular verbs with their past and past participle forms."
+      },
+      "russianWords": {
+        "title": "Russian: everyday words",
+        "text": "Russian words and phrases with Uzbek translations."
+      },
+      "uzbekWords": {
+        "title": "Uzbek: everyday words",
+        "text": "Uzbek words and phrases with English translations. For anyone starting to learn Uzbek."
+      },
+      "worldCapitals": {
+        "title": "World capitals",
+        "text": "50 countries and their capitals, from Central Asia to Latin America."
+      },
+      "chemicalElements": {
+        "title": "Chemical elements",
+        "text": "Element symbols and names with atomic numbers. For school chemistry."
+      }
+    }
   }
 }

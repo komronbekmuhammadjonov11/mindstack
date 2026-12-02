@@ -435,5 +435,39 @@
     "signOutOthers": "Boshqa barcha qurilmalardan chiqish",
     "signedOut": "Qurilma hisobdan chiqarildi",
     "note": "Chiqarilgan qurilma 15 daqiqa ichida ulanishni to'liq yo'qotadi."
+  },
+  "starterDecks": {
+    "entry": "Tayyor decklar",
+    "title": "Tayyor decklar",
+    "description": "Bir bosishda o'z kolleksiyangizga qo'shing. Keyin kartalarni xohlagancha tahrirlashingiz mumkin.",
+    "add": "Qo'shish",
+    "added": "Deck qo'shildi",
+    "open": "Deckni ochish",
+    "items": {
+      "englishWords": {
+        "title": "Ingliz tili: kundalik so'zlar",
+        "text": "Eng ko'p ishlatiladigan so'zlar o'zbekcha tarjimasi bilan. Ingliz tilini boshlovchilar uchun."
+      },
+      "irregularVerbs": {
+        "title": "Ingliz tili: noto'g'ri fe'llar",
+        "text": "Asosiy noto'g'ri fe'llarning o'tgan zamon va III shakli, tarjimasi bilan."
+      },
+      "russianWords": {
+        "title": "Rus tili: kundalik so'zlar",
+        "text": "Ruscha so'z va iboralar o'zbekcha tarjimasi bilan."
+      },
+      "uzbekWords": {
+        "title": "O'zbek tili: kundalik so'zlar",
+        "text": "O'zbekcha so'z va iboralar."
+      },
+      "worldCapitals": {
+        "title": "Dunyo poytaxtlari",
+        "text": "50 ta davlat va ularning poytaxtlari: Markaziy Osiyodan Lotin Amerikasigacha."
+      },
+      "chemicalElements": {
+        "title": "Kimyoviy elementlar",
+        "text": "Element belgisi va nomi, atom raqami bilan. Maktab kimyosi uchun."
+      }
+    }
   }
 }

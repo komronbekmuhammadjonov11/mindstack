@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { FileArchive, Layers, Plus, Search } from "lucide-react";
+import { FileArchive, Layers, Library, Plus, Search } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDecks } from "@/entities/deck";
@@ -76,16 +76,28 @@ export function DecksPage() {
         {decks && decks.length > 0 && <DeckOverview />}
 
         {decks && (
-          <Link
-            to="/import/anki"
-            className={buttonVariants({
-              variant: "ghost",
-              className: "mt-4 h-11 w-full rounded-full text-muted-foreground",
-            })}
-          >
-            <FileArchive />
-            {t("ankiImport.entry")}
-          </Link>
+          <div className="mt-4 grid gap-1">
+            <Link
+              to="/library"
+              className={buttonVariants({
+                variant: "ghost",
+                className: "h-11 w-full rounded-full text-muted-foreground",
+              })}
+            >
+              <Library />
+              {t("starterDecks.entry")}
+            </Link>
+            <Link
+              to="/import/anki"
+              className={buttonVariants({
+                variant: "ghost",
+                className: "h-11 w-full rounded-full text-muted-foreground",
+              })}
+            >
+              <FileArchive />
+              {t("ankiImport.entry")}
+            </Link>
+          </div>
         )}
       </PageContent>
 

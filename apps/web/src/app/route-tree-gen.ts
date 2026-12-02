@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as FocusRouteImport } from './routes/_focus'
 import { Route as ShellRouteImport } from './routes/_shell'
+import { Route as FocusLibraryRouteImport } from './routes/_focus/library'
 import { Route as FocusResetPasswordRouteImport } from './routes/_focus/reset-password'
 import { Route as FocusVerifyEmailRouteImport } from './routes/_focus/verify-email'
 import { Route as ShellIndexRouteImport } from './routes/_shell/index'
@@ -35,6 +36,11 @@ const FocusRoute = FocusRouteImport.update({
 const ShellRoute = ShellRouteImport.update({
   id: '/_shell',
   getParentRoute: () => rootRouteImport,
+} as any)
+const FocusLibraryRoute = FocusLibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => FocusRoute,
 } as any)
 const FocusResetPasswordRoute = FocusResetPasswordRouteImport.update({
   id: '/reset-password',
@@ -119,6 +125,7 @@ const ShellDecksDeckIdIndexRoute = ShellDecksDeckIdIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof ShellIndexRoute
+  '/library': typeof FocusLibraryRoute
   '/reset-password': typeof FocusResetPasswordRoute
   '/verify-email': typeof FocusVerifyEmailRoute
   '/browse': typeof ShellBrowseRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof ShellIndexRoute
+  '/library': typeof FocusLibraryRoute
   '/reset-password': typeof FocusResetPasswordRoute
   '/verify-email': typeof FocusVerifyEmailRoute
   '/browse': typeof ShellBrowseRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_focus': typeof FocusRouteWithChildren
   '/_shell': typeof ShellRouteWithChildren
+  '/_focus/library': typeof FocusLibraryRoute
   '/_focus/reset-password': typeof FocusResetPasswordRoute
   '/_focus/verify-email': typeof FocusVerifyEmailRoute
   '/_shell/browse': typeof ShellBrowseRoute
@@ -178,6 +187,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/library'
     | '/reset-password'
     | '/verify-email'
     | '/browse'
@@ -196,6 +206,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/library'
     | '/reset-password'
     | '/verify-email'
     | '/browse'
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_focus'
     | '/_shell'
+    | '/_focus/library'
     | '/_focus/reset-password'
     | '/_focus/verify-email'
     | '/_shell/browse'
@@ -255,6 +267,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof ShellRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_focus/library': {
+      id: '/_focus/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof FocusLibraryRouteImport
+      parentRoute: typeof FocusRoute
     }
     '/_focus/reset-password': {
       id: '/_focus/reset-password'
@@ -372,6 +391,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface FocusRouteChildren {
+  FocusLibraryRoute: typeof FocusLibraryRoute
   FocusResetPasswordRoute: typeof FocusResetPasswordRoute
   FocusVerifyEmailRoute: typeof FocusVerifyEmailRoute
   FocusAuthForgotRoute: typeof FocusAuthForgotRoute
@@ -383,6 +403,7 @@ interface FocusRouteChildren {
 }
 
 const FocusRouteChildren: FocusRouteChildren = {
+  FocusLibraryRoute: FocusLibraryRoute,
   FocusResetPasswordRoute: FocusResetPasswordRoute,
   FocusVerifyEmailRoute: FocusVerifyEmailRoute,
   FocusAuthForgotRoute: FocusAuthForgotRoute,
