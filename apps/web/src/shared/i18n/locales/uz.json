@@ -276,5 +276,29 @@
     "deleteConfirm": "Ha, hisobni o'chirish",
     "cancel": "Bekor qilish",
     "accountDeleted": "Hisobingiz o'chirildi"
+  },
+  "stats": {
+    "title": "Statistika",
+    "streak": "Ketma-ket",
+    "days_one": "{{count}} kun",
+    "days_other": "{{count}} kun",
+    "today": "Bugun",
+    "retention": "Eslab qolish (30 kun)",
+    "allTime": "Jami takrorlar",
+    "cards_one": "{{count}} ta karta",
+    "cards_other": "{{count}} ta karta",
+    "activity": "Faollik",
+    "less": "Kam",
+    "more": "Ko'p",
+    "yearSummary_one": "Bir yilda {{count}} ta takror, {{days}} kun faol",
+    "yearSummary_other": "Bir yilda {{count}} ta takror, {{days}} kun faol",
+    "last30": "Oxirgi 30 kun",
+    "last30Summary_one": "{{count}} ta takror · bugun {{minutes}} daqiqa",
+    "last30Summary_other": "{{count}} ta takror · bugun {{minutes}} daqiqa",
+    "next30": "Keyingi 30 kun",
+    "next30Summary_one": "Ertaga {{count}} ta karta",
+    "next30Summary_other": "Ertaga {{count}} ta karta",
+    "todayShort": "Bugun",
+    "cardStates": "Kartalar holati"
   }
 }

@@ -276,5 +276,29 @@
     "deleteConfirm": "Yes, delete my account",
     "cancel": "Cancel",
     "accountDeleted": "Your account was deleted"
+  },
+  "stats": {
+    "title": "Statistics",
+    "streak": "Streak",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "today": "Today",
+    "retention": "Retention (30 days)",
+    "allTime": "All-time reviews",
+    "cards_one": "{{count}} card",
+    "cards_other": "{{count}} cards",
+    "activity": "Activity",
+    "less": "Less",
+    "more": "More",
+    "yearSummary_one": "{{count}} review in a year, {{days}} active days",
+    "yearSummary_other": "{{count}} reviews in a year, {{days}} active days",
+    "last30": "Last 30 days",
+    "last30Summary_one": "{{count}} review · {{minutes}} min today",
+    "last30Summary_other": "{{count}} reviews · {{minutes}} min today",
+    "next30": "Next 30 days",
+    "next30Summary_one": "{{count}} card due tomorrow",
+    "next30Summary_other": "{{count}} cards due tomorrow",
+    "todayShort": "Today",
+    "cardStates": "Card states"
   }
 }

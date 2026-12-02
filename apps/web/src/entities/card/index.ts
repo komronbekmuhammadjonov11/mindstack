@@ -1,4 +1,10 @@
-export { listCardsOfDecks, listCardsOfNote } from "./api/card-repository";
+export {
+  countReviewLogs,
+  listCardsOfDecks,
+  listCardsOfNote,
+  listLiveCards,
+  listReviewLogsSince,
+} from "./api/card-repository";
 export { loadStudyData, type StudyData } from "./api/study-data";
 export { type CardSides, cardSides } from "./lib/card-sides";
 export { type CardTotals, cardTotals } from "./lib/card-stats";

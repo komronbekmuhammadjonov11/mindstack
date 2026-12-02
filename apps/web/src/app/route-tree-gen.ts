@@ -15,6 +15,7 @@ import { Route as FocusResetPasswordRouteImport } from './routes/_focus/reset-pa
 import { Route as FocusVerifyEmailRouteImport } from './routes/_focus/verify-email'
 import { Route as ShellIndexRouteImport } from './routes/_shell/index'
 import { Route as ShellSettingsRouteImport } from './routes/_shell/settings'
+import { Route as ShellStatsRouteImport } from './routes/_shell/stats'
 import { Route as StudyIndexRouteImport } from './routes/study.index'
 import { Route as StudyDeckIdRouteImport } from './routes/study.$deckId'
 import { Route as FocusAuthIndexRouteImport } from './routes/_focus/auth.index'
@@ -51,6 +52,11 @@ const ShellIndexRoute = ShellIndexRouteImport.update({
 const ShellSettingsRoute = ShellSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellStatsRoute = ShellStatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
   getParentRoute: () => ShellRoute,
 } as any)
 const StudyIndexRoute = StudyIndexRouteImport.update({
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof FocusResetPasswordRoute
   '/verify-email': typeof FocusVerifyEmailRoute
   '/settings': typeof ShellSettingsRoute
+  '/stats': typeof ShellStatsRoute
   '/study/$deckId': typeof StudyDeckIdRoute
   '/study/': typeof StudyIndexRoute
   '/auth/forgot': typeof FocusAuthForgotRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof FocusResetPasswordRoute
   '/verify-email': typeof FocusVerifyEmailRoute
   '/settings': typeof ShellSettingsRoute
+  '/stats': typeof ShellStatsRoute
   '/study/$deckId': typeof StudyDeckIdRoute
   '/study': typeof StudyIndexRoute
   '/auth/forgot': typeof FocusAuthForgotRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   '/_focus/reset-password': typeof FocusResetPasswordRoute
   '/_focus/verify-email': typeof FocusVerifyEmailRoute
   '/_shell/settings': typeof ShellSettingsRoute
+  '/_shell/stats': typeof ShellStatsRoute
   '/study/$deckId': typeof StudyDeckIdRoute
   '/_shell/': typeof ShellIndexRoute
   '/study/': typeof StudyIndexRoute
@@ -154,6 +163,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/verify-email'
     | '/settings'
+    | '/stats'
     | '/study/$deckId'
     | '/study/'
     | '/auth/forgot'
@@ -169,6 +179,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/verify-email'
     | '/settings'
+    | '/stats'
     | '/study/$deckId'
     | '/study'
     | '/auth/forgot'
@@ -185,6 +196,7 @@ export interface FileRouteTypes {
     | '/_focus/reset-password'
     | '/_focus/verify-email'
     | '/_shell/settings'
+    | '/_shell/stats'
     | '/study/$deckId'
     | '/_shell/'
     | '/study/'
@@ -246,6 +258,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof ShellSettingsRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/stats': {
+      id: '/_shell/stats'
+      path: '/stats'
+      fullPath: '/stats'
+      preLoaderRoute: typeof ShellStatsRouteImport
       parentRoute: typeof ShellRoute
     }
     '/study/': {
@@ -338,6 +357,7 @@ const FocusRouteWithChildren = FocusRoute._addFileChildren(FocusRouteChildren)
 
 interface ShellRouteChildren {
   ShellSettingsRoute: typeof ShellSettingsRoute
+  ShellStatsRoute: typeof ShellStatsRoute
   ShellIndexRoute: typeof ShellIndexRoute
   ShellDecksIndexRoute: typeof ShellDecksIndexRoute
   ShellDecksDeckIdIndexRoute: typeof ShellDecksDeckIdIndexRoute
@@ -345,6 +365,7 @@ interface ShellRouteChildren {
 
 const ShellRouteChildren: ShellRouteChildren = {
   ShellSettingsRoute: ShellSettingsRoute,
+  ShellStatsRoute: ShellStatsRoute,
   ShellIndexRoute: ShellIndexRoute,
   ShellDecksIndexRoute: ShellDecksIndexRoute,
   ShellDecksDeckIdIndexRoute: ShellDecksDeckIdIndexRoute,

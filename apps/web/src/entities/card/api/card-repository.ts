@@ -1,4 +1,4 @@
-import type { Card } from "@flashcard/shared";
+import type { Card, ReviewLog } from "@flashcard/shared";
 import { db, isLive } from "@/shared/db";
 
 export async function listCardsOfDecks(deckIds: readonly string[]): Promise<Card[]> {
@@ -16,4 +16,16 @@ export async function listCardsOfNote(
 ): Promise<Card[]> {
   const cards = await db.cards.where("noteId").equals(noteId).toArray();
   return includeDeleted ? cards : cards.filter(isLive);
+}
+
+export async function listLiveCards(): Promise<Card[]> {
+  return db.cards.filter(isLive).toArray();
+}
+
+export async function listReviewLogsSince(time: number): Promise<ReviewLog[]> {
+  return db.reviewLogs.where("reviewedAt").aboveOrEqual(time).toArray();
+}
+
+export async function countReviewLogs(): Promise<number> {
+  return db.reviewLogs.count();
 }

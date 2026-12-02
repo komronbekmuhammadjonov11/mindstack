@@ -1,6 +1,6 @@
 import { queueCounts, studyDayStart } from "@flashcard/srs";
 import { Link } from "@tanstack/react-router";
-import { Check, ChevronRight, Flame, Plus } from "lucide-react";
+import { ChartColumn, Check, ChevronRight, Flame, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   cardTotals,
@@ -81,16 +81,26 @@ export function LearnPage() {
           />
         }
         end={
-          addTarget && (
+          <>
             <Link
-              to="/decks/$deckId/add"
-              params={{ deckId: addTarget }}
-              aria-label={t("learn.addCard")}
+              to="/stats"
+              aria-label={t("stats.title")}
+              title={t("stats.title")}
               className={topBarIconClass}
             >
-              <Plus />
+              <ChartColumn />
             </Link>
-          )
+            {addTarget && (
+              <Link
+                to="/decks/$deckId/add"
+                params={{ deckId: addTarget }}
+                aria-label={t("learn.addCard")}
+                className={topBarIconClass}
+              >
+                <Plus />
+              </Link>
+            )}
+          </>
         }
       />
 

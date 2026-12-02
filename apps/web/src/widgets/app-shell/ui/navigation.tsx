@@ -12,7 +12,12 @@ interface NavItem {
 }
 
 const ITEMS: NavItem[] = [
-  { to: "/", labelKey: "nav.learn", icon: GalleryVerticalEnd, matches: (path) => path === "/" },
+  {
+    to: "/",
+    labelKey: "nav.learn",
+    icon: GalleryVerticalEnd,
+    matches: (path) => path === "/" || path.startsWith("/stats"),
+  },
   {
     to: "/decks",
     labelKey: "nav.decks",
