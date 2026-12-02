@@ -1,5 +1,18 @@
-import type { Card, Deck, DeckConfig, Note, NoteType, ReviewLog } from "@flashcard/shared";
+import type {
+  Card,
+  Deck,
+  DeckConfig,
+  MediaRecord,
+  Note,
+  NoteType,
+  ReviewLog,
+} from "@flashcard/shared";
 import Dexie, { type EntityTable } from "dexie";
+
+/** A media record together with the file itself. */
+export interface StoredMedia extends MediaRecord {
+  blob: Blob;
+}
 
 /**
  * The on-device database (IndexedDB). The UI only ever reads from and writes to this;
@@ -12,6 +25,7 @@ export const db = new Dexie("flashcard") as Dexie & {
   notes: EntityTable<Note, "id">;
   cards: EntityTable<Card, "id">;
   reviewLogs: EntityTable<ReviewLog, "id">;
+  media: EntityTable<StoredMedia, "id">;
 };
 
 // Only indexed fields are listed here; all other fields are stored too.
@@ -25,6 +39,9 @@ db.version(1).stores({
 });
 db.version(2).stores({
   deckConfigs: "id, updatedAt",
+});
+db.version(3).stores({
+  media: "id, updatedAt",
 });
 
 /**

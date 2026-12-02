@@ -6,6 +6,11 @@ type Fields = Record<string, string>;
 
 const TAG = /\{\{([^{}]+)\}\}/g;
 
+/** Whether rendered HTML shows anything: text, or an image on its own. */
+function hasContent(html: string): boolean {
+  return htmlToText(html) !== "" || /<img\b/i.test(html);
+}
+
 function fill(
   template: string,
   fields: Fields,
@@ -29,7 +34,7 @@ export function cardOrdinals(noteType: NoteType, fields: Fields): number[] {
     return clozeNumbers(fields[field] ?? "").map((n) => n - 1);
   }
   return noteType.templates.flatMap((template, index) =>
-    htmlToText(fill(template.front, fields, {})) ? [index] : [],
+    hasContent(fill(template.front, fields, {})) ? [index] : [],
   );
 }
 
@@ -54,5 +59,7 @@ export function notePreview(
   fields: Fields,
 ): { primary: string; secondary: string } {
   const [first = "", second = ""] = noteType.fields.map((name) => fields[name] ?? "");
-  return { primary: htmlToText(stripCloze(first)), secondary: htmlToText(second) };
+  // A picture-only field would otherwise show up as an empty row.
+  const text = (html: string) => htmlToText(html) || (/<img\b/i.test(html) ? "🖼" : "");
+  return { primary: text(stripCloze(first)), secondary: text(second) };
 }

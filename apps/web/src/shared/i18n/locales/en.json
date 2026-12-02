@@ -164,7 +164,10 @@
     "italic": "Italic",
     "underline": "Underline",
     "bulletList": "Bulleted list",
-    "orderedList": "Numbered list"
+    "orderedList": "Numbered list",
+    "image": "Add image",
+    "imageError": "Could not add the image. Try another file.",
+    "imageTooLarge": "The image is too large (over 25 MB)."
   },
   "settings": {
     "title": "Settings",
