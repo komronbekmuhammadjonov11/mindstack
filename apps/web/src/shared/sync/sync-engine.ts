@@ -238,3 +238,13 @@ export async function wipeLocalData(): Promise<void> {
   await clearLocalData();
   forgetMediaUrls();
 }
+
+/**
+ * Makes the next push re-send a whole table, for rows written with old timestamps (imported
+ * review history), which the usual "changed since the last push" check would never pick up.
+ */
+export async function resendTable(name: SyncTable): Promise<void> {
+  const meta = await readMeta();
+  meta.pushedAt[name] = 0;
+  await writeMeta(meta);
+}

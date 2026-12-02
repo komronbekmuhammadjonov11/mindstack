@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { ForgotPasswordForm } from "@/features/auth-by-email";
+import { ForgotPasswordForm } from "@/features/auth/by-email";
 import { PageContent } from "@/shared/ui/page-content";
 import { TopBar, topBarIconClass } from "@/shared/ui/top-bar";
 

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { sessionApi, useSession } from "@/entities/session";
-import { useSignOut } from "@/features/sign-out";
+import { useSignOut } from "@/features/auth/sign-out";
 import { errorMessage } from "@/shared/api";
 import { formatRelative } from "@/shared/lib/relative-time";
 import { useNow } from "@/shared/lib/use-now";

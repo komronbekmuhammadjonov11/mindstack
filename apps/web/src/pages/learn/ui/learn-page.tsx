@@ -11,7 +11,7 @@ import {
 } from "@/entities/card";
 import { subtreeIds, useDecks } from "@/entities/deck";
 import { useDeckConfig } from "@/entities/deck-config";
-import { ScopePicker, useStudyScope } from "@/features/select-study-scope";
+import { ScopePicker, useStudyScope } from "@/features/study/select-scope";
 import { useNow } from "@/shared/lib/use-now";
 import { cn } from "@/shared/lib/utils";
 import { buttonVariants } from "@/shared/ui/button";

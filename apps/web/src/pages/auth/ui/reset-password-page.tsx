@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ResetPasswordForm } from "@/features/auth-by-email";
+import { ResetPasswordForm } from "@/features/auth/by-email";
 import { PageContent } from "@/shared/ui/page-content";
 import { TopBar } from "@/shared/ui/top-bar";
 

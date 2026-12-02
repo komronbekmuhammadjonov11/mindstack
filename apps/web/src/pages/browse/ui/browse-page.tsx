@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { QueueKind } from "@/entities/card";
 import { flattenDeckTree } from "@/entities/deck";
-import { BulkActionsBar } from "@/features/bulk-edit-notes";
+import { BulkActionsBar } from "@/features/note/bulk-edit";
 import { cn } from "@/shared/lib/utils";
 import { NativeSelect } from "@/shared/ui/native-select";
 import { PageContent } from "@/shared/ui/page-content";

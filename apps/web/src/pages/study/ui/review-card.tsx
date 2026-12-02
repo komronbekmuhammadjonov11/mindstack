@@ -2,7 +2,7 @@ import { RATINGS, Rating } from "@flashcard/shared";
 import { type PointerEvent, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CardFace, QueueCountsView } from "@/entities/card";
-import { RatingButtons } from "@/features/review-card";
+import { RatingButtons } from "@/features/study/review";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import type { CurrentCard } from "../model/use-review-session";

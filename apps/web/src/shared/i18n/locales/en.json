@@ -353,5 +353,26 @@
     "tagged_other": "Added #{{tag}} to {{count}} cards",
     "deleted_one": "Deleted {{count}} card",
     "deleted_other": "Deleted {{count}} cards"
+  },
+  "ankiImport": {
+    "entry": "Import from Anki",
+    "title": "Import from Anki",
+    "description": "Choose an .apkg or .colpkg file exported from Anki. Decks, cards and images are copied to this device.",
+    "choose": "Choose file",
+    "chooseHint": ".apkg or .colpkg",
+    "keepProgress": "Keep study progress",
+    "keepProgressHint": "Brings over review schedules, suspended cards and history",
+    "start": "Import",
+    "stage": {
+      "reading": "Reading the file…",
+      "images": "Preparing images: {{done}} of {{total}}",
+      "saving": "Saving cards…"
+    },
+    "done": "Import finished",
+    "summary": "{{cards}} cards, {{decks}} new decks, {{images}} images, {{reviews}} reviews",
+    "toDecks": "Go to decks",
+    "notAnki": "This file doesn't look like an Anki package.",
+    "failed": "Couldn't import the file.",
+    "note": "Each note's first two fields become the front and back, the rest go into the description, and its first image is kept. Sounds aren't imported. Importing the same file twice creates duplicates."
   }
 }

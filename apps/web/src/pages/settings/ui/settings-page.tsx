@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { LanguagePicker } from "@/features/switch-language";
-import { ModePicker, PalettePicker } from "@/features/switch-theme";
-import { StudySettingsForm } from "@/features/update-study-settings";
+import { LanguagePicker } from "@/features/settings/switch-language";
+import { ModePicker, PalettePicker } from "@/features/settings/switch-theme";
+import { StudySettingsForm } from "@/features/study/update-settings";
 import { PageContent } from "@/shared/ui/page-content";
 import { TopBar } from "@/shared/ui/top-bar";
 import { AccountSection } from "./account-section";

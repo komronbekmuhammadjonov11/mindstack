@@ -3,7 +3,7 @@ import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useDeck } from "@/entities/deck";
-import { ImportForm } from "@/features/import-notes";
+import { ImportForm } from "@/features/note/import-text";
 import { NotFound } from "@/shared/ui/not-found";
 import { PageContent } from "@/shared/ui/page-content";
 import { TopBar, topBarIconClass } from "@/shared/ui/top-bar";

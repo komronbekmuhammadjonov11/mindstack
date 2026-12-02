@@ -2,12 +2,12 @@ import { useNavigate } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AddSampleDeckButton } from "@/features/add-sample-deck";
+import { AddSampleDeckButton } from "@/features/deck/add-sample";
 import { Button } from "@/shared/ui/button";
 import { PageContent } from "@/shared/ui/page-content";
 import { TopBar } from "@/shared/ui/top-bar";
 
-const loadCreateDeck = () => import("@/features/create-deck");
+const loadCreateDeck = () => import("@/features/deck/create");
 const CreateDeckDialog = lazy(async () => ({ default: (await loadCreateDeck()).CreateDeckDialog }));
 
 /** First run: no decks yet. */

@@ -21,6 +21,7 @@ import { Route as StudyIndexRouteImport } from './routes/study.index'
 import { Route as StudyDeckIdRouteImport } from './routes/study.$deckId'
 import { Route as FocusAuthIndexRouteImport } from './routes/_focus/auth.index'
 import { Route as FocusAuthForgotRouteImport } from './routes/_focus/auth.forgot'
+import { Route as FocusImportAnkiRouteImport } from './routes/_focus/import.anki'
 import { Route as FocusNotesNoteIdRouteImport } from './routes/_focus/notes.$noteId'
 import { Route as ShellDecksIndexRouteImport } from './routes/_shell/decks.index'
 import { Route as FocusDecksDeckIdAddRouteImport } from './routes/_focus/decks.$deckId.add'
@@ -85,6 +86,11 @@ const FocusAuthForgotRoute = FocusAuthForgotRouteImport.update({
   path: '/auth/forgot',
   getParentRoute: () => FocusRoute,
 } as any)
+const FocusImportAnkiRoute = FocusImportAnkiRouteImport.update({
+  id: '/import/anki',
+  path: '/import/anki',
+  getParentRoute: () => FocusRoute,
+} as any)
 const FocusNotesNoteIdRoute = FocusNotesNoteIdRouteImport.update({
   id: '/notes/$noteId',
   path: '/notes/$noteId',
@@ -121,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/study/$deckId': typeof StudyDeckIdRoute
   '/study/': typeof StudyIndexRoute
   '/auth/forgot': typeof FocusAuthForgotRoute
+  '/import/anki': typeof FocusImportAnkiRoute
   '/notes/$noteId': typeof FocusNotesNoteIdRoute
   '/auth/': typeof FocusAuthIndexRoute
   '/decks/': typeof ShellDecksIndexRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByTo {
   '/study/$deckId': typeof StudyDeckIdRoute
   '/study': typeof StudyIndexRoute
   '/auth/forgot': typeof FocusAuthForgotRoute
+  '/import/anki': typeof FocusImportAnkiRoute
   '/notes/$noteId': typeof FocusNotesNoteIdRoute
   '/auth': typeof FocusAuthIndexRoute
   '/decks': typeof ShellDecksIndexRoute
@@ -158,6 +166,7 @@ export interface FileRoutesById {
   '/_shell/': typeof ShellIndexRoute
   '/study/': typeof StudyIndexRoute
   '/_focus/auth/forgot': typeof FocusAuthForgotRoute
+  '/_focus/import/anki': typeof FocusImportAnkiRoute
   '/_focus/notes/$noteId': typeof FocusNotesNoteIdRoute
   '/_focus/auth/': typeof FocusAuthIndexRoute
   '/_shell/decks/': typeof ShellDecksIndexRoute
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/study/$deckId'
     | '/study/'
     | '/auth/forgot'
+    | '/import/anki'
     | '/notes/$noteId'
     | '/auth/'
     | '/decks/'
@@ -194,6 +204,7 @@ export interface FileRouteTypes {
     | '/study/$deckId'
     | '/study'
     | '/auth/forgot'
+    | '/import/anki'
     | '/notes/$noteId'
     | '/auth'
     | '/decks'
@@ -213,6 +224,7 @@ export interface FileRouteTypes {
     | '/_shell/'
     | '/study/'
     | '/_focus/auth/forgot'
+    | '/_focus/import/anki'
     | '/_focus/notes/$noteId'
     | '/_focus/auth/'
     | '/_shell/decks/'
@@ -314,6 +326,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FocusAuthForgotRouteImport
       parentRoute: typeof FocusRoute
     }
+    '/_focus/import/anki': {
+      id: '/_focus/import/anki'
+      path: '/import/anki'
+      fullPath: '/import/anki'
+      preLoaderRoute: typeof FocusImportAnkiRouteImport
+      parentRoute: typeof FocusRoute
+    }
     '/_focus/notes/$noteId': {
       id: '/_focus/notes/$noteId'
       path: '/notes/$noteId'
@@ -356,6 +375,7 @@ interface FocusRouteChildren {
   FocusResetPasswordRoute: typeof FocusResetPasswordRoute
   FocusVerifyEmailRoute: typeof FocusVerifyEmailRoute
   FocusAuthForgotRoute: typeof FocusAuthForgotRoute
+  FocusImportAnkiRoute: typeof FocusImportAnkiRoute
   FocusNotesNoteIdRoute: typeof FocusNotesNoteIdRoute
   FocusAuthIndexRoute: typeof FocusAuthIndexRoute
   FocusDecksDeckIdAddRoute: typeof FocusDecksDeckIdAddRoute
@@ -366,6 +386,7 @@ const FocusRouteChildren: FocusRouteChildren = {
   FocusResetPasswordRoute: FocusResetPasswordRoute,
   FocusVerifyEmailRoute: FocusVerifyEmailRoute,
   FocusAuthForgotRoute: FocusAuthForgotRoute,
+  FocusImportAnkiRoute: FocusImportAnkiRoute,
   FocusNotesNoteIdRoute: FocusNotesNoteIdRoute,
   FocusAuthIndexRoute: FocusAuthIndexRoute,
   FocusDecksDeckIdAddRoute: FocusDecksDeckIdAddRoute,

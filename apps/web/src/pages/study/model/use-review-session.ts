@@ -24,7 +24,7 @@ import {
   type SessionChange,
   suspendCard,
   undoChange,
-} from "@/features/review-card";
+} from "@/features/study/review";
 
 /** Longer pauses are not thinking time; capping keeps statistics meaningful. */
 const MAX_ANSWER_MS = 60_000;

@@ -1,16 +1,16 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Layers, Plus, Search } from "lucide-react";
+import { FileArchive, Layers, Plus, Search } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDecks } from "@/entities/deck";
-import { AddSampleDeckButton } from "@/features/add-sample-deck";
-import { Button } from "@/shared/ui/button";
+import { AddSampleDeckButton } from "@/features/deck/add-sample";
+import { Button, buttonVariants } from "@/shared/ui/button";
 import { PageContent } from "@/shared/ui/page-content";
 import { TopBar, topBarIconClass } from "@/shared/ui/top-bar";
 import { DeckOverview } from "@/widgets/deck-overview";
 
 // The dialog and drawer code is only needed on first open, so it is loaded separately.
-const loadCreateDeck = () => import("@/features/create-deck");
+const loadCreateDeck = () => import("@/features/deck/create");
 const CreateDeckDialog = lazy(async () => ({ default: (await loadCreateDeck()).CreateDeckDialog }));
 
 export function DecksPage() {
@@ -74,6 +74,19 @@ export function DecksPage() {
         )}
 
         {decks && decks.length > 0 && <DeckOverview />}
+
+        {decks && (
+          <Link
+            to="/import/anki"
+            className={buttonVariants({
+              variant: "ghost",
+              className: "mt-4 h-11 w-full rounded-full text-muted-foreground",
+            })}
+          >
+            <FileArchive />
+            {t("ankiImport.entry")}
+          </Link>
+        )}
       </PageContent>
 
       <Suspense>{dialogOpen && <CreateDeckDialog open onOpenChange={setDialogOpen} />}</Suspense>

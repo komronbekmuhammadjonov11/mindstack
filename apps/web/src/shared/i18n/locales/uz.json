@@ -353,5 +353,26 @@
     "tagged_other": "{{count}} ta kartaga #{{tag}} qo'shildi",
     "deleted_one": "{{count}} ta karta o'chirildi",
     "deleted_other": "{{count}} ta karta o'chirildi"
+  },
+  "ankiImport": {
+    "entry": "Anki'dan import qilish",
+    "title": "Anki'dan import",
+    "description": "Anki'dan eksport qilingan .apkg yoki .colpkg faylini tanlang. Decklar, kartalar va rasmlar shu qurilmaga ko'chiriladi.",
+    "choose": "Faylni tanlash",
+    "chooseHint": ".apkg yoki .colpkg",
+    "keepProgress": "O'rganish natijalarini saqlash",
+    "keepProgressHint": "Takrorlash jadvali, to'xtatilgan kartalar va tarix ko'chiriladi",
+    "start": "Import qilish",
+    "stage": {
+      "reading": "Fayl o'qilmoqda…",
+      "images": "Rasmlar tayyorlanmoqda: {{done}} / {{total}}",
+      "saving": "Kartalar saqlanmoqda…"
+    },
+    "done": "Import tugadi",
+    "summary": "{{cards}} ta karta, {{decks}} ta yangi deck, {{images}} ta rasm, {{reviews}} ta takror",
+    "toDecks": "Decklarga o'tish",
+    "notAnki": "Bu fayl Anki to'plamiga o'xshamaydi.",
+    "failed": "Faylni import qilib bo'lmadi.",
+    "note": "Har bir yozuvning birinchi ikki maydoni old va orqa tomonga, qolganlari izohga, birinchi rasm esa kartaga o'tadi. Ovozlar o'tkazilmaydi. Bir faylni ikki marta import qilsangiz, kartalar takrorlanadi."
   }
 }

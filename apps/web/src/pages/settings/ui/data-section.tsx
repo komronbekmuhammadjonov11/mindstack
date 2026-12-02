@@ -2,11 +2,11 @@ import { Trash2 } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSession } from "@/entities/session";
-import { ExportDataButton } from "@/features/export-data";
+import { ExportDataButton } from "@/features/settings/export-data";
 import { Button } from "@/shared/ui/button";
 
 const DeleteAccountDialog = lazy(async () => ({
-  default: (await import("@/features/delete-account")).DeleteAccountDialog,
+  default: (await import("@/features/auth/delete-account")).DeleteAccountDialog,
 }));
 
 /** A full backup for everyone; deleting the account for those who have one. */

@@ -19,7 +19,7 @@ import {
   useDecks,
 } from "@/entities/deck";
 import { useDeckConfig } from "@/entities/deck-config";
-import { useDeleteDeck } from "@/features/delete-deck";
+import { useDeleteDeck } from "@/features/deck/delete";
 import { useNow } from "@/shared/lib/use-now";
 import { buttonVariants } from "@/shared/ui/button";
 import {
@@ -37,10 +37,10 @@ import { useDeckNotes } from "../model/use-deck-notes";
 import { NoteList } from "./note-list";
 
 const RenameDeckDialog = lazy(async () => ({
-  default: (await import("@/features/rename-deck")).RenameDeckDialog,
+  default: (await import("@/features/deck/rename")).RenameDeckDialog,
 }));
 const CreateDeckDialog = lazy(async () => ({
-  default: (await import("@/features/create-deck")).CreateDeckDialog,
+  default: (await import("@/features/deck/create")).CreateDeckDialog,
 }));
 
 export function DeckPage({ deckId }: { deckId: string }) {

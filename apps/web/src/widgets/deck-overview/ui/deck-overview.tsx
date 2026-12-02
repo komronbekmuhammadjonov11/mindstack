@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { cardTotals, QueueCountsView, studyQueueFor, useStudyData } from "@/entities/card";
 import { DeckAvatar, type DeckNode, flattenDeckTree, subtreeIds, useDecks } from "@/entities/deck";
 import { useDeckConfig } from "@/entities/deck-config";
-import { useDeleteDeck } from "@/features/delete-deck";
+import { useDeleteDeck } from "@/features/deck/delete";
 import { useNow } from "@/shared/lib/use-now";
 import { buttonVariants } from "@/shared/ui/button";
 import {
@@ -21,10 +21,10 @@ import { ProgressBar } from "@/shared/ui/progress-bar";
 
 // Dialogs are only needed once a menu item is chosen, so their code loads on demand.
 const CreateDeckDialog = lazy(async () => ({
-  default: (await import("@/features/create-deck")).CreateDeckDialog,
+  default: (await import("@/features/deck/create")).CreateDeckDialog,
 }));
 const RenameDeckDialog = lazy(async () => ({
-  default: (await import("@/features/rename-deck")).RenameDeckDialog,
+  default: (await import("@/features/deck/rename")).RenameDeckDialog,
 }));
 
 interface DeckSummary {
