@@ -423,5 +423,17 @@
     "working": "Preparing the Anki file…",
     "done": "File saved",
     "failed": "Couldn't export"
+  },
+  "sessions": {
+    "title": "Devices",
+    "description": "Devices signed in to your account.",
+    "loading": "Loading…",
+    "unknown": "Unknown device",
+    "current": "This device",
+    "lastUsed": "Last used {{time}}",
+    "signOut": "Sign out",
+    "signOutOthers": "Sign out of all other devices",
+    "signedOut": "Device signed out",
+    "note": "A signed-out device loses access completely within 15 minutes."
   }
 }

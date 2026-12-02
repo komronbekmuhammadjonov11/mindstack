@@ -423,5 +423,17 @@
     "working": "Anki fayli tayyorlanmoqda…",
     "done": "Fayl saqlandi",
     "failed": "Eksport qilib bo'lmadi"
+  },
+  "sessions": {
+    "title": "Qurilmalar",
+    "description": "Hisobingizga kirilgan qurilmalar.",
+    "loading": "Yuklanmoqda…",
+    "unknown": "Noma'lum qurilma",
+    "current": "Shu qurilma",
+    "lastUsed": "Oxirgi marta {{time}}",
+    "signOut": "Chiqarish",
+    "signOutOthers": "Boshqa barcha qurilmalardan chiqish",
+    "signedOut": "Qurilma hisobdan chiqarildi",
+    "note": "Chiqarilgan qurilma 15 daqiqa ichida ulanishni to'liq yo'qotadi."
   }
 }

@@ -5,9 +5,11 @@ import {
   type AuthUser,
   forgotPasswordInputSchema,
   googleLoginInputSchema,
+  idSchema,
   loginInputSchema,
   registerInputSchema,
   resetPasswordInputSchema,
+  type SessionInfo,
   type TelegramLoginInput,
   telegramLoginInputSchema,
   verifyEmailInputSchema,
@@ -15,9 +17,11 @@ import {
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   Inject,
+  Param,
   Post,
   Req,
   Res,
@@ -135,6 +139,30 @@ export class AuthController {
   @UseGuards(AuthGuard)
   me(@CurrentAuth() auth: AccessClaims): Promise<AuthUser> {
     return this.auth.me(auth.userId);
+  }
+
+  @Get("sessions")
+  @UseGuards(AuthGuard)
+  @Throttle({ default: { ttl: 60_000, limit: 60 } })
+  sessions(@CurrentAuth() auth: AccessClaims): Promise<SessionInfo[]> {
+    return this.auth.listSessions(auth.userId, auth.sessionId);
+  }
+
+  @Delete("sessions/:id")
+  @HttpCode(204)
+  @UseGuards(AuthGuard)
+  async revokeSession(
+    @CurrentAuth() auth: AccessClaims,
+    @Param("id", new ZodPipe(idSchema)) id: string,
+  ): Promise<void> {
+    await this.auth.revokeSession(auth.userId, id);
+  }
+
+  @Post("sessions/revoke-others")
+  @HttpCode(204)
+  @UseGuards(AuthGuard)
+  async revokeOtherSessions(@CurrentAuth() auth: AccessClaims): Promise<void> {
+    await this.auth.revokeOtherSessions(auth.userId, auth.sessionId);
   }
 
   @Post("verify-email")

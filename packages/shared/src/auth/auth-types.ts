@@ -33,3 +33,13 @@ export interface AuthProviders {
   googleClientId: string | null;
   telegramBotUsername: string | null;
 }
+
+/** A signed-in device, for the list where other devices can be signed out. */
+export interface SessionInfo {
+  id: string;
+  userAgent: string | null;
+  createdAt: string;
+  lastUsedAt: string;
+  /** The session making the request. */
+  current: boolean;
+}

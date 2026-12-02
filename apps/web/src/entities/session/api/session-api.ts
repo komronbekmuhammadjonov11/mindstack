@@ -6,6 +6,7 @@ import type {
   LoginInput,
   RegisterInput,
   ResetPasswordInput,
+  SessionInfo,
   TelegramLoginInput,
 } from "@flashcard/shared";
 import { apiRequest } from "@/shared/api";
@@ -28,6 +29,9 @@ export const sessionApi = {
   providers: () => apiRequest<AuthProviders>("/auth/providers", open),
   verifyEmail: (token: string) =>
     apiRequest<void>("/auth/verify-email", { ...open, method: "POST", body: { token } }),
+  sessions: () => apiRequest<SessionInfo[]>("/auth/sessions"),
+  revokeSession: (id: string) => apiRequest<void>(`/auth/sessions/${id}`, { method: "DELETE" }),
+  revokeOtherSessions: () => apiRequest<void>("/auth/sessions/revoke-others", { method: "POST" }),
   resendVerification: () => apiRequest<void>("/auth/resend-verification", { method: "POST" }),
   forgotPassword: (body: ForgotPasswordInput) =>
     apiRequest<void>("/auth/forgot-password", { ...open, method: "POST", body }),

@@ -1,6 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { CloudCheck, CloudOff, LogOut, MailWarning, RefreshCw } from "lucide-react";
-import { useState } from "react";
+import {
+  CloudCheck,
+  CloudOff,
+  LogOut,
+  MailWarning,
+  MonitorSmartphone,
+  RefreshCw,
+} from "lucide-react";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { sessionApi, useSession } from "@/entities/session";
@@ -12,12 +19,17 @@ import { cn } from "@/shared/lib/utils";
 import { syncNow, useSyncStatus } from "@/shared/sync";
 import { Button, buttonVariants } from "@/shared/ui/button";
 
+const SessionsDialog = lazy(async () => ({
+  default: (await import("@/features/auth/sessions")).SessionsDialog,
+}));
+
 /** Who is signed in, or an invitation to sign in so cards are kept on every device. */
 export function AccountSection() {
   const { t } = useTranslation();
   const user = useSession((state) => state.user);
   const signOut = useSignOut();
   const [resending, setResending] = useState(false);
+  const [sessionsOpen, setSessionsOpen] = useState(false);
 
   if (!user) {
     return (
@@ -80,6 +92,12 @@ export function AccountSection() {
       )}
 
       <SyncRow />
+
+      <Button variant="outline" className="h-11 rounded-full" onClick={() => setSessionsOpen(true)}>
+        <MonitorSmartphone />
+        {t("sessions.title")}
+      </Button>
+      <Suspense>{sessionsOpen && <SessionsDialog open onOpenChange={setSessionsOpen} />}</Suspense>
 
       <Button
         variant="outline"

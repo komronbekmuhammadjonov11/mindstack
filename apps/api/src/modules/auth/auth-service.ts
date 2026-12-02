@@ -4,9 +4,10 @@ import {
   type AuthUser,
   type Locale,
   newId,
+  type SessionInfo,
 } from "@flashcard/shared";
 import { ConflictException, Inject, Injectable, UnauthorizedException } from "@nestjs/common";
-import { and, eq, gt, isNull } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, ne } from "drizzle-orm";
 import { ENV } from "../../config/config-module.js";
 import type { Env } from "../../config/env.js";
 import { type Database, DB } from "../../database/database-module.js";
@@ -127,6 +128,49 @@ export class AuthService {
     const sessionId = refreshToken?.split(".")[0];
     if (!sessionId || !/^[0-9a-f-]{36}$/.test(sessionId)) return;
     await this.db.update(sessions).set({ revokedAt: new Date() }).where(eq(sessions.id, sessionId));
+  }
+
+  /** The user's live sessions, most recently used first. */
+  async listSessions(userId: string, currentId: string): Promise<SessionInfo[]> {
+    const rows = await this.db
+      .select()
+      .from(sessions)
+      .where(this.liveSessionsOf(userId))
+      .orderBy(desc(sessions.lastUsedAt));
+    return rows.map((row) => ({
+      id: row.id,
+      userAgent: row.userAgent,
+      createdAt: row.createdAt.toISOString(),
+      lastUsedAt: row.lastUsedAt.toISOString(),
+      current: row.id === currentId,
+    }));
+  }
+
+  /**
+   * Signs out one of the user's sessions. Its access token keeps working until it expires
+   * (at most 15 minutes); the refresh token stops working right away.
+   */
+  async revokeSession(userId: string, sessionId: string): Promise<void> {
+    await this.db
+      .update(sessions)
+      .set({ revokedAt: new Date() })
+      .where(and(eq(sessions.id, sessionId), this.liveSessionsOf(userId)));
+  }
+
+  /** Signs out every session except the one making the request. */
+  async revokeOtherSessions(userId: string, currentId: string): Promise<void> {
+    await this.db
+      .update(sessions)
+      .set({ revokedAt: new Date() })
+      .where(and(ne(sessions.id, currentId), this.liveSessionsOf(userId)));
+  }
+
+  private liveSessionsOf(userId: string) {
+    return and(
+      eq(sessions.userId, userId),
+      isNull(sessions.revokedAt),
+      gt(sessions.expiresAt, new Date()),
+    );
   }
 
   async me(userId: string): Promise<AuthUser> {
