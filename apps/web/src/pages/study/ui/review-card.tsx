@@ -20,6 +20,8 @@ function isTyping(target: EventTarget | null): boolean {
 interface ReviewCardProps {
   current: CurrentCard;
   onRate: (rating: Rating) => void;
+  /** Practice mode: two buttons ("Again", "I knew it") and no intervals, since nothing is scheduled. */
+  practice?: boolean;
 }
 
 /**
@@ -27,7 +29,7 @@ interface ReviewCardProps {
  * screens the answer can also be swiped: right for Good, left for Again. Mounted once per card,
  * so every card starts on its front.
  */
-export function ReviewCard({ current, onRate }: ReviewCardProps) {
+export function ReviewCard({ current, onRate, practice = false }: ReviewCardProps) {
   const { t } = useTranslation();
   const [revealed, setRevealed] = useState(false);
   const [dragX, setDragX] = useState(0);
@@ -48,7 +50,8 @@ export function ReviewCard({ current, onRate }: ReviewCardProps) {
         return;
       }
       const index = Number(event.key) - 1;
-      const rating = RATINGS[index];
+      // In practice there are only two answers: 1 is "Again", anything else "I knew it".
+      const rating = practice && index >= 1 && index <= 3 ? Rating.Good : RATINGS[index];
       if (revealed && rating) rate(rating);
     }
     window.addEventListener("keydown", onKeyDown);
@@ -153,12 +156,33 @@ export function ReviewCard({ current, onRate }: ReviewCardProps) {
       <footer className="px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-xl">
           {revealed ? (
-            <RatingButtons
-              card={current.card}
-              scheduler={current.scheduler}
-              shownAt={current.shownAt}
-              onRate={rate}
-            />
+            practice ? (
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => rate(Rating.Again)}
+                  aria-keyshortcuts="1"
+                  className="h-16 rounded-2xl bg-rose-500/10 text-base font-bold text-rose-700 transition-[background-color,transform] hover:bg-rose-500/20 active:scale-95 dark:text-rose-300"
+                >
+                  {t("review.again")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => rate(Rating.Good)}
+                  aria-keyshortcuts="Space"
+                  className="h-16 rounded-2xl bg-emerald-500/10 text-base font-bold text-emerald-700 transition-[background-color,transform] hover:bg-emerald-500/20 active:scale-95 dark:text-emerald-300"
+                >
+                  {t("review.knewIt")}
+                </button>
+              </div>
+            ) : (
+              <RatingButtons
+                card={current.card}
+                scheduler={current.scheduler}
+                shownAt={current.shownAt}
+                onRate={rate}
+              />
+            )
           ) : (
             <Button
               variant="cta"

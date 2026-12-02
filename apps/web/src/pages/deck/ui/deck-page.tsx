@@ -1,6 +1,15 @@
 import { queueCounts, studyDayStart } from "@flashcard/srs";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, Check, MoreVertical, Pencil, Plus, Trash2, Upload } from "lucide-react";
+import {
+  ArrowLeft,
+  Check,
+  Dumbbell,
+  MoreVertical,
+  Pencil,
+  Plus,
+  Trash2,
+  Upload,
+} from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -39,6 +48,9 @@ import { NoteList } from "./note-list";
 const RenameDeckDialog = lazy(async () => ({
   default: (await import("@/features/deck/rename")).RenameDeckDialog,
 }));
+const CustomStudyDialog = lazy(async () => ({
+  default: (await import("@/features/study/custom-study")).CustomStudyDialog,
+}));
 const CreateDeckDialog = lazy(async () => ({
   default: (await import("@/features/deck/create")).CreateDeckDialog,
 }));
@@ -53,7 +65,7 @@ export function DeckPage({ deckId }: { deckId: string }) {
   const data = useStudyData(studyDayStart(now));
   const notes = useDeckNotes(deckId);
   const deleteDeck = useDeleteDeck();
-  const [dialog, setDialog] = useState<"rename" | "subdeck" | null>(null);
+  const [dialog, setDialog] = useState<"rename" | "subdeck" | "custom" | null>(null);
 
   if (deck === undefined || !decks || !data) return <TopBar />;
   if (deck === null) return <NotFound title={t("deck.notFound")} />;
@@ -178,6 +190,17 @@ export function DeckPage({ deckId }: { deckId: string }) {
             <Plus />
             {t("deck.addCard")}
           </Link>
+          <button
+            type="button"
+            onClick={() => setDialog("custom")}
+            className={buttonVariants({
+              variant: "ghost",
+              className: "h-11 rounded-full text-muted-foreground",
+            })}
+          >
+            <Dumbbell />
+            {t("customStudy.title")}
+          </button>
         </section>
 
         {children.length > 0 && (
@@ -210,6 +233,9 @@ export function DeckPage({ deckId }: { deckId: string }) {
         )}
         {dialog === "subdeck" && (
           <CreateDeckDialog open parentId={deckId} onOpenChange={() => setDialog(null)} />
+        )}
+        {dialog === "custom" && (
+          <CustomStudyDialog deckId={deckId} open onOpenChange={() => setDialog(null)} />
         )}
       </Suspense>
     </>

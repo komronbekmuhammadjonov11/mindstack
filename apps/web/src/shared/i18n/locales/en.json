@@ -88,7 +88,8 @@
     "suspend": "Suspend",
     "buried": "The card comes back tomorrow",
     "suspended": "Card suspended. You can turn it back on from the deck page.",
-    "leech": "This card keeps being forgotten, so it was suspended and tagged “leech”. Try rewriting it more simply."
+    "leech": "This card keeps being forgotten, so it was suspended and tagged “leech”. Try rewriting it more simply.",
+    "knewIt": "I knew it"
   },
   "interval": {
     "minute": "{{count}}m",
@@ -374,5 +375,25 @@
     "notAnki": "This file doesn't look like an Anki package.",
     "failed": "Couldn't import the file.",
     "note": "Each note's first two fields become the front and back, the rest go into the description, and its first image is kept. Sounds aren't imported. Importing the same file twice creates duplicates."
+  },
+  "customStudy": {
+    "title": "Extra study",
+    "description": "Choose a way to keep practising beyond today's cards.",
+    "ahead": {
+      "title": "Review ahead",
+      "text": "Cards coming up in the next 7 days"
+    },
+    "forgotten": {
+      "title": "Forgotten today",
+      "text": "Cards you answered “Again” today"
+    },
+    "extraNew": {
+      "title": "More new cards",
+      "text": "10 new cards beyond the daily limit"
+    },
+    "practice": {
+      "title": "Practice",
+      "text": "50 random cards; your review schedule stays the same"
+    }
   }
 }

@@ -11,8 +11,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   type CardSides,
   cardSides,
+  customPool,
   loadStudyData,
   type QueueKind,
+  type StudyMode,
   studyQueueFor,
 } from "@/entities/card";
 import { listDecks, subtreeIds } from "@/entities/deck";
@@ -50,15 +52,29 @@ function kindOf(state: CardState): QueueKind {
   return "learning";
 }
 
+function countsOf(cards: readonly Card[]): QueueCounts {
+  const counts = { new: 0, learning: 0, review: 0 };
+  for (const card of cards) counts[kindOf(card.state)]++;
+  return counts;
+}
+
 /**
- * Runs a study session for a deck and its sub-decks, or for all decks when `deckId` is null. After every answer the queue is rebuilt
- * from the database, so limits, sibling burying and learning steps always reflect the latest
- * state rather than a list prepared when the session started.
+ * Runs a study session for a deck and its sub-decks, or all decks when `deckId` is null.
+ *
+ * Normal mode rebuilds the queue from the database after every answer, so limits, sibling
+ * burying and learning steps always reflect the latest state. Custom modes go through a list
+ * of cards fixed at the start. Practice mode never changes scheduling: answers only decide
+ * whether a card comes round once more.
  */
-export function useReviewSession(deckId: string | null) {
+export function useReviewSession(deckId: string | null, mode: StudyMode = "normal") {
   const [state, setState] = useState<SessionState>({ status: "loading" });
   const [changes, setChanges] = useState<SessionChange[]>([]);
   const busy = useRef(false);
+  const pool = useRef<string[] | null>(null);
+  const finished = useRef(new Set<string>());
+  const practiceIndex = useRef(0);
+  /** For each practice answer, whether it put the card back at the end of the round. */
+  const requeues = useRef<boolean[]>([]);
 
   const load = useCallback(
     async (preferCardId?: string) => {
@@ -73,17 +89,42 @@ export function useReviewSession(deckId: string | null) {
         return;
       }
       const deckIds = deckId ? subtreeIds(decks, deckId) : decks.map((deck) => deck.id);
-      const queue = studyQueueFor(deckIds, data, config, now);
-      const card =
-        (preferCardId && data.cards.find((c) => c.id === preferCardId)) || nextCard(queue, now);
+      const inDecks = new Set(deckIds);
+      const cards = data.cards.filter((card) => inDecks.has(card.deckId));
+
+      let card: Card | undefined;
+      let counts: QueueCounts;
+      let learningLater = 0;
+      let nextDue: number | null = null;
+      if (mode === "normal") {
+        const queue = studyQueueFor(deckIds, data, config, now);
+        card =
+          (preferCardId && data.cards.find((c) => c.id === preferCardId)) || nextCard(queue, now);
+        counts = queueCounts(queue);
+        learningLater = queue.learningLater.length;
+        nextDue = queue.learningLater[0]?.due ?? null;
+      } else {
+        const ids = new Set(cards.map((c) => c.id));
+        const todayLogs = data.todayLogs.filter((log) => ids.has(log.cardId));
+        pool.current ??= customPool(mode, cards, todayLogs, now);
+        const byId = new Map(cards.map((c) => [c.id, c]));
+        let remaining: Card[];
+        if (mode === "practice") {
+          remaining = pool.current.slice(practiceIndex.current).flatMap((id) => byId.get(id) ?? []);
+        } else {
+          remaining = pool.current.flatMap((id) => {
+            const c = byId.get(id);
+            const available =
+              c && !finished.current.has(id) && !c.suspended && (c.buriedUntil ?? 0) <= now;
+            return available ? [c] : [];
+          });
+        }
+        card = (preferCardId && byId.get(preferCardId)) || remaining[0];
+        counts = countsOf(remaining);
+      }
+
       if (!card) {
-        const inDecks = new Set(deckIds);
-        setState({
-          status: "done",
-          totalCards: data.cards.filter((c) => inDecks.has(c.deckId)).length,
-          learningLater: queue.learningLater.length,
-          nextDue: queue.learningLater[0]?.due ?? null,
-        });
+        setState({ status: "done", totalCards: cards.length, learningLater, nextDue });
         return;
       }
       const note = await getNote(card.noteId);
@@ -93,13 +134,13 @@ export function useReviewSession(deckId: string | null) {
           card,
           sides: cardSides(note?.fields ?? {}, card.templateIndex),
           kind: kindOf(card.state),
-          counts: queueCounts(queue),
+          counts,
           scheduler: createScheduler(config),
           shownAt: Date.now(),
         },
       });
     },
-    [deckId],
+    [deckId, mode],
   );
 
   useEffect(() => {
@@ -114,6 +155,7 @@ export function useReviewSession(deckId: string | null) {
     busy.current = true;
     try {
       const done = await apply(state.current);
+      finished.current.add(done.previous.id);
       setChanges((list) => [...list, done]);
       await load();
       return done;
@@ -123,6 +165,21 @@ export function useReviewSession(deckId: string | null) {
   }
 
   function answer(rating: Rating) {
+    if (mode === "practice") {
+      return change(async ({ card, shownAt }) => {
+        // Practice leaves the schedule alone; a miss just brings the card round once more.
+        const again =
+          rating === Rating.Again && pool.current?.indexOf(card.id) === practiceIndex.current;
+        if (again) pool.current?.push(card.id);
+        requeues.current.push(again);
+        practiceIndex.current++;
+        return {
+          previous: card,
+          rating,
+          durationMs: Math.min(Date.now() - shownAt, MAX_ANSWER_MS),
+        };
+      });
+    }
     return change(({ card, scheduler, shownAt }) => {
       const now = Date.now();
       return answerCard(card, rating, {
@@ -141,7 +198,13 @@ export function useReviewSession(deckId: string | null) {
     if (!last || busy.current) return;
     busy.current = true;
     try {
-      await undoChange(last);
+      if (mode === "practice" && last.logId === undefined && last.rating !== undefined) {
+        practiceIndex.current--;
+        if (requeues.current.pop()) pool.current?.pop();
+      } else {
+        await undoChange(last);
+      }
+      finished.current.delete(last.previous.id);
       setChanges((list) => list.slice(0, -1));
       await load(last.previous.id);
     } finally {

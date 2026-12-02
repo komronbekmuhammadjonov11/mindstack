@@ -88,7 +88,8 @@
     "suspend": "To'xtatish",
     "buried": "Karta ertaga qaytadi",
     "suspended": "Karta to'xtatildi. Uni deck sahifasidan qayta yoqish mumkin.",
-    "leech": "Bu karta ko'p unutilyapti, shuning uchun to'xtatildi va «leech» tegi qo'shildi. Uni soddaroq qilib qayta yozib ko'ring."
+    "leech": "Bu karta ko'p unutilyapti, shuning uchun to'xtatildi va «leech» tegi qo'shildi. Uni soddaroq qilib qayta yozib ko'ring.",
+    "knewIt": "Bildim"
   },
   "interval": {
     "minute": "{{count}} daq",
@@ -374,5 +375,25 @@
     "notAnki": "Bu fayl Anki to'plamiga o'xshamaydi.",
     "failed": "Faylni import qilib bo'lmadi.",
     "note": "Har bir yozuvning birinchi ikki maydoni old va orqa tomonga, qolganlari izohga, birinchi rasm esa kartaga o'tadi. Ovozlar o'tkazilmaydi. Bir faylni ikki marta import qilsangiz, kartalar takrorlanadi."
+  },
+  "customStudy": {
+    "title": "Qo'shimcha o'rganish",
+    "description": "Bugungi kartalardan tashqari mashq qilish usulini tanlang.",
+    "ahead": {
+      "title": "Oldindan takrorlash",
+      "text": "Keyingi 7 kun ichida keladigan kartalar"
+    },
+    "forgotten": {
+      "title": "Bugun unutilganlar",
+      "text": "Bugun «Yana» bosilgan kartalar"
+    },
+    "extraNew": {
+      "title": "Yana yangi kartalar",
+      "text": "Kunlik limitdan tashqari 10 ta yangi karta"
+    },
+    "practice": {
+      "title": "Mashq",
+      "text": "Tasodifiy 50 ta karta; takrorlash jadvali o'zgarmaydi"
+    }
   }
 }

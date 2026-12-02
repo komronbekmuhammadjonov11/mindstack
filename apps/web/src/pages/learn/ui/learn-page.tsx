@@ -1,6 +1,7 @@
 import { queueCounts, studyDayStart } from "@flashcard/srs";
 import { Link } from "@tanstack/react-router";
-import { ChartColumn, Check, ChevronRight, Flame, Plus } from "lucide-react";
+import { ChartColumn, Check, ChevronRight, Dumbbell, Flame, Plus } from "lucide-react";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   cardTotals,
@@ -20,6 +21,10 @@ import { ProgressRing } from "@/shared/ui/progress-ring";
 import { TopBar, topBarIconClass } from "@/shared/ui/top-bar";
 import { Welcome } from "./welcome";
 
+const CustomStudyDialog = lazy(async () => ({
+  default: (await import("@/features/study/custom-study")).CustomStudyDialog,
+}));
+
 /** The home screen: today's progress and one big button to start studying. */
 export function LearnPage() {
   const { t } = useTranslation();
@@ -30,6 +35,7 @@ export function LearnPage() {
   const data = useStudyData(dayStart);
   const streak = useStreak(dayStart);
   const scope = useStudyScope();
+  const [customOpen, setCustomOpen] = useState(false);
 
   if (!decks || !data) return <TopBar />;
   if (decks.length === 0) return <Welcome />;
@@ -187,6 +193,18 @@ export function LearnPage() {
           </div>
         )}
 
+        <button
+          type="button"
+          onClick={() => setCustomOpen(true)}
+          className={buttonVariants({
+            variant: "ghost",
+            className: "-mt-2 h-11 rounded-full text-muted-foreground",
+          })}
+        >
+          <Dumbbell />
+          {t("customStudy.title")}
+        </button>
+
         <Link
           to="/decks"
           className="flex w-full items-center gap-3 rounded-2xl border bg-card px-4 py-3.5 shadow-xs outline-none transition-colors hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring"
@@ -198,6 +216,11 @@ export function LearnPage() {
           <ChevronRight className="size-4.5 text-muted-foreground" />
         </Link>
       </PageContent>
+      <Suspense>
+        {customOpen && (
+          <CustomStudyDialog deckId={scopeDeck?.id ?? null} open onOpenChange={setCustomOpen} />
+        )}
+      </Suspense>
     </>
   );
 }

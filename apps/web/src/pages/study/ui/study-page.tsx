@@ -3,6 +3,7 @@ import { EyeOff, MoreVertical, Pause, Pencil, Undo2, X } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import type { StudyMode } from "@/entities/card";
 import { useDeck } from "@/entities/deck";
 import { pauseSync } from "@/shared/sync";
 import { Button, buttonVariants } from "@/shared/ui/button";
@@ -22,10 +23,16 @@ import { SessionDone } from "./session-done";
  * Full-screen study session for a deck, or all decks when `deckId` is null. It sits outside
  * the app shell so nothing distracts from the card.
  */
-export function StudyPage({ deckId }: { deckId: string | null }) {
+export function StudyPage({
+  deckId,
+  mode = "normal",
+}: {
+  deckId: string | null;
+  mode?: StudyMode;
+}) {
   const { t } = useTranslation();
   const deck = useDeck(deckId ?? "");
-  const { state, answer, bury, suspend, undo, canUndo, stats } = useReviewSession(deckId);
+  const { state, answer, bury, suspend, undo, canUndo, stats } = useReviewSession(deckId, mode);
 
   // No background sync mid-session, so undo never races an upload; it catches up afterwards.
   useEffect(() => pauseSync(), []);
@@ -65,11 +72,11 @@ export function StudyPage({ deckId }: { deckId: string | null }) {
         </Link>
         <div className="grid min-w-0 flex-1 gap-1">
           <ProgressBar value={progress} label={t("review.progress")} className="h-2.5" />
-          {deck && (
-            <p className="truncate text-center text-xs font-medium text-muted-foreground">
-              {deck.name}
-            </p>
-          )}
+          <p className="truncate text-center text-xs font-medium text-muted-foreground">
+            {[deck?.name, mode !== "normal" && t(`customStudy.${mode}.title`)]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
         </div>
         {state.status === "card" && (
           <DropdownMenu>
@@ -86,22 +93,26 @@ export function StudyPage({ deckId }: { deckId: string | null }) {
                 <Pencil />
                 {t("review.edit")}
               </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={async () => {
-                  if (await bury()) toast(t("review.buried"));
-                }}
-              >
-                <EyeOff />
-                {t("review.bury")}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={async () => {
-                  if (await suspend()) toast(t("review.suspended"));
-                }}
-              >
-                <Pause />
-                {t("review.suspend")}
-              </DropdownMenuItem>
+              {mode !== "practice" && (
+                <>
+                  <DropdownMenuItem
+                    onClick={async () => {
+                      if (await bury()) toast(t("review.buried"));
+                    }}
+                  >
+                    <EyeOff />
+                    {t("review.bury")}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={async () => {
+                      if (await suspend()) toast(t("review.suspended"));
+                    }}
+                  >
+                    <Pause />
+                    {t("review.suspend")}
+                  </DropdownMenuItem>
+                </>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         )}
@@ -123,6 +134,7 @@ export function StudyPage({ deckId }: { deckId: string | null }) {
         <ReviewCard
           key={state.current.card.id + state.current.shownAt}
           current={state.current}
+          practice={mode === "practice"}
           onRate={async (rating) => {
             const done = await answer(rating);
             if (done?.leech) toast(t("review.leech"), { duration: 8000 });
