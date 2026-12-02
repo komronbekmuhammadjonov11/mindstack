@@ -312,7 +312,15 @@
     "deleteWarning": "Это нельзя отменить. Если нужно, сначала скачайте свои данные.",
     "deleteConfirm": "Да, удалить аккаунт",
     "cancel": "Отмена",
-    "accountDeleted": "Аккаунт удалён"
+    "accountDeleted": "Аккаунт удалён",
+    "clean_one": "Удалить {{count}} неиспользуемое изображение ({{size}})",
+    "clean_few": "Удалить {{count}} неиспользуемых изображения ({{size}})",
+    "clean_many": "Удалить {{count}} неиспользуемых изображений ({{size}})",
+    "clean_other": "Удалить {{count}} неиспользуемых изображений ({{size}})",
+    "cleanDone_one": "Удалено {{count}} изображение",
+    "cleanDone_few": "Удалено {{count}} изображения",
+    "cleanDone_many": "Удалено {{count}} изображений",
+    "cleanDone_other": "Удалено {{count}} изображений"
   },
   "stats": {
     "title": "Статистика",

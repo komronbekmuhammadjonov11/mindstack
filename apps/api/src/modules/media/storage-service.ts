@@ -95,6 +95,20 @@ export class StorageService implements OnModuleInit {
     });
   }
 
+  /** Deletes the given files; S3 accepts up to 1000 keys per request. Does nothing without storage. */
+  async deleteFiles(keys: readonly string[]): Promise<void> {
+    if (!this.client || !this.bucket) return;
+    for (let index = 0; index < keys.length; index += 1000) {
+      const objects = keys.slice(index, index + 1000).map((key) => ({ Key: key }));
+      await this.client.send(
+        new DeleteObjectsCommand({
+          Bucket: this.bucket,
+          Delete: { Objects: objects, Quiet: true },
+        }),
+      );
+    }
+  }
+
   /** Deletes all of a user's files, for account deletion. Does nothing without storage. */
   async deleteUserFiles(userId: string): Promise<void> {
     if (!this.client || !this.bucket) return;

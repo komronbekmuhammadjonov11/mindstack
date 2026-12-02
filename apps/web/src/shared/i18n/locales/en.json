@@ -294,7 +294,11 @@
     "deleteWarning": "This can't be undone. If you need them, download your data first.",
     "deleteConfirm": "Yes, delete my account",
     "cancel": "Cancel",
-    "accountDeleted": "Your account was deleted"
+    "accountDeleted": "Your account was deleted",
+    "clean_one": "Remove {{count}} unused image ({{size}})",
+    "clean_other": "Remove {{count}} unused images ({{size}})",
+    "cleanDone_one": "Removed {{count}} image",
+    "cleanDone_other": "Removed {{count}} images"
   },
   "stats": {
     "title": "Statistics",

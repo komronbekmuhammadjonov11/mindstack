@@ -294,7 +294,11 @@
     "deleteWarning": "Buni qaytarib bo'lmaydi. Kerak bo'lsa, avval ma'lumotlaringizni yuklab oling.",
     "deleteConfirm": "Ha, hisobni o'chirish",
     "cancel": "Bekor qilish",
-    "accountDeleted": "Hisobingiz o'chirildi"
+    "accountDeleted": "Hisobingiz o'chirildi",
+    "clean_one": "Ishlatilmayotgan {{count}} ta rasmni o'chirish ({{size}})",
+    "clean_other": "Ishlatilmayotgan {{count}} ta rasmni o'chirish ({{size}})",
+    "cleanDone_one": "{{count}} ta rasm o'chirildi",
+    "cleanDone_other": "{{count}} ta rasm o'chirildi"
   },
   "stats": {
     "title": "Statistika",

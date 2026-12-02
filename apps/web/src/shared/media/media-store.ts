@@ -19,7 +19,9 @@ export async function saveImage(file: Blob): Promise<string> {
   if (file.size > MAX_IMAGE_BYTES) throw new ImageTooLargeError();
   const { blob, width, height } = await prepareImage(file);
   const id = await sha256Hex(blob);
-  if (!(await db.media.get(id))) {
+  const existing = await db.media.get(id);
+  // A record removed as unused is brought back, with its file, and uploaded again.
+  if (!existing || existing.deletedAt !== null || !existing.blob) {
     const now = Date.now();
     await db.media.put({
       id,
@@ -28,7 +30,7 @@ export async function saveImage(file: Blob): Promise<string> {
       width,
       height,
       blob,
-      createdAt: now,
+      createdAt: existing?.createdAt ?? now,
       updatedAt: now,
       deletedAt: null,
     });

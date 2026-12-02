@@ -31,4 +31,9 @@ export interface MediaDownloadResponse {
   url: string;
 }
 
+/** How many stored files the server removed because no note uses them any more. */
+export interface MediaCleanupResponse {
+  removed: number;
+}
+
 export const MediaErrorCode = { NotConfigured: "media_not_configured" } as const;
