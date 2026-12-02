@@ -6,4 +6,5 @@ export * from "./i18n/index.js";
 export * from "./media/index.js";
 export * from "./note/index.js";
 export * from "./review/index.js";
+export * from "./share/index.js";
 export * from "./sync/index.js";

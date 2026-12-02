@@ -494,5 +494,37 @@
     "streak_other": "{{formatted}} kunlik seriya",
     "learned_one": "{{formatted}} ta o'rganilgan karta",
     "learned_other": "{{formatted}} ta o'rganilgan karta"
+  },
+  "share": {
+    "title": "Havola orqali ulashish",
+    "signInFirst": "Ulashish uchun hisobga kiring: havola serverda saqlanadi.",
+    "loading": "Yuklanmoqda…",
+    "intro": "Havola yarating va uni istalgan odamga yuboring. U kartalarni o'z kolleksiyasiga nusxalab oladi. Sub-decklar ham kiradi.",
+    "create": "Havola yaratish",
+    "link": "Havola",
+    "copy": "Nusxalash",
+    "copied": "Havola nusxalandi",
+    "copyFailed": "Nusxalab bo'lmadi",
+    "send": "Yuborish",
+    "status_one": "{{count}} ta yozuv, {{date}} holatida",
+    "status_other": "{{count}} ta yozuv, {{date}} holatida",
+    "update": "Kartalarni yangilash",
+    "updated": "Havoladagi kartalar yangilandi",
+    "stop": "Ulashishni to'xtatish",
+    "stopped": "Havola o'chirildi",
+    "empty": "Bu deckda hali karta yo'q"
+  },
+  "sharedDeck": {
+    "title": "Ulashilgan deck",
+    "notFound": "Havola topilmadi yoki o'chirilgan",
+    "notes_one": "{{count}} ta yozuv",
+    "notes_other": "{{count}} ta yozuv",
+    "by": "muallif: {{name}}",
+    "copy": "Kolleksiyamga qo'shish",
+    "copying": "Qo'shilmoqda…",
+    "copied": "Deck qo'shildi",
+    "hint": "Nusxa sizniki bo'ladi: muallif keyin o'zgartirsa, sizdagi kartalar o'zgarmaydi.",
+    "more_one": "Yana {{count}} ta yozuv",
+    "more_other": "Yana {{count}} ta yozuv"
   }
 }

@@ -494,5 +494,37 @@
     "streak_other": "{{formatted}}-day streak",
     "learned_one": "{{formatted}} card learned",
     "learned_other": "{{formatted}} cards learned"
+  },
+  "share": {
+    "title": "Share by link",
+    "signInFirst": "Sign in to share: the link is kept on the server.",
+    "loading": "Loading…",
+    "intro": "Create a link and send it to anyone. They can copy the cards into their own collection. Sub-decks are included.",
+    "create": "Create link",
+    "link": "Link",
+    "copy": "Copy",
+    "copied": "Link copied",
+    "copyFailed": "Couldn't copy",
+    "send": "Send",
+    "status_one": "{{count}} note, as of {{date}}",
+    "status_other": "{{count}} notes, as of {{date}}",
+    "update": "Update cards",
+    "updated": "The cards behind the link are updated",
+    "stop": "Stop sharing",
+    "stopped": "Link removed",
+    "empty": "This deck has no cards yet"
+  },
+  "sharedDeck": {
+    "title": "Shared deck",
+    "notFound": "This link doesn't exist or was removed",
+    "notes_one": "{{count}} note",
+    "notes_other": "{{count}} notes",
+    "by": "by {{name}}",
+    "copy": "Add to my collection",
+    "copying": "Adding…",
+    "copied": "Deck added",
+    "hint": "The copy is yours: if the author changes the deck later, your cards stay as they are.",
+    "more_one": "{{count}} more note",
+    "more_other": "{{count}} more notes"
   }
 }

@@ -26,6 +26,7 @@ import { Route as FocusAuthIndexRouteImport } from './routes/_focus/auth.index'
 import { Route as FocusAuthForgotRouteImport } from './routes/_focus/auth.forgot'
 import { Route as FocusImportAnkiRouteImport } from './routes/_focus/import.anki'
 import { Route as FocusNotesNoteIdRouteImport } from './routes/_focus/notes.$noteId'
+import { Route as FocusSharedSlugRouteImport } from './routes/_focus/shared.$slug'
 import { Route as ShellDecksIndexRouteImport } from './routes/_shell/decks.index'
 import { Route as FocusDecksDeckIdAddRouteImport } from './routes/_focus/decks.$deckId.add'
 import { Route as FocusDecksDeckIdImportRouteImport } from './routes/_focus/decks.$deckId.import'
@@ -114,6 +115,11 @@ const FocusNotesNoteIdRoute = FocusNotesNoteIdRouteImport.update({
   path: '/notes/$noteId',
   getParentRoute: () => FocusRoute,
 } as any)
+const FocusSharedSlugRoute = FocusSharedSlugRouteImport.update({
+  id: '/shared/$slug',
+  path: '/shared/$slug',
+  getParentRoute: () => FocusRoute,
+} as any)
 const ShellDecksIndexRoute = ShellDecksIndexRouteImport.update({
   id: '/decks/',
   path: '/decks/',
@@ -150,6 +156,7 @@ export interface FileRoutesByFullPath {
   '/auth/forgot': typeof FocusAuthForgotRoute
   '/import/anki': typeof FocusImportAnkiRoute
   '/notes/$noteId': typeof FocusNotesNoteIdRoute
+  '/shared/$slug': typeof FocusSharedSlugRoute
   '/auth/': typeof FocusAuthIndexRoute
   '/decks/': typeof ShellDecksIndexRoute
   '/decks/$deckId/add': typeof FocusDecksDeckIdAddRoute
@@ -171,6 +178,7 @@ export interface FileRoutesByTo {
   '/auth/forgot': typeof FocusAuthForgotRoute
   '/import/anki': typeof FocusImportAnkiRoute
   '/notes/$noteId': typeof FocusNotesNoteIdRoute
+  '/shared/$slug': typeof FocusSharedSlugRoute
   '/auth': typeof FocusAuthIndexRoute
   '/decks': typeof ShellDecksIndexRoute
   '/decks/$deckId/add': typeof FocusDecksDeckIdAddRoute
@@ -195,6 +203,7 @@ export interface FileRoutesById {
   '/_focus/auth/forgot': typeof FocusAuthForgotRoute
   '/_focus/import/anki': typeof FocusImportAnkiRoute
   '/_focus/notes/$noteId': typeof FocusNotesNoteIdRoute
+  '/_focus/shared/$slug': typeof FocusSharedSlugRoute
   '/_focus/auth/': typeof FocusAuthIndexRoute
   '/_shell/decks/': typeof ShellDecksIndexRoute
   '/_focus/decks/$deckId/add': typeof FocusDecksDeckIdAddRoute
@@ -218,6 +227,7 @@ export interface FileRouteTypes {
     | '/auth/forgot'
     | '/import/anki'
     | '/notes/$noteId'
+    | '/shared/$slug'
     | '/auth/'
     | '/decks/'
     | '/decks/$deckId/add'
@@ -239,6 +249,7 @@ export interface FileRouteTypes {
     | '/auth/forgot'
     | '/import/anki'
     | '/notes/$noteId'
+    | '/shared/$slug'
     | '/auth'
     | '/decks'
     | '/decks/$deckId/add'
@@ -262,6 +273,7 @@ export interface FileRouteTypes {
     | '/_focus/auth/forgot'
     | '/_focus/import/anki'
     | '/_focus/notes/$noteId'
+    | '/_focus/shared/$slug'
     | '/_focus/auth/'
     | '/_shell/decks/'
     | '/_focus/decks/$deckId/add'
@@ -399,6 +411,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FocusNotesNoteIdRouteImport
       parentRoute: typeof FocusRoute
     }
+    '/_focus/shared/$slug': {
+      id: '/_focus/shared/$slug'
+      path: '/shared/$slug'
+      fullPath: '/shared/$slug'
+      preLoaderRoute: typeof FocusSharedSlugRouteImport
+      parentRoute: typeof FocusRoute
+    }
     '/_shell/decks/': {
       id: '/_shell/decks/'
       path: '/decks'
@@ -437,6 +456,7 @@ interface FocusRouteChildren {
   FocusAuthForgotRoute: typeof FocusAuthForgotRoute
   FocusImportAnkiRoute: typeof FocusImportAnkiRoute
   FocusNotesNoteIdRoute: typeof FocusNotesNoteIdRoute
+  FocusSharedSlugRoute: typeof FocusSharedSlugRoute
   FocusAuthIndexRoute: typeof FocusAuthIndexRoute
   FocusDecksDeckIdAddRoute: typeof FocusDecksDeckIdAddRoute
   FocusDecksDeckIdImportRoute: typeof FocusDecksDeckIdImportRoute
@@ -449,6 +469,7 @@ const FocusRouteChildren: FocusRouteChildren = {
   FocusAuthForgotRoute: FocusAuthForgotRoute,
   FocusImportAnkiRoute: FocusImportAnkiRoute,
   FocusNotesNoteIdRoute: FocusNotesNoteIdRoute,
+  FocusSharedSlugRoute: FocusSharedSlugRoute,
   FocusAuthIndexRoute: FocusAuthIndexRoute,
   FocusDecksDeckIdAddRoute: FocusDecksDeckIdAddRoute,
   FocusDecksDeckIdImportRoute: FocusDecksDeckIdImportRoute,

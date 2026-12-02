@@ -11,6 +11,7 @@ import {
   Plus,
   Puzzle,
   Settings2,
+  Share2,
   Trash2,
   Upload,
 } from "lucide-react";
@@ -60,6 +61,9 @@ const CustomStudyDialog = lazy(async () => ({
 const DeckOptionsDialog = lazy(async () => ({
   default: (await import("@/features/deck/options")).DeckOptionsDialog,
 }));
+const ShareDeckDialog = lazy(async () => ({
+  default: (await import("@/features/deck/share")).ShareDeckDialog,
+}));
 const CreateDeckDialog = lazy(async () => ({
   default: (await import("@/features/deck/create")).CreateDeckDialog,
 }));
@@ -74,7 +78,9 @@ export function DeckPage({ deckId }: { deckId: string }) {
   const data = useStudyData(studyDayStart(now));
   const notes = useDeckNotes(deckId);
   const deleteDeck = useDeleteDeck();
-  const [dialog, setDialog] = useState<"rename" | "subdeck" | "custom" | "options" | null>(null);
+  const [dialog, setDialog] = useState<
+    "rename" | "subdeck" | "custom" | "options" | "share" | null
+  >(null);
 
   if (deck === undefined || !decks || !data) return <TopBar />;
   if (deck === null) return <NotFound title={t("deck.notFound")} />;
@@ -140,6 +146,10 @@ export function DeckPage({ deckId }: { deckId: string }) {
                 <DropdownMenuItem onClick={() => setDialog("options")}>
                   <Settings2 />
                   {t("deckOptions.title")}
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setDialog("share")}>
+                  <Share2 />
+                  {t("share.title")}
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => void exportToAnki()}>
                   <Download />
@@ -287,6 +297,9 @@ export function DeckPage({ deckId }: { deckId: string }) {
         )}
         {dialog === "subdeck" && (
           <CreateDeckDialog open parentId={deckId} onOpenChange={() => setDialog(null)} />
+        )}
+        {dialog === "share" && (
+          <ShareDeckDialog deck={deck} open onOpenChange={() => setDialog(null)} />
         )}
         {dialog === "options" && (
           <DeckOptionsDialog deck={deck} open onOpenChange={() => setDialog(null)} />

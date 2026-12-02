@@ -1,4 +1,5 @@
 import {
+  CopyObjectCommand,
   CreateBucketCommand,
   DeleteObjectsCommand,
   GetObjectCommand,
@@ -109,10 +110,33 @@ export class StorageService implements OnModuleInit {
     }
   }
 
+  /** Whether files can be stored at all. */
+  get enabled(): boolean {
+    return this.client !== null && this.bucket !== null;
+  }
+
+  /** Copies a stored file. False when the source does not exist. */
+  async copy(from: string, to: string): Promise<boolean> {
+    const { client, bucket } = this.configured();
+    try {
+      await client.send(
+        new CopyObjectCommand({ Bucket: bucket, CopySource: `${bucket}/${from}`, Key: to }),
+      );
+      return true;
+    } catch (error) {
+      if ((error as { name?: string }).name === "NoSuchKey") return false;
+      throw error;
+    }
+  }
+
   /** Deletes all of a user's files, for account deletion. Does nothing without storage. */
-  async deleteUserFiles(userId: string): Promise<void> {
+  deleteUserFiles(userId: string): Promise<void> {
+    return this.deletePrefix(`users/${userId}/`);
+  }
+
+  /** Deletes every file whose key starts with the prefix. Does nothing without storage. */
+  async deletePrefix(prefix: string): Promise<void> {
     if (!this.client || !this.bucket) return;
-    const prefix = `users/${userId}/`;
     let token: string | undefined;
     do {
       const page = await this.client.send(
