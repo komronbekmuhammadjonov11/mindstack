@@ -1,4 +1,5 @@
 import { db, requestPersistentStorage } from "@/shared/db";
+import { downloadMedia } from "./media-transfer";
 import { MAX_IMAGE_BYTES, prepareImage } from "./prepare-image";
 
 async function sha256Hex(blob: Blob): Promise<string> {
@@ -40,12 +41,20 @@ export async function saveImage(file: Blob): Promise<string> {
 // does not re-read IndexedDB and its image appears immediately.
 const urls = new Map<string, Promise<string | null>>();
 
-/** A displayable URL for a media ID, or null if the file is not on this device. */
+/**
+ * A displayable URL for a media ID. Images added on another device are downloaded on first use
+ * and kept locally from then on. Null when the file cannot be had right now (offline, signed out).
+ */
 export function getMediaUrl(id: string): Promise<string | null> {
   let url = urls.get(id);
   if (!url) {
-    url = db.media.get(id).then((media) => (media ? URL.createObjectURL(media.blob) : null));
+    url = (async () => {
+      const blob = (await db.media.get(id))?.blob ?? (await downloadMedia(id));
+      return blob ? URL.createObjectURL(blob) : null;
+    })();
     urls.set(id, url);
+    // Don't remember a miss: the next look may succeed once the device is online.
+    void url.then((value) => value === null && urls.delete(id));
   }
   return url;
 }

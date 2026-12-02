@@ -12,3 +12,23 @@ export interface MediaRecord {
   updatedAt: number;
   deletedAt: number | null;
 }
+
+/** Largest image file the server accepts. Images are shrunk on the device well below this. */
+export const MAX_MEDIA_BYTES = 25 * 1024 * 1024;
+
+export interface MediaUploadRequest {
+  id: string;
+  mime: string;
+  size: number;
+}
+
+/** Either the file is already stored, or where and how to upload it. */
+export type MediaUploadResponse =
+  | { exists: true }
+  | { exists: false; url: string; headers: Record<string, string> };
+
+export interface MediaDownloadResponse {
+  url: string;
+}
+
+export const MediaErrorCode = { NotConfigured: "media_not_configured" } as const;

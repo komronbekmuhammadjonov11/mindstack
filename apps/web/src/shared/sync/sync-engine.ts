@@ -8,8 +8,8 @@ import {
 } from "@flashcard/shared";
 import type { Table } from "dexie";
 import { ApiError, apiRequest, NetworkError } from "@/shared/api";
-import { clearLocalData, db } from "@/shared/db";
-import { forgetMediaUrls } from "@/shared/media";
+import { clearLocalData, db, type StoredMedia } from "@/shared/db";
+import { forgetMediaUrls, uploadMedia } from "@/shared/media";
 import { useSyncStatus } from "./sync-status";
 
 /*
@@ -22,10 +22,12 @@ import { useSyncStatus } from "./sync-status";
  *
  * Pull: changes after the server cursor come down and are kept only when newer than the local
  * copy (last write wins, the same rule the server applies).
+ *
+ * Images: the file is uploaded to storage before its record is pushed, and downloaded on first
+ * display on other devices (see shared/media).
  */
 
-/** Media is added once images can be uploaded; until then image files stay on each device. */
-const TABLES: readonly SyncTable[] = SYNC_TABLES.filter((table) => table !== "media");
+const TABLES = SYNC_TABLES;
 /** Below the server's limit of 500 per request. */
 const BATCH_SIZE = 400;
 /** Re-send a little before the mark, for edits that landed in the same millisecond as it. */
@@ -59,7 +61,18 @@ async function push(meta: SyncMeta): Promise<void> {
   for (const name of TABLES) {
     const startedAt = Date.now();
     const since = (meta.pushedAt[name] ?? 0) - OVERLAP_MS;
-    const rows = await table(name).where(versionIndex(name)).above(since).toArray();
+    let rows = await table(name).where(versionIndex(name)).above(since).toArray();
+    let complete = true;
+    if (name === "media") {
+      // An image record goes up only once its file is in storage, so other devices never see a
+      // record whose file they cannot download.
+      const uploaded: Record<string, unknown>[] = [];
+      for (const row of rows as unknown as StoredMedia[]) {
+        if (row.uploadedAt || (await uploadMedia(row))) uploaded.push(toWire(row));
+        else complete = false;
+      }
+      rows = uploaded;
+    }
     for (let index = 0; index < rows.length; index += BATCH_SIZE) {
       const changes: SyncChange[] = rows
         .slice(index, index + BATCH_SIZE)
@@ -72,15 +85,24 @@ async function push(meta: SyncMeta): Promise<void> {
       if (result.rejected.length > 0)
         console.warn("Sync: rows rejected by the server", result.rejected);
     }
-    meta.pushedAt[name] = startedAt;
+    // If an image could not be uploaded (no storage on the server), try it again next time.
+    if (complete) meta.pushedAt[name] = startedAt;
     await writeMeta(meta);
   }
+}
+
+/** The synced part of an image record: the file and local bookkeeping stay behind. */
+function toWire({
+  blob: _blob,
+  uploadedAt: _uploadedAt,
+  ...record
+}: StoredMedia): Record<string, unknown> {
+  return { ...record };
 }
 
 async function applyChanges(changes: SyncChange[]): Promise<void> {
   const byTable = new Map<SyncTable, Record<string, unknown>[]>();
   for (const change of changes) {
-    if (!TABLES.includes(change.table)) continue;
     byTable.set(change.table, [...(byTable.get(change.table) ?? []), change.row]);
   }
   if (byTable.size === 0) return;
@@ -90,9 +112,13 @@ async function applyChanges(changes: SyncChange[]): Promise<void> {
     async () => {
       for (const [name, rows] of byTable) {
         const existing = await table(name).bulkGet(rows.map((row) => String(row.id)));
-        const newer = rows.filter((row, index) => {
+        const newer = rows.flatMap((row, index) => {
           const local = existing[index];
-          return !local || rowVersion(name, row) > rowVersion(name, local);
+          if (local && rowVersion(name, row) <= rowVersion(name, local)) return [];
+          // Image records arrive without the file: keep the local copy, or note that it is on the server.
+          if (name === "media")
+            return [{ ...row, blob: local?.blob, uploadedAt: local?.uploadedAt ?? Date.now() }];
+          return [row];
         });
         await table(name).bulkPut(newer);
       }

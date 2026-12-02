@@ -12,7 +12,10 @@ import { migrateToSimpleCards } from "./migrations/simple-cards";
 
 /** A media record together with the file itself. */
 export interface StoredMedia extends MediaRecord {
-  blob: Blob;
+  /** Missing until downloaded, for images that came from another device. */
+  blob?: Blob;
+  /** When the file reached the server; unset until then. Never synced. */
+  uploadedAt?: number;
 }
 
 /** Small key-value records the app keeps for itself, such as sync progress. Never synced. */
