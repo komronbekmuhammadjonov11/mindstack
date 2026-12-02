@@ -7,6 +7,8 @@ import { Label } from "@/shared/ui/label";
 import { NativeSelect } from "@/shared/ui/native-select";
 
 const RETENTION_OPTIONS = [0.8, 0.85, 0.9, 0.95] as const;
+/** Midnight to noon: later than that would make "today" mostly yesterday. */
+const DAY_START_HOURS = Array.from({ length: 13 }, (_, hour) => hour);
 
 /** Daily limits and target retention. Changes save immediately. */
 export function StudySettingsForm() {
@@ -52,6 +54,21 @@ export function StudySettingsForm() {
             className="h-11 text-base"
           />
         </div>
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor={`${id}-day-start`}>{t("studySettings.dayStart")}</Label>
+        <NativeSelect
+          id={`${id}-day-start`}
+          value={String(config.dayStartHour)}
+          onChange={(event) => void saveDeckConfig({ dayStartHour: Number(event.target.value) })}
+        >
+          {DAY_START_HOURS.map((hour) => (
+            <option key={hour} value={hour}>
+              {`${String(hour).padStart(2, "0")}:00`}
+            </option>
+          ))}
+        </NativeSelect>
+        <p className="text-sm text-muted-foreground">{t("studySettings.dayStartHint")}</p>
       </div>
       <div className="grid gap-2">
         <Label htmlFor={`${id}-retention`}>{t("studySettings.retention")}</Label>

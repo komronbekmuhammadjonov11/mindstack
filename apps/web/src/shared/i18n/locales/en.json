@@ -162,7 +162,9 @@
     "reviewsPerDay": "Maximum reviews per day",
     "retention": "Desired retention",
     "retentionOption": "{{percent}}%",
-    "retentionHint": "Higher means more reviews but less forgetting. 90% suits most people."
+    "retentionHint": "Higher means more reviews but less forgetting. 90% suits most people.",
+    "dayStart": "New day starts at",
+    "dayStartHint": "Reviews before this hour count towards the previous day. Handy if you study late at night."
   },
   "settings": {
     "title": "Settings",

@@ -15,6 +15,8 @@ export interface DeckConfig {
   maximumInterval: number;
   /** Hide the other cards of a note for the rest of the day once one of them is answered. */
   burySiblings: boolean;
+  /** Local hour (0–23) at which a new study day begins, so late-night study counts as today. */
+  dayStartHour: number;
   createdAt: number;
   updatedAt: number;
   deletedAt: number | null;
@@ -32,6 +34,7 @@ export const DEFAULT_DECK_CONFIG: DeckConfig = {
   desiredRetention: 0.9,
   maximumInterval: 36500,
   burySiblings: true,
+  dayStartHour: 4,
   createdAt: 0,
   updatedAt: 0,
   deletedAt: null,

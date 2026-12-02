@@ -13,4 +13,6 @@ export const deckConfigSchema = z.object({
   desiredRetention: z.number().min(0.7).max(0.99),
   maximumInterval: z.number().int().min(1).max(36500),
   burySiblings: z.boolean(),
+  // Defaulted so rows from clients that predate the setting stay valid.
+  dayStartHour: z.number().int().min(0).max(23).default(4),
 }) satisfies z.ZodType<DeckConfig>;

@@ -162,7 +162,9 @@
     "reviewsPerDay": "Kuniga takrorlash chegarasi",
     "retention": "Eslab qolish darajasi",
     "retentionOption": "{{percent}}%",
-    "retentionHint": "Daraja qanchalik yuqori bo'lsa, takrorlash shunchalik ko'p, lekin unutish kam bo'ladi. Ko'pchilik uchun 90% mos."
+    "retentionHint": "Daraja qanchalik yuqori bo'lsa, takrorlash shunchalik ko'p, lekin unutish kam bo'ladi. Ko'pchilik uchun 90% mos.",
+    "dayStart": "Yangi kun boshlanishi",
+    "dayStartHint": "Shu soatgacha qilingan takrorlar oldingi kunga hisoblanadi. Kechasi o'qiydiganlar uchun qulay."
   },
   "settings": {
     "title": "Sozlamalar",

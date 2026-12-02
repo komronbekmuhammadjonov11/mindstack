@@ -1,5 +1,5 @@
 import { CardState } from "@flashcard/shared";
-import { DEFAULT_DAY_START_HOUR, studyDayEnd } from "./study-day.js";
+import { studyDayEnd } from "./study-day.js";
 
 /** The card fields the queue needs. Callers pass full cards and get the same objects back. */
 export interface QueueCard {
@@ -55,7 +55,7 @@ export const LEARN_AHEAD_MS = 20 * 60_000;
 
 export function buildQueue<C extends QueueCard>(input: QueueInput<C>): StudyQueue<C> {
   const { cards, todayLogs, limits, now } = input;
-  const dayEnd = studyDayEnd(now, input.dayStartHour ?? DEFAULT_DAY_START_HOUR);
+  const dayEnd = studyDayEnd(now, input.dayStartHour);
 
   let newIntroduced = 0;
   let reviewsDone = 0;

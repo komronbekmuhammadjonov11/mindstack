@@ -79,11 +79,9 @@ export function useReviewSession(deckId: string | null, mode: StudyMode = "norma
   const load = useCallback(
     async (preferCardId?: string) => {
       const now = Date.now();
-      const [decks, config, data] = await Promise.all([
-        listDecks(),
-        getDeckConfig(),
-        loadStudyData(studyDayStart(now)),
-      ]);
+      // The config first: it sets the day-start hour that studyDayStart uses.
+      const config = await getDeckConfig();
+      const [decks, data] = await Promise.all([listDecks(), loadStudyData(studyDayStart(now))]);
       if (deckId && !decks.some((deck) => deck.id === deckId)) {
         setState({ status: "missing" });
         return;

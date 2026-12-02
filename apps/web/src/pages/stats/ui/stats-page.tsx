@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useStreak } from "@/entities/card";
+import { useDeckConfig } from "@/entities/deck-config";
 import { useNow } from "@/shared/lib/use-now";
 import { CalendarHeatmap } from "@/shared/ui/calendar-heatmap";
 import { ColumnChart } from "@/shared/ui/column-chart";
@@ -33,6 +34,8 @@ function Tile({ label, value }: { label: string; value: string }) {
 export function StatsPage() {
   const { t, i18n } = useTranslation();
   const now = useNow(60_000);
+  // Reading the config applies the user's day-start hour before "today" is worked out.
+  useDeckConfig();
   const today = studyDayStart(now);
   const stats = useStats(today);
   const streak = useStreak(today);
