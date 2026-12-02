@@ -1,18 +1,36 @@
 {
   "meta": {
-    "title": "Mindstack: takrorlash orqali eslab qolish",
-    "description": "Offline ishlaydigan flash kartalar ilovasi. FSRS algoritmi har bir kartani kerakli paytda ko'rsatadi."
+    "title": "Mindstack: flash kartalar bilan takrorlab eslab qolish",
+    "description": "Internetsiz ishlaydigan bepul flash kartalar ilovasi. FSRS algoritmi har bir kartani unutish arafasida ko'rsatadi. Anki decklarini import qiling, telefon va kompyuterda o'rganing."
   },
   "header": {
     "signIn": "Kirish",
-    "language": "Til"
+    "language": "Til",
+    "openApp": "Ilovani ochish"
   },
   "hero": {
+    "badge": "Bepul · Reklamasiz · Internetsiz ishlaydi",
     "title": "O'rganganingizni <accent>unutmang</accent>",
     "text": "Flash kartalar va ilmiy asoslangan takrorlash usuli bilan so'zlar, formulalar va sanalarni uzoq muddatga eslab qoling.",
-    "cta": "Bepul boshlash"
+    "cta": "Bepul boshlash",
+    "secondary": "Qanday ishlaydi",
+    "note": "Ro'yxatdan o'tmasdan ham ishlaydi"
+  },
+  "demo": {
+    "label": "Mindstack'dagi karta namunasi",
+    "front": "apple",
+    "back": "olma",
+    "again": "Yana",
+    "hard": "Qiyin",
+    "good": "Yaxshi",
+    "easy": "Oson",
+    "againIn": "1 daq",
+    "hardIn": "6 daq",
+    "goodIn": "1 kun",
+    "easyIn": "4 kun"
   },
   "features": {
+    "title": "Eslab qolish uchun kerak bo'lgan hamma narsa",
     "offline": {
       "title": "Internetsiz ishlaydi",
       "text": "Kartalar qurilmangizda saqlanadi. Metroda ham, samolyotda ham takrorlashda davom etasiz, internet paydo bo'lganda hammasi o'zi sinxronlanadi."
@@ -24,6 +42,69 @@
     "devices": {
       "title": "Har qanday qurilmada",
       "text": "Telefon, planshet yoki kompyuter: bitta ilova, bir xil ko'rinish. Bosh ekranga o'rnating va oddiy ilovadek ishlating."
+    },
+    "import": {
+      "title": "Anki va jadvallardan import",
+      "text": "Anki'ning .apkg fayllarini o'rganish tarixi va rasmlari bilan ko'chiring yoki matn va jadvaldan bir yo'la yuzlab karta qo'shing."
+    },
+    "voice": {
+      "title": "Eshiting va yozing",
+      "text": "Kartalar tanlangan tilda ovoz chiqarib o'qiladi. Javobni yozib tekshirsangiz, imloni ham mustahkamlaysiz."
+    },
+    "stats": {
+      "title": "O'sishingizni ko'ring",
+      "text": "Kunlik seriya, faollik kalendari, kelgusi takrorlar prognozi va har bir deck bo'yicha natijalar."
     }
+  },
+  "steps": {
+    "title": "Qanday ishlaydi",
+    "one": {
+      "title": "Karta yarating",
+      "text": "Old tomonga savol, orqa tomonga javob yozing. Xohlasangiz rasm va izoh qo'shing yoki tayyor deckni import qiling."
+    },
+    "two": {
+      "title": "Har kuni bir oz takrorlang",
+      "text": "Ilova bugun nimani takrorlash kerakligini o'zi tanlaydi. Kuniga 10–15 daqiqa kifoya."
+    },
+    "three": {
+      "title": "Uzoq muddat eslab qoling",
+      "text": "Har bir javobingizdan keyin keyingi takror sanasi hisoblanadi. Yaxshi bilgan kartalaringiz kamroq, qiyinlari ko'proq chiqadi."
+    }
+  },
+  "faq": {
+    "title": "Ko'p beriladigan savollar",
+    "free": {
+      "q": "Mindstack bepulmi?",
+      "a": "Ha. Kartalar, takrorlash, import va qurilmalar orasida sinxronlash bepul."
+    },
+    "srs": {
+      "q": "Takrorlash usuli qanday ishlaydi?",
+      "a": "Mindstack FSRS algoritmidan foydalanadi. U sizning javoblaringiz asosida har bir kartani qachon unutishingizni taxmin qiladi va kartani aynan shu paytdan oldin ko'rsatadi."
+    },
+    "offline": {
+      "q": "Internet bo'lmasa ishlaydimi?",
+      "a": "Ha. Barcha kartalar qurilmada saqlanadi, takrorlash internetsiz ishlaydi. Akkauntga kirgan bo'lsangiz, o'zgarishlar internet qaytganda sinxronlanadi."
+    },
+    "anki": {
+      "q": "Anki decklarimni ko'chira olamanmi?",
+      "a": "Ha. .apkg yoki .colpkg faylini tanlang: decklar, kartalar, rasmlar va xohlasangiz o'rganish tarixi ham ko'chadi."
+    },
+    "account": {
+      "q": "Ro'yxatdan o'tish shartmi?",
+      "a": "Yo'q. Ilovani darhol ishlatishingiz mumkin. Akkaunt faqat kartalarni boshqa qurilmalar bilan sinxronlash uchun kerak."
+    },
+    "languages": {
+      "q": "Ilova qaysi tillarda?",
+      "a": "O'zbek, rus va ingliz tillarida. Kartalarni esa istalgan tilda yaratishingiz mumkin."
+    }
+  },
+  "cta": {
+    "title": "Bugundan eslab qolishni boshlang",
+    "text": "Birinchi kartangizni bir daqiqada yarating.",
+    "button": "Bepul boshlash"
+  },
+  "footer": {
+    "tagline": "Takrorlash orqali eslab qolish",
+    "app": "Ilova"
   }
 }

@@ -1,18 +1,36 @@
 {
   "meta": {
-    "title": "Mindstack: remember what you learn",
-    "description": "Flash cards that work offline. The FSRS algorithm shows each card right when you need it."
+    "title": "Mindstack: flash cards with spaced repetition",
+    "description": "A free flash card app that works offline. The FSRS algorithm shows each card just before you would forget it. Import Anki decks and study on your phone or computer."
   },
   "header": {
     "signIn": "Sign in",
-    "language": "Language"
+    "language": "Language",
+    "openApp": "Open the app"
   },
   "hero": {
+    "badge": "Free · No ads · Works offline",
     "title": "Never <accent>forget</accent> what you learn",
     "text": "Flash cards and science-backed spaced repetition help you remember words, formulas and dates for the long term.",
-    "cta": "Start for free"
+    "cta": "Start for free",
+    "secondary": "How it works",
+    "note": "Works without an account"
+  },
+  "demo": {
+    "label": "A sample card in Mindstack",
+    "front": "der Apfel",
+    "back": "the apple",
+    "again": "Again",
+    "hard": "Hard",
+    "good": "Good",
+    "easy": "Easy",
+    "againIn": "1m",
+    "hardIn": "6m",
+    "goodIn": "1d",
+    "easyIn": "4d"
   },
   "features": {
+    "title": "Everything you need to remember",
     "offline": {
       "title": "Works offline",
       "text": "Your cards live on your device. Keep reviewing on the subway or on a plane, and everything syncs on its own once you are back online."
@@ -24,6 +42,69 @@
     "devices": {
       "title": "On any device",
       "text": "Phone, tablet or computer: one app with the same look everywhere. Add it to your home screen and use it like a regular app."
+    },
+    "import": {
+      "title": "Import from Anki and spreadsheets",
+      "text": "Bring over Anki .apkg files with their history and images, or add hundreds of cards at once from text or a spreadsheet."
+    },
+    "voice": {
+      "title": "Listen and type",
+      "text": "Cards are read aloud in the language you choose. Type your answers to practise spelling too."
+    },
+    "stats": {
+      "title": "Watch yourself grow",
+      "text": "Daily streaks, an activity calendar, a forecast of upcoming reviews and results for every deck."
     }
+  },
+  "steps": {
+    "title": "How it works",
+    "one": {
+      "title": "Make a card",
+      "text": "Write a question on the front and the answer on the back. Add a picture and a note, or import a ready-made deck."
+    },
+    "two": {
+      "title": "Review a little every day",
+      "text": "The app picks what to review today. Ten to fifteen minutes a day is enough."
+    },
+    "three": {
+      "title": "Remember for the long term",
+      "text": "Every answer sets the date of the next review. Cards you know well come back less often, hard ones more often."
+    }
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "free": {
+      "q": "Is Mindstack free?",
+      "a": "Yes. Cards, reviews, import and sync between your devices are free."
+    },
+    "srs": {
+      "q": "How does the repetition work?",
+      "a": "Mindstack uses the FSRS algorithm. From your answers it estimates when you would forget each card and shows it shortly before then."
+    },
+    "offline": {
+      "q": "Does it work without internet?",
+      "a": "Yes. All your cards are stored on the device, so you can review offline. If you are signed in, changes sync once you are back online."
+    },
+    "anki": {
+      "q": "Can I bring my Anki decks?",
+      "a": "Yes. Choose an .apkg or .colpkg file: decks, cards, images and, if you like, your study history come along."
+    },
+    "account": {
+      "q": "Do I need an account?",
+      "a": "No. You can start right away. An account is only needed to sync your cards between devices."
+    },
+    "languages": {
+      "q": "Which languages is the app in?",
+      "a": "Uzbek, Russian and English. Your cards can be in any language."
+    }
+  },
+  "cta": {
+    "title": "Start remembering today",
+    "text": "Your first card takes a minute to make.",
+    "button": "Start for free"
+  },
+  "footer": {
+    "tagline": "Remember through repetition",
+    "app": "App"
   }
 }
