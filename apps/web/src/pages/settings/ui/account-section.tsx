@@ -1,11 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { CloudOff, LogOut, MailWarning } from "lucide-react";
+import { CloudCheck, CloudOff, LogOut, MailWarning, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { sessionApi, useSession } from "@/entities/session";
 import { useSignOut } from "@/features/sign-out";
 import { errorMessage } from "@/shared/api";
+import { formatRelative } from "@/shared/lib/relative-time";
+import { useNow } from "@/shared/lib/use-now";
+import { cn } from "@/shared/lib/utils";
+import { syncNow, useSyncStatus } from "@/shared/sync";
 import { Button, buttonVariants } from "@/shared/ui/button";
 
 /** Who is signed in, or an invitation to sign in so cards are kept on every device. */
@@ -75,16 +79,56 @@ export function AccountSection() {
         </div>
       )}
 
+      <SyncRow />
+
       <Button
         variant="outline"
         className="h-11 rounded-full"
         onClick={async () => {
-          await signOut();
-          toast(t("account.signedOut"));
+          if (await signOut()) toast(t("account.signedOut"));
+          else toast.error(t("account.signOutOffline"));
         }}
       >
         <LogOut />
         {t("account.signOut")}
+      </Button>
+    </div>
+  );
+}
+
+/** Where syncing stands, with a button to sync right away. */
+function SyncRow() {
+  const { t, i18n } = useTranslation();
+  const { phase, lastSyncedAt } = useSyncStatus();
+  const now = useNow(30_000);
+
+  let text: string;
+  if (phase === "syncing") text = t("sync.syncing");
+  else if (phase === "offline") text = t("sync.offline");
+  else if (phase === "error") text = t("sync.error");
+  else if (lastSyncedAt)
+    text = t("sync.syncedAt", { time: formatRelative(lastSyncedAt, i18n.language, now) });
+  else text = t("sync.notYet");
+
+  return (
+    <div className="flex items-center gap-3 rounded-2xl bg-muted/60 px-3 py-2.5 text-sm">
+      {phase === "offline" || phase === "error" ? (
+        <CloudOff className="size-4.5 shrink-0 text-muted-foreground" />
+      ) : (
+        <CloudCheck className="size-4.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+      )}
+      <span className="flex-1 text-muted-foreground">{text}</span>
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label={t("sync.now")}
+        title={t("sync.now")}
+        disabled={phase === "syncing"}
+        onClick={() => {
+          syncNow().catch((error: unknown) => toast.error(errorMessage(error, t)));
+        }}
+      >
+        <RefreshCw className={cn(phase === "syncing" && "animate-spin")} />
       </Button>
     </div>
   );

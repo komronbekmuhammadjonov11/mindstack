@@ -243,7 +243,8 @@
     "resend": "Qayta yuborish",
     "resent": "Tasdiqlash havolasi qayta yuborildi",
     "signOut": "Chiqish",
-    "signedOut": "Hisobdan chiqdingiz"
+    "signedOut": "Hisobdan chiqdingiz",
+    "signOutOffline": "Chiqishdan oldin o'zgarishlar serverga yuborilishi kerak. Internetga ulanib, qayta urinib ko'ring."
   },
   "apiError": {
     "network": "Serverga ulanib bo'lmadi. Internetni tekshiring.",
@@ -254,5 +255,13 @@
     "invalidInput": "Ma'lumotlar noto'g'ri kiritilgan.",
     "providerNotConfigured": "Bu usul hozircha mavjud emas.",
     "generic": "Nimadir xato ketdi. Qayta urinib ko'ring."
+  },
+  "sync": {
+    "syncing": "Sinxronlanmoqda…",
+    "offline": "Internet yo'q. Ulanganda sinxronlanadi.",
+    "error": "Sinxronlashda xato. Keyinroq yana urinadi.",
+    "syncedAt": "Sinxronlandi: {{time}}",
+    "notYet": "Hali sinxronlanmagan",
+    "now": "Hozir sinxronlash"
   }
 }

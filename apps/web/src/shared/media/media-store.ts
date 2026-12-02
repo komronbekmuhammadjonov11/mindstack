@@ -49,3 +49,9 @@ export function getMediaUrl(id: string): Promise<string | null> {
   }
   return url;
 }
+
+/** Releases every object URL, e.g. after the local data was cleared on sign-out. */
+export function forgetMediaUrls(): void {
+  for (const url of urls.values()) void url.then((value) => value && URL.revokeObjectURL(value));
+  urls.clear();
+}

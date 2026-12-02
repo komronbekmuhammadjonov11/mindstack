@@ -3,6 +3,7 @@ import { Undo2, X } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useDeck } from "@/entities/deck";
+import { pauseSync } from "@/shared/sync";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import { NotFound } from "@/shared/ui/not-found";
 import { ProgressBar } from "@/shared/ui/progress-bar";
@@ -18,6 +19,9 @@ export function StudyPage({ deckId }: { deckId: string | null }) {
   const { t } = useTranslation();
   const deck = useDeck(deckId ?? "");
   const { state, answer, undo, canUndo, stats } = useReviewSession(deckId);
+
+  // No background sync mid-session, so undo never races an upload; it catches up afterwards.
+  useEffect(() => pauseSync(), []);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {

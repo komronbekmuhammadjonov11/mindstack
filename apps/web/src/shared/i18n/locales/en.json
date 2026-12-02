@@ -243,7 +243,8 @@
     "resend": "Resend",
     "resent": "Confirmation link sent again",
     "signOut": "Sign out",
-    "signedOut": "You've signed out"
+    "signedOut": "You've signed out",
+    "signOutOffline": "Your changes need to reach the server before you sign out. Connect to the internet and try again."
   },
   "apiError": {
     "network": "Couldn't reach the server. Check your connection.",
@@ -254,5 +255,13 @@
     "invalidInput": "Some details are not valid.",
     "providerNotConfigured": "This option isn't available yet.",
     "generic": "Something went wrong. Please try again."
+  },
+  "sync": {
+    "syncing": "Syncing…",
+    "offline": "Offline. We'll sync when you're back online.",
+    "error": "Sync failed. We'll try again shortly.",
+    "syncedAt": "Synced {{time}}",
+    "notYet": "Not synced yet",
+    "now": "Sync now"
   }
 }

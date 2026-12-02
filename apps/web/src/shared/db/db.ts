@@ -15,6 +15,12 @@ export interface StoredMedia extends MediaRecord {
   blob: Blob;
 }
 
+/** Small key-value records the app keeps for itself, such as sync progress. Never synced. */
+export interface MetaRecord {
+  key: string;
+  value: unknown;
+}
+
 /**
  * The on-device database (IndexedDB). The UI only ever reads from and writes to this;
  * exchanging data with the server happens separately, in the background.
@@ -27,6 +33,7 @@ export const db = new Dexie("flashcard") as Dexie & {
   cards: EntityTable<Card, "id">;
   reviewLogs: EntityTable<ReviewLog, "id">;
   media: EntityTable<StoredMedia, "id">;
+  meta: EntityTable<MetaRecord, "key">;
 };
 
 // Only indexed fields are listed here; all other fields are stored too.
@@ -45,6 +52,9 @@ db.version(3).stores({
   media: "id, updatedAt",
 });
 db.version(4).stores({}).upgrade(migrateToSimpleCards);
+db.version(5).stores({
+  meta: "key",
+});
 
 /**
  * Asks the browser not to evict our data under storage pressure.
@@ -57,4 +67,14 @@ export async function requestPersistentStorage(): Promise<void> {
   } catch {
     // The app works fine without it.
   }
+}
+
+/**
+ * Empties every table, for signing out: the data is on the server by then, and the next
+ * person to use this device must not see it.
+ */
+export async function clearLocalData(): Promise<void> {
+  await db.transaction("rw", db.tables, async () => {
+    await Promise.all(db.tables.map((table) => table.clear()));
+  });
 }
