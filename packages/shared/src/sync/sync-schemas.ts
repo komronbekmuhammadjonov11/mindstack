@@ -52,6 +52,11 @@ export type PushRequest = z.infer<typeof pushRequestSchema>;
 export interface PushResponse {
   /** How many rows changed on the server; older or identical versions are ignored. */
   applied: number;
+  /**
+   * Rows that failed validation. The rest of the batch is still applied, so one bad row does
+   * not block syncing everything else.
+   */
+  rejected: { table: SyncTable; id: string | null; issues: string[] }[];
 }
 
 export const pullQuerySchema = z.object({
