@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { idSchema, syncedFields, timestampSchema } from "../common/index.js";
-import { cardStateSchema } from "./card-state.js";
+import { cardStateSchema } from "./card-state-schema.js";
 
 /** A card's scheduling state (FSRS). */
 export const cardSrsSchema = z.object({

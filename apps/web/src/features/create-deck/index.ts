@@ -1,1 +1,1 @@
-export { NewDeckDialog } from "./ui/new-deck-dialog";
+export { CreateDeckDialog } from "./ui/create-deck-dialog";

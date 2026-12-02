@@ -1,6 +1,11 @@
 {
   "common": {
-    "close": "Close"
+    "close": "Close",
+    "back": "Back",
+    "save": "Save",
+    "saveError": "Could not save. Please try again.",
+    "toDecks": "Back to decks",
+    "undo": "Undo"
   },
   "nav": {
     "label": "Main",
@@ -12,18 +17,153 @@
     "new": "New deck",
     "create": "Create deck",
     "emptyTitle": "No decks yet",
-    "emptyText": "Create your first deck and add cards to it.",
-    "deleted": "\"{{name}}\" deleted",
-    "undo": "Undo",
-    "deleteLabel": "Delete deck \"{{name}}\""
+    "emptyText": "Create your first deck or start with a sample.",
+    "deleted": "\"{{name}}\" deleted"
   },
-  "newDeck": {
+  "createDeck": {
     "title": "New deck",
+    "subTitle": "New sub-deck",
     "description": "Cards are grouped into decks. You can rename it later.",
     "nameLabel": "Name",
     "namePlaceholder": "For example: English B2",
-    "submit": "Create",
-    "error": "Could not save the deck. Please try again."
+    "parentLabel": "Inside deck",
+    "noParent": "Top level",
+    "submit": "Create"
+  },
+  "renameDeck": {
+    "title": "Rename deck"
+  },
+  "deck": {
+    "study": "Study",
+    "studyNamed": "Study \"{{name}}\"",
+    "menu": "Actions for \"{{name}}\"",
+    "rename": "Rename",
+    "addSubdeck": "Add sub-deck",
+    "delete": "Delete deck",
+    "addCard": "Add card",
+    "import": "Add from a list",
+    "breadcrumb": "Path",
+    "notFound": "Deck not found",
+    "nothingDue": "Everything is reviewed for today",
+    "notes_one": "Cards ({{count}})",
+    "notes_other": "Cards ({{count}})",
+    "noNotes": "This deck has no cards yet.",
+    "showMore_one": "Show {{count}} more",
+    "showMore_other": "Show {{count}} more"
+  },
+  "today": {
+    "due_one": "{{count}} card today",
+    "due_other": "{{count}} card today",
+    "estimate_one": "About {{count}} minute",
+    "estimate_other": "About {{count}} minute",
+    "allDone": "You're done for today",
+    "reviewed_one": "{{count}} card reviewed today",
+    "reviewed_other": "{{count}} card reviewed today"
+  },
+  "queue": {
+    "new": "New",
+    "learning": "Learning",
+    "review": "Review"
+  },
+  "review": {
+    "showAnswer": "Show answer",
+    "again": "Again",
+    "hard": "Hard",
+    "good": "Good",
+    "easy": "Easy",
+    "undo": "Undo last answer",
+    "close": "Close",
+    "doneTitle": "Well done! You're finished for today",
+    "nothingDue": "Nothing to review right now",
+    "emptyDeck": "This deck has no cards yet",
+    "statCards": "cards",
+    "statMinutes": "minutes",
+    "statCorrect": "correct",
+    "learningLater_one": "{{count}} more card comes back in {{minutes}} min.",
+    "learningLater_other": "{{count}} more card comes back in {{minutes}} min.",
+    "backToDeck": "Back to deck"
+  },
+  "interval": {
+    "minute": "{{count}}m",
+    "hour": "{{count}}h",
+    "day": "{{count}}d",
+    "month": "{{count}}mo",
+    "year": "{{count}}y"
+  },
+  "noteType": {
+    "basic": "Basic",
+    "basicReversed": "Two-sided",
+    "cloze": "Cloze",
+    "field": {
+      "front": "Front",
+      "back": "Back",
+      "text": "Text",
+      "extra": "Extra"
+    }
+  },
+  "noteForm": {
+    "addTitle": "Add card",
+    "editTitle": "Edit card",
+    "type": "Card type",
+    "deck": "Deck",
+    "tags": "Tags",
+    "tagsPlaceholder": "For example: verbs b2",
+    "add": "Add",
+    "added": "Card added",
+    "saved": "Saved",
+    "cloze": "Cloze",
+    "clozePlaceholder": "Write the text, select a word and press Cloze",
+    "errorEmptyFront": "Fill in the front.",
+    "errorNoCloze": "Add at least one cloze: select a word and press Cloze."
+  },
+  "notes": {
+    "delete": "Delete card",
+    "deleted": "Card deleted",
+    "notFound": "Card not found"
+  },
+  "import": {
+    "title": "Add from a list",
+    "description": "One card per line: a question and an answer with a separator between them.",
+    "textLabel": "Text",
+    "textPlaceholder": "bonjour - hello\nmerci - thank you\nchat - cat",
+    "chooseFile": "Choose file",
+    "separator": "Separator",
+    "separatorAuto": "Automatic ({{detected}})",
+    "sep": {
+      "tab": "Tab",
+      "semicolon": "Semicolon (;)",
+      "comma": "Comma (,)",
+      "dash": "Dash ( - )"
+    },
+    "cards": "Card type",
+    "skipHeader": "The first row is a header",
+    "preview": "Preview",
+    "summary_one": "{{count}} card will be added.",
+    "summary_other": "{{count}} card will be added.",
+    "skipped_one": "{{count}} row without a question will be skipped.",
+    "skipped_other": "{{count}} row without a question will be skipped.",
+    "submit_one": "Add {{count}} card",
+    "submit_other": "Add {{count}} card",
+    "done_one": "Added {{count}} card",
+    "done_other": "Added {{count}} card"
+  },
+  "sampleDeck": {
+    "add": "Start with a sample"
+  },
+  "studySettings": {
+    "newPerDay": "New cards per day",
+    "reviewsPerDay": "Maximum reviews per day",
+    "retention": "Desired retention",
+    "retentionOption": "{{percent}}%",
+    "retentionHint": "Higher means more reviews but less forgetting. 90% suits most people."
+  },
+  "editor": {
+    "toolbar": "Formatting",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "bulletList": "Bulleted list",
+    "orderedList": "Numbered list"
   },
   "settings": {
     "title": "Settings",
@@ -31,7 +171,8 @@
     "mode": "Mode",
     "color": "Color",
     "language": "Language",
-    "languageError": "Could not load the language. Check your connection and try again."
+    "languageError": "Could not load the language. Check your connection and try again.",
+    "study": "Study"
   },
   "theme": {
     "mode": {

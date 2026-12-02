@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { cardStateSchema } from "../card/index.js";
 import { idSchema, timestampSchema } from "../common/index.js";
-import { ratingSchema } from "./rating.js";
+import { ratingSchema } from "./rating-schema.js";
 
 /** Append-only: never modified after it is written. */
 export const reviewLogSchema = z.object({

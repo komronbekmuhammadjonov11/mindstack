@@ -1,1 +1,1 @@
-export { DeleteDeckButton } from "./ui/delete-deck-button";
+export { useDeleteDeck } from "./model/use-delete-deck";

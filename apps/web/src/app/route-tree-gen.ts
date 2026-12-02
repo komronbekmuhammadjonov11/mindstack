@@ -9,68 +9,204 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ShellRouteImport } from './routes/_shell'
+import { Route as ShellIndexRouteImport } from './routes/_shell/index'
+import { Route as ShellSettingsRouteImport } from './routes/_shell/settings'
+import { Route as StudyDeckIdRouteImport } from './routes/study.$deckId'
+import { Route as ShellNotesNoteIdRouteImport } from './routes/_shell/notes.$noteId'
+import { Route as ShellDecksDeckIdIndexRouteImport } from './routes/_shell/decks.$deckId.index'
+import { Route as ShellDecksDeckIdAddRouteImport } from './routes/_shell/decks.$deckId.add'
+import { Route as ShellDecksDeckIdImportRouteImport } from './routes/_shell/decks.$deckId.import'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ShellRoute = ShellRouteImport.update({
+  id: '/_shell',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SettingsRoute = SettingsRouteImport.update({
+const ShellIndexRoute = ShellIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellSettingsRoute = ShellSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => ShellRoute,
+} as any)
+const StudyDeckIdRoute = StudyDeckIdRouteImport.update({
+  id: '/study/$deckId',
+  path: '/study/$deckId',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ShellNotesNoteIdRoute = ShellNotesNoteIdRouteImport.update({
+  id: '/notes/$noteId',
+  path: '/notes/$noteId',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellDecksDeckIdIndexRoute = ShellDecksDeckIdIndexRouteImport.update({
+  id: '/decks/$deckId/',
+  path: '/decks/$deckId/',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellDecksDeckIdAddRoute = ShellDecksDeckIdAddRouteImport.update({
+  id: '/decks/$deckId/add',
+  path: '/decks/$deckId/add',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellDecksDeckIdImportRoute = ShellDecksDeckIdImportRouteImport.update({
+  id: '/decks/$deckId/import',
+  path: '/decks/$deckId/import',
+  getParentRoute: () => ShellRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/settings': typeof SettingsRoute
+  '/': typeof ShellIndexRoute
+  '/settings': typeof ShellSettingsRoute
+  '/study/$deckId': typeof StudyDeckIdRoute
+  '/notes/$noteId': typeof ShellNotesNoteIdRoute
+  '/decks/$deckId/add': typeof ShellDecksDeckIdAddRoute
+  '/decks/$deckId/import': typeof ShellDecksDeckIdImportRoute
+  '/decks/$deckId/': typeof ShellDecksDeckIdIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/settings': typeof SettingsRoute
+  '/settings': typeof ShellSettingsRoute
+  '/study/$deckId': typeof StudyDeckIdRoute
+  '/': typeof ShellIndexRoute
+  '/notes/$noteId': typeof ShellNotesNoteIdRoute
+  '/decks/$deckId/add': typeof ShellDecksDeckIdAddRoute
+  '/decks/$deckId/import': typeof ShellDecksDeckIdImportRoute
+  '/decks/$deckId': typeof ShellDecksDeckIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/settings': typeof SettingsRoute
+  '/_shell': typeof ShellRouteWithChildren
+  '/_shell/settings': typeof ShellSettingsRoute
+  '/study/$deckId': typeof StudyDeckIdRoute
+  '/_shell/': typeof ShellIndexRoute
+  '/_shell/notes/$noteId': typeof ShellNotesNoteIdRoute
+  '/_shell/decks/$deckId/add': typeof ShellDecksDeckIdAddRoute
+  '/_shell/decks/$deckId/import': typeof ShellDecksDeckIdImportRoute
+  '/_shell/decks/$deckId/': typeof ShellDecksDeckIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/settings'
+  fullPaths:
+    | '/'
+    | '/settings'
+    | '/study/$deckId'
+    | '/notes/$noteId'
+    | '/decks/$deckId/add'
+    | '/decks/$deckId/import'
+    | '/decks/$deckId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/settings'
-  id: '__root__' | '/' | '/settings'
+  to:
+    | '/settings'
+    | '/study/$deckId'
+    | '/'
+    | '/notes/$noteId'
+    | '/decks/$deckId/add'
+    | '/decks/$deckId/import'
+    | '/decks/$deckId'
+  id:
+    | '__root__'
+    | '/_shell'
+    | '/_shell/settings'
+    | '/study/$deckId'
+    | '/_shell/'
+    | '/_shell/notes/$noteId'
+    | '/_shell/decks/$deckId/add'
+    | '/_shell/decks/$deckId/import'
+    | '/_shell/decks/$deckId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  SettingsRoute: typeof SettingsRoute
+  ShellRoute: typeof ShellRouteWithChildren
+  StudyDeckIdRoute: typeof StudyDeckIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
+    '/_shell': {
+      id: '/_shell'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof ShellRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/settings': {
-      id: '/settings'
+    '/_shell/': {
+      id: '/_shell/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof ShellIndexRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/settings': {
+      id: '/_shell/settings'
       path: '/settings'
       fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
+      preLoaderRoute: typeof ShellSettingsRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/study/$deckId': {
+      id: '/study/$deckId'
+      path: '/study/$deckId'
+      fullPath: '/study/$deckId'
+      preLoaderRoute: typeof StudyDeckIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_shell/notes/$noteId': {
+      id: '/_shell/notes/$noteId'
+      path: '/notes/$noteId'
+      fullPath: '/notes/$noteId'
+      preLoaderRoute: typeof ShellNotesNoteIdRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/decks/$deckId/': {
+      id: '/_shell/decks/$deckId/'
+      path: '/decks/$deckId'
+      fullPath: '/decks/$deckId/'
+      preLoaderRoute: typeof ShellDecksDeckIdIndexRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/decks/$deckId/add': {
+      id: '/_shell/decks/$deckId/add'
+      path: '/decks/$deckId/add'
+      fullPath: '/decks/$deckId/add'
+      preLoaderRoute: typeof ShellDecksDeckIdAddRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/decks/$deckId/import': {
+      id: '/_shell/decks/$deckId/import'
+      path: '/decks/$deckId/import'
+      fullPath: '/decks/$deckId/import'
+      preLoaderRoute: typeof ShellDecksDeckIdImportRouteImport
+      parentRoute: typeof ShellRoute
     }
   }
 }
 
+interface ShellRouteChildren {
+  ShellSettingsRoute: typeof ShellSettingsRoute
+  ShellIndexRoute: typeof ShellIndexRoute
+  ShellNotesNoteIdRoute: typeof ShellNotesNoteIdRoute
+  ShellDecksDeckIdAddRoute: typeof ShellDecksDeckIdAddRoute
+  ShellDecksDeckIdImportRoute: typeof ShellDecksDeckIdImportRoute
+  ShellDecksDeckIdIndexRoute: typeof ShellDecksDeckIdIndexRoute
+}
+
+const ShellRouteChildren: ShellRouteChildren = {
+  ShellSettingsRoute: ShellSettingsRoute,
+  ShellIndexRoute: ShellIndexRoute,
+  ShellNotesNoteIdRoute: ShellNotesNoteIdRoute,
+  ShellDecksDeckIdAddRoute: ShellDecksDeckIdAddRoute,
+  ShellDecksDeckIdImportRoute: ShellDecksDeckIdImportRoute,
+  ShellDecksDeckIdIndexRoute: ShellDecksDeckIdIndexRoute,
+}
+
+const ShellRouteWithChildren = ShellRoute._addFileChildren(ShellRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  SettingsRoute: SettingsRoute,
+  ShellRoute: ShellRouteWithChildren,
+  StudyDeckIdRoute: StudyDeckIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

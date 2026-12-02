@@ -1,0 +1,166 @@
+import { RATINGS, Rating } from "@flashcard/shared";
+import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { CardFace, QueueCountsView } from "@/entities/card";
+import { RatingButtons } from "@/features/review-card";
+import { cn } from "@/shared/lib/utils";
+import { Button } from "@/shared/ui/button";
+import type { CurrentCard } from "../model/use-review-session";
+
+/** How far a card must be dragged sideways to count as an answer. */
+const SWIPE_THRESHOLD = 96;
+
+function isTyping(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
+  );
+}
+
+interface ReviewCardProps {
+  current: CurrentCard;
+  onRate: (rating: Rating) => void;
+}
+
+/**
+ * One card: tap or Space shows the answer, then 1–4 (or Space for Good) answer it. On touch
+ * screens the answer can also be swiped: right for Good, left for Again. Mounted once per card,
+ * so every card starts on its front.
+ */
+export function ReviewCard({ current, onRate }: ReviewCardProps) {
+  const { t } = useTranslation();
+  const [revealed, setRevealed] = useState(false);
+  const [dragX, setDragX] = useState(0);
+  const dragStart = useRef<number | null>(null);
+
+  function rate(rating: Rating) {
+    navigator.vibrate?.(8);
+    onRate(rating);
+  }
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (isTyping(event.target) || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key === " " || event.key === "Enter") {
+        event.preventDefault();
+        if (revealed) rate(Rating.Good);
+        else setRevealed(true);
+        return;
+      }
+      const index = Number(event.key) - 1;
+      const rating = RATINGS[index];
+      if (revealed && rating) rate(rating);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
+  function onPointerDown(event: PointerEvent) {
+    if (!revealed || event.pointerType === "mouse") return;
+    dragStart.current = event.clientX;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+  function onPointerMove(event: PointerEvent) {
+    if (dragStart.current !== null) setDragX(event.clientX - dragStart.current);
+  }
+  function onPointerEnd() {
+    if (dragStart.current === null) return;
+    dragStart.current = null;
+    if (dragX > SWIPE_THRESHOLD) rate(Rating.Good);
+    else if (dragX < -SWIPE_THRESHOLD) rate(Rating.Again);
+    else setDragX(0);
+  }
+
+  const swipe = Math.max(-1, Math.min(1, dragX / SWIPE_THRESHOLD));
+  const face =
+    "flex min-h-64 w-full items-center justify-center rounded-3xl border bg-card p-6 shadow-sm [backface-visibility:hidden] [grid-area:1/1] sm:min-h-80 sm:p-10";
+
+  return (
+    <>
+      <div className="flex justify-center pb-1">
+        <QueueCountsView counts={current.counts} active={current.kind} />
+      </div>
+
+      <main className="flex flex-1 overflow-y-auto px-4">
+        <div className="m-auto w-full max-w-2xl py-4 [perspective:1600px]">
+          <div
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerEnd}
+            onPointerCancel={onPointerEnd}
+            className={cn(
+              "relative touch-pan-y",
+              dragStart.current === null && "transition-transform duration-200",
+            )}
+            style={{
+              transform: dragX ? `translateX(${dragX}px) rotate(${dragX / 30}deg)` : undefined,
+            }}
+          >
+            <div
+              className={cn(
+                "grid transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none",
+                revealed && "[transform:rotateY(180deg)]",
+              )}
+            >
+              <button
+                type="button"
+                onClick={() => setRevealed(true)}
+                aria-hidden={revealed}
+                tabIndex={revealed ? -1 : 0}
+                aria-label={t("review.showAnswer")}
+                className={cn(
+                  face,
+                  "cursor-pointer text-left outline-none focus-visible:ring-3 focus-visible:ring-ring",
+                )}
+              >
+                <CardFace html={current.front} />
+              </button>
+              <section
+                aria-hidden={!revealed}
+                aria-live="polite"
+                className={cn(face, "[transform:rotateY(180deg)]")}
+              >
+                {revealed && <CardFace html={current.back} />}
+              </section>
+            </div>
+            {swipe !== 0 && (
+              <span
+                aria-hidden
+                className={cn(
+                  "pointer-events-none absolute top-4 rounded-lg px-3 py-1 text-sm font-semibold",
+                  swipe > 0
+                    ? "left-4 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    : "right-4 bg-rose-500/15 text-rose-700 dark:text-rose-300",
+                )}
+                style={{ opacity: Math.abs(swipe) }}
+              >
+                {t(swipe > 0 ? "review.good" : "review.again")}
+              </span>
+            )}
+          </div>
+        </div>
+      </main>
+
+      <footer className="px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto max-w-2xl">
+          {revealed ? (
+            <RatingButtons
+              card={current.card}
+              scheduler={current.scheduler}
+              shownAt={current.shownAt}
+              onRate={rate}
+            />
+          ) : (
+            <Button
+              onClick={() => setRevealed(true)}
+              className="h-16 w-full text-base"
+              aria-keyshortcuts="Space"
+            >
+              {t("review.showAnswer")}
+            </Button>
+          )}
+        </div>
+      </footer>
+    </>
+  );
+}

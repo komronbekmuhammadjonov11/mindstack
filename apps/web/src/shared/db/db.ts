@@ -1,4 +1,4 @@
-import type { Card, Deck, Note, NoteType, ReviewLog } from "@flashcard/shared";
+import type { Card, Deck, DeckConfig, Note, NoteType, ReviewLog } from "@flashcard/shared";
 import Dexie, { type EntityTable } from "dexie";
 
 /**
@@ -7,6 +7,7 @@ import Dexie, { type EntityTable } from "dexie";
  */
 export const db = new Dexie("flashcard") as Dexie & {
   decks: EntityTable<Deck, "id">;
+  deckConfigs: EntityTable<DeckConfig, "id">;
   noteTypes: EntityTable<NoteType, "id">;
   notes: EntityTable<Note, "id">;
   cards: EntityTable<Card, "id">;
@@ -21,6 +22,9 @@ db.version(1).stores({
   notes: "id, noteTypeId, updatedAt, *tags",
   cards: "id, noteId, deckId, [deckId+due], updatedAt",
   reviewLogs: "id, cardId, reviewedAt",
+});
+db.version(2).stores({
+  deckConfigs: "id, updatedAt",
 });
 
 /**
