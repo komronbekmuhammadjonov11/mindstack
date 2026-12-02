@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "generate-icons": "pwa-assets-generator --preset minimal-2023 public/logo.svg"
+    "generate-icons": "pwa-assets-generator --preset minimal-2023 public/logo.svg",
+    "lint:fsd": "steiger ./src"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -33,6 +34,7 @@
   },
   "devDependencies": {
     "@babel/core": "^8.1.4",
+    "@feature-sliced/steiger-plugin": "^0.8.2",
     "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/router-plugin": "^1.170.0",
@@ -43,6 +45,7 @@
     "@vite-pwa/assets-generator": "^2.0.0",
     "@vitejs/plugin-react": "^6.3.0",
     "babel-plugin-react-compiler": "^1.0.0",
+    "steiger": "^0.10.0",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",

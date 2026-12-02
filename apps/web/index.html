@@ -12,7 +12,7 @@
     <title>Mindstack</title>
     <script>
       // Applies the theme before React loads; otherwise the page flashes the wrong colors.
-      // The storage keys must match the ones in src/lib/theme.ts and src/lib/i18n.ts.
+      // The storage keys must match the ones in src/shared/theme/theme.ts and src/shared/i18n/i18n.ts.
       (() => {
         try {
           const mode = localStorage.getItem("fc-mode") || "system";
@@ -32,6 +32,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>

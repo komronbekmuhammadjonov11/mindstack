@@ -9,7 +9,12 @@ import { VitePWA } from "vite-plugin-pwa";
 export default defineConfig({
   plugins: [
     // The router plugin must come before react().
-    tanstackRouter({ target: "react", autoCodeSplitting: true }),
+    tanstackRouter({
+      target: "react",
+      autoCodeSplitting: true,
+      routesDirectory: "./src/app/routes",
+      generatedRouteTree: "./src/app/route-tree-gen.ts",
+    }),
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),

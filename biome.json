@@ -9,7 +9,7 @@
     "ignoreUnknown": true,
     "includes": [
       "**",
-      "!**/routeTree.gen.ts",
+      "!**/route-tree-gen.ts",
       "!**/pnpm-lock.yaml",
       "!apps/api/drizzle",
       "!**/public"
@@ -24,7 +24,16 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "style": {
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case"],
+            "requireAscii": true
+          }
+        }
+      }
     }
   },
   "javascript": {

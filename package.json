@@ -10,7 +10,7 @@
     "build": "turbo build",
     "typecheck": "turbo typecheck",
     "test": "turbo test",
-    "lint": "biome check .",
+    "lint": "biome check . && pnpm --filter @flashcard/web lint:fsd",
     "format": "biome check --write ."
   },
   "devDependencies": {

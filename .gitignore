@@ -12,5 +12,6 @@ coverage
 playwright-report
 test-results
 
-# Local planning notes, kept out of the repository
+# Local planning notes and project conventions, kept out of the repository
 PLAN.md
+CLAUDE.md
