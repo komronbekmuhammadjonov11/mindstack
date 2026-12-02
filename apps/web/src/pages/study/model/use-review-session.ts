@@ -1,4 +1,4 @@
-import { type Card, CardState, Rating } from "@flashcard/shared";
+import { type Card, CardState, type Deck, Rating } from "@flashcard/shared";
 import {
   createScheduler,
   nextCard,
@@ -33,6 +33,8 @@ const MAX_ANSWER_MS = 60_000;
 
 export interface CurrentCard {
   card: Card;
+  /** The card's own deck, for its study options (languages, typing the answer). */
+  deck: Deck | undefined;
   sides: CardSides;
   kind: QueueKind;
   counts: QueueCounts;
@@ -130,6 +132,7 @@ export function useReviewSession(deckId: string | null, mode: StudyMode = "norma
         status: "card",
         current: {
           card,
+          deck: decks.find((d) => d.id === card.deckId),
           sides: cardSides(note?.fields ?? {}, card.templateIndex),
           kind: kindOf(card.state),
           counts,

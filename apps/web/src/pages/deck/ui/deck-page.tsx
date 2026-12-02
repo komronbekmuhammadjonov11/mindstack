@@ -7,6 +7,7 @@ import {
   MoreVertical,
   Pencil,
   Plus,
+  Settings2,
   Trash2,
   Upload,
 } from "lucide-react";
@@ -51,6 +52,9 @@ const RenameDeckDialog = lazy(async () => ({
 const CustomStudyDialog = lazy(async () => ({
   default: (await import("@/features/study/custom-study")).CustomStudyDialog,
 }));
+const DeckOptionsDialog = lazy(async () => ({
+  default: (await import("@/features/deck/options")).DeckOptionsDialog,
+}));
 const CreateDeckDialog = lazy(async () => ({
   default: (await import("@/features/deck/create")).CreateDeckDialog,
 }));
@@ -65,7 +69,7 @@ export function DeckPage({ deckId }: { deckId: string }) {
   const data = useStudyData(studyDayStart(now));
   const notes = useDeckNotes(deckId);
   const deleteDeck = useDeleteDeck();
-  const [dialog, setDialog] = useState<"rename" | "subdeck" | "custom" | null>(null);
+  const [dialog, setDialog] = useState<"rename" | "subdeck" | "custom" | "options" | null>(null);
 
   if (deck === undefined || !decks || !data) return <TopBar />;
   if (deck === null) return <NotFound title={t("deck.notFound")} />;
@@ -114,6 +118,10 @@ export function DeckPage({ deckId }: { deckId: string }) {
                 <DropdownMenuItem onClick={() => setDialog("subdeck")}>
                   <Plus />
                   {t("deck.addSubdeck")}
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setDialog("options")}>
+                  <Settings2 />
+                  {t("deckOptions.title")}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -233,6 +241,9 @@ export function DeckPage({ deckId }: { deckId: string }) {
         )}
         {dialog === "subdeck" && (
           <CreateDeckDialog open parentId={deckId} onOpenChange={() => setDialog(null)} />
+        )}
+        {dialog === "options" && (
+          <DeckOptionsDialog deck={deck} open onOpenChange={() => setDialog(null)} />
         )}
         {dialog === "custom" && (
           <CustomStudyDialog deckId={deckId} open onOpenChange={() => setDialog(null)} />

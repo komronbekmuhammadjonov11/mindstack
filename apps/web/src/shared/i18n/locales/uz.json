@@ -89,7 +89,8 @@
     "buried": "Karta ertaga qaytadi",
     "suspended": "Karta to'xtatildi. Uni deck sahifasidan qayta yoqish mumkin.",
     "leech": "Bu karta ko'p unutilyapti, shuning uchun to'xtatildi va «leech» tegi qo'shildi. Uni soddaroq qilib qayta yozib ko'ring.",
-    "knewIt": "Bildim"
+    "knewIt": "Bildim",
+    "speak": "Ovoz chiqarib o'qish"
   },
   "interval": {
     "minute": "{{count}} daq",
@@ -397,5 +398,14 @@
       "title": "Mashq",
       "text": "Tasodifiy 50 ta karta; takrorlash jadvali o'zgarmaydi"
     }
+  },
+  "deckOptions": {
+    "title": "Deck sozlamalari",
+    "frontLang": "Old tomon tili",
+    "backLang": "Orqa tomon tili",
+    "noLanguage": "Ko'rsatilmagan",
+    "autoSpeak": "Avtomatik o'qish",
+    "autoSpeakHint": "Karta ochilganda va javob ko'rsatilganda ovoz chiqarib o'qiydi",
+    "noSpeech": "Bu brauzer matnni ovoz chiqarib o'qiy olmaydi"
   }
 }

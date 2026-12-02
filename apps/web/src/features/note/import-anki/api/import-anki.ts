@@ -82,6 +82,10 @@ async function prepareDecks(paths: Map<number, string[]>, now: number) {
           name: name.trim() || "Anki",
           description: "",
           parentId,
+          frontLang: null,
+          backLang: null,
+          autoSpeak: false,
+          typeAnswer: false,
         };
         created.push(deck);
         byPath.set(key, deck.id);

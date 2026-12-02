@@ -89,7 +89,8 @@
     "buried": "The card comes back tomorrow",
     "suspended": "Card suspended. You can turn it back on from the deck page.",
     "leech": "This card keeps being forgotten, so it was suspended and tagged “leech”. Try rewriting it more simply.",
-    "knewIt": "I knew it"
+    "knewIt": "I knew it",
+    "speak": "Read aloud"
   },
   "interval": {
     "minute": "{{count}}m",
@@ -397,5 +398,14 @@
       "title": "Practice",
       "text": "50 random cards; your review schedule stays the same"
     }
+  },
+  "deckOptions": {
+    "title": "Deck options",
+    "frontLang": "Front language",
+    "backLang": "Back language",
+    "noLanguage": "Not set",
+    "autoSpeak": "Read aloud automatically",
+    "autoSpeakHint": "Reads the card when it appears and the answer when it's shown",
+    "noSpeech": "This browser can't read text aloud"
   }
 }

@@ -9,10 +9,20 @@ export async function createDeck(input: { name: string; parentId?: string | null
     name: input.name.trim(),
     description: "",
     parentId: input.parentId ?? null,
+    frontLang: null,
+    backLang: null,
+    autoSpeak: false,
+    typeAnswer: false,
   };
   await db.decks.add(deck);
   void requestPersistentStorage();
   return deck;
+}
+
+export type DeckOptions = Pick<Deck, "frontLang" | "backLang" | "autoSpeak" | "typeAnswer">;
+
+export async function updateDeckOptions(id: string, changes: Partial<DeckOptions>): Promise<void> {
+  await db.decks.update(id, { ...changes, updatedAt: Date.now() });
 }
 
 export async function renameDeck(id: string, name: string): Promise<void> {

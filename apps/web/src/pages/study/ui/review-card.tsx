@@ -1,8 +1,10 @@
 import { RATINGS, Rating } from "@flashcard/shared";
+import { Volume2 } from "lucide-react";
 import { type PointerEvent, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CardFace, QueueCountsView } from "@/entities/card";
 import { RatingButtons } from "@/features/study/review";
+import { canSpeak, speak, stopSpeaking } from "@/shared/lib/speech";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import type { CurrentCard } from "../model/use-review-session";
@@ -35,6 +37,26 @@ export function ReviewCard({ current, onRate, practice = false }: ReviewCardProp
   const [dragX, setDragX] = useState(0);
   const dragStart = useRef<number | null>(null);
 
+  // The reverse card asks with the back, so its prompt is in the back's language.
+  const { deck, sides, card } = current;
+  const reversed = card.templateIndex === 1;
+  const promptLang = (reversed ? deck?.backLang : deck?.frontLang) ?? null;
+  const answerLang = (reversed ? deck?.frontLang : deck?.backLang) ?? null;
+  const speakLang = revealed ? answerLang : promptLang;
+  const speakText = revealed ? sides.answer : sides.prompt;
+  const speakable = canSpeak() && speakLang !== null && speakText.trim() !== "";
+
+  function readAloud() {
+    if (speakable && speakLang) speak(speakText, speakLang);
+  }
+
+  // Reads the prompt when the card appears and the answer when it is shown.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs once per side
+  useEffect(() => {
+    if (deck?.autoSpeak) readAloud();
+  }, [revealed]);
+  useEffect(() => stopSpeaking, []);
+
   function rate(rating: Rating) {
     navigator.vibrate?.(8);
     onRate(rating);
@@ -47,6 +69,10 @@ export function ReviewCard({ current, onRate, practice = false }: ReviewCardProp
         event.preventDefault();
         if (revealed) rate(Rating.Good);
         else setRevealed(true);
+        return;
+      }
+      if (event.key.toLowerCase() === "r") {
+        readAloud();
         return;
       }
       const index = Number(event.key) - 1;
@@ -125,16 +151,30 @@ export function ReviewCard({ current, onRate, practice = false }: ReviewCardProp
                   "cursor-pointer text-left outline-none focus-visible:ring-3 focus-visible:ring-ring",
                 )}
               >
-                <CardFace sides={current.sides} side="front" />
+                <CardFace sides={sides} side="front" />
               </button>
               <section
                 aria-hidden={!revealed}
                 aria-live="polite"
                 className={cn(face, "[transform:rotateY(180deg)]")}
               >
-                {revealed && <CardFace sides={current.sides} side="back" />}
+                {revealed && <CardFace sides={sides} side="back" />}
               </section>
             </div>
+            {speakable && (
+              <button
+                type="button"
+                onClick={readAloud}
+                // A tap on the speaker must not start a swipe.
+                onPointerDown={(event) => event.stopPropagation()}
+                aria-label={t("review.speak")}
+                aria-keyshortcuts="R"
+                title={`${t("review.speak")} (R)`}
+                className="absolute right-3 bottom-3 grid size-11 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                <Volume2 className="size-5" />
+              </button>
+            )}
             {swipe !== 0 && (
               <span
                 aria-hidden
