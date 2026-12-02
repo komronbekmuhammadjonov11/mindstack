@@ -23,5 +23,9 @@ export const cardSchema = z.object({
   deckId: idSchema,
   /** Index of the template within the note type. */
   templateIndex: z.number().int().nonnegative(),
+  /** Left out of study until turned back on. Defaults keep rows from older clients valid. */
+  suspended: z.boolean().default(false),
+  /** Hidden from study until this time (the start of the next study day). */
+  buriedUntil: timestampSchema.nullable().default(null),
 });
 export type Card = z.infer<typeof cardSchema>;

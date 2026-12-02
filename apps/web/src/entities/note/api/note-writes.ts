@@ -20,7 +20,15 @@ export interface NoteDraft {
 }
 
 function newCard(noteId: string, deckId: string, templateIndex: number, now: number): Card {
-  return { ...newRecordFields(now), ...newCardSrs(now), noteId, deckId, templateIndex };
+  return {
+    ...newRecordFields(now),
+    ...newCardSrs(now),
+    noteId,
+    deckId,
+    templateIndex,
+    suspended: false,
+    buriedUntil: null,
+  };
 }
 
 /** Adds notes together with their cards. Notes keep the order given, which is the study order. */

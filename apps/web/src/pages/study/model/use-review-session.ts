@@ -18,7 +18,13 @@ import {
 import { listDecks, subtreeIds } from "@/entities/deck";
 import { getDeckConfig } from "@/entities/deck-config";
 import { getNote } from "@/entities/note";
-import { type AnsweredCard, answerCard, undoAnswer } from "@/features/review-card";
+import {
+  answerCard,
+  buryCard,
+  type SessionChange,
+  suspendCard,
+  undoChange,
+} from "@/features/review-card";
 
 /** Longer pauses are not thinking time; capping keeps statistics meaningful. */
 const MAX_ANSWER_MS = 60_000;
@@ -51,7 +57,7 @@ function kindOf(state: CardState): QueueKind {
  */
 export function useReviewSession(deckId: string | null) {
   const [state, setState] = useState<SessionState>({ status: "loading" });
-  const [answers, setAnswers] = useState<AnsweredCard[]>([]);
+  const [changes, setChanges] = useState<SessionChange[]>([]);
   const busy = useRef(false);
 
   const load = useCallback(
@@ -100,42 +106,55 @@ export function useReviewSession(deckId: string | null) {
     void load();
   }, [load]);
 
-  async function answer(rating: Rating) {
-    if (state.status !== "card" || busy.current) return;
+  /** Runs one change to the current card, records it for undo, and moves to the next card. */
+  async function change(
+    apply: (current: CurrentCard) => Promise<SessionChange>,
+  ): Promise<SessionChange | null> {
+    if (state.status !== "card" || busy.current) return null;
     busy.current = true;
     try {
-      const { card, scheduler, shownAt } = state.current;
-      const now = Date.now();
-      const answered = await answerCard(card, rating, {
-        scheduler,
-        now,
-        durationMs: Math.min(now - shownAt, MAX_ANSWER_MS),
-      });
-      setAnswers((list) => [...list, answered]);
+      const done = await apply(state.current);
+      setChanges((list) => [...list, done]);
       await load();
+      return done;
     } finally {
       busy.current = false;
     }
   }
 
+  function answer(rating: Rating) {
+    return change(({ card, scheduler, shownAt }) => {
+      const now = Date.now();
+      return answerCard(card, rating, {
+        scheduler,
+        now,
+        durationMs: Math.min(now - shownAt, MAX_ANSWER_MS),
+      });
+    });
+  }
+
+  const bury = () => change(({ card }) => buryCard(card));
+  const suspend = () => change(({ card }) => suspendCard(card));
+
   async function undo() {
-    const last = answers.at(-1);
+    const last = changes.at(-1);
     if (!last || busy.current) return;
     busy.current = true;
     try {
-      await undoAnswer(last);
-      setAnswers((list) => list.slice(0, -1));
+      await undoChange(last);
+      setChanges((list) => list.slice(0, -1));
       await load(last.previous.id);
     } finally {
       busy.current = false;
     }
   }
 
+  const answers = changes.filter((item) => item.rating !== undefined);
   const stats = {
     answered: answers.length,
-    correct: answers.filter((a) => a.rating !== Rating.Again).length,
-    totalMs: answers.reduce((sum, a) => sum + a.durationMs, 0),
+    correct: answers.filter((item) => item.rating !== Rating.Again).length,
+    totalMs: answers.reduce((sum, item) => sum + (item.durationMs ?? 0), 0),
   };
 
-  return { state, answer, undo, canUndo: answers.length > 0, stats };
+  return { state, answer, bury, suspend, undo, canUndo: changes.length > 0, stats };
 }

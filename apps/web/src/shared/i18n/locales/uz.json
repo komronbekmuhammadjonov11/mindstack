@@ -82,7 +82,13 @@
     "learningLater_other": "Yana {{count}} ta karta {{minutes}} daqiqadan keyin qaytadi.",
     "backToDeck": "Deckka qaytish",
     "progress": "Sessiya jarayoni",
-    "backHome": "Bosh sahifaga"
+    "backHome": "Bosh sahifaga",
+    "edit": "Kartani tahrirlash",
+    "bury": "Ertaga ko'rsatish",
+    "suspend": "To'xtatish",
+    "buried": "Karta ertaga qaytadi",
+    "suspended": "Karta to'xtatildi. Uni deck sahifasidan qayta yoqish mumkin.",
+    "leech": "Bu karta ko'p unutilyapti, shuning uchun to'xtatildi va «leech» tegi qo'shildi. Uni soddaroq qilib qayta yozib ko'ring."
   },
   "interval": {
     "minute": "{{count}} daq",
@@ -115,7 +121,12 @@
   "notes": {
     "delete": "Kartani o'chirish",
     "deleted": "Karta o'chirildi",
-    "notFound": "Karta topilmadi"
+    "notFound": "Karta topilmadi",
+    "suspend": "To'xtatish",
+    "unsuspend": "Qayta yoqish",
+    "suspendedBadge": "To'xtatilgan",
+    "suspended": "Karta to'xtatildi",
+    "unsuspended": "Karta qayta yoqildi"
   },
   "import": {
     "title": "Ro'yxatdan qo'shish",

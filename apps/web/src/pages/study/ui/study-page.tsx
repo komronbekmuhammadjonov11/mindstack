@@ -1,10 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { Undo2, X } from "lucide-react";
+import { EyeOff, MoreVertical, Pause, Pencil, Undo2, X } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { useDeck } from "@/entities/deck";
 import { pauseSync } from "@/shared/sync";
 import { Button, buttonVariants } from "@/shared/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/shared/ui/dropdown-menu";
 import { NotFound } from "@/shared/ui/not-found";
 import { ProgressBar } from "@/shared/ui/progress-bar";
 import { useReviewSession } from "../model/use-review-session";
@@ -18,7 +25,7 @@ import { SessionDone } from "./session-done";
 export function StudyPage({ deckId }: { deckId: string | null }) {
   const { t } = useTranslation();
   const deck = useDeck(deckId ?? "");
-  const { state, answer, undo, canUndo, stats } = useReviewSession(deckId);
+  const { state, answer, bury, suspend, undo, canUndo, stats } = useReviewSession(deckId);
 
   // No background sync mid-session, so undo never races an upload; it catches up afterwards.
   useEffect(() => pauseSync(), []);
@@ -64,6 +71,40 @@ export function StudyPage({ deckId }: { deckId: string | null }) {
             </p>
           )}
         </div>
+        {state.status === "card" && (
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label={t("deck.more")}
+              className={buttonVariants({ variant: "ghost", size: "icon", className: "size-11" })}
+            >
+              <MoreVertical className="size-5" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-52">
+              <DropdownMenuItem
+                render={<Link to="/notes/$noteId" params={{ noteId: state.current.card.noteId }} />}
+              >
+                <Pencil />
+                {t("review.edit")}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={async () => {
+                  if (await bury()) toast(t("review.buried"));
+                }}
+              >
+                <EyeOff />
+                {t("review.bury")}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={async () => {
+                  if (await suspend()) toast(t("review.suspended"));
+                }}
+              >
+                <Pause />
+                {t("review.suspend")}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
         <Button
           variant="ghost"
           size="icon"
@@ -82,7 +123,10 @@ export function StudyPage({ deckId }: { deckId: string | null }) {
         <ReviewCard
           key={state.current.card.id + state.current.shownAt}
           current={state.current}
-          onRate={(r) => void answer(r)}
+          onRate={async (rating) => {
+            const done = await answer(rating);
+            if (done?.leech) toast(t("review.leech"), { duration: 8000 });
+          }}
         />
       )}
       {state.status === "done" && (

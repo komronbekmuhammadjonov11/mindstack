@@ -82,7 +82,13 @@
     "learningLater_other": "{{count}} more card comes back in {{minutes}} min.",
     "backToDeck": "Back to deck",
     "progress": "Session progress",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "edit": "Edit card",
+    "bury": "Show tomorrow",
+    "suspend": "Suspend",
+    "buried": "The card comes back tomorrow",
+    "suspended": "Card suspended. You can turn it back on from the deck page.",
+    "leech": "This card keeps being forgotten, so it was suspended and tagged “leech”. Try rewriting it more simply."
   },
   "interval": {
     "minute": "{{count}}m",
@@ -115,7 +121,12 @@
   "notes": {
     "delete": "Delete card",
     "deleted": "Card deleted",
-    "notFound": "Card not found"
+    "notFound": "Card not found",
+    "suspend": "Suspend",
+    "unsuspend": "Unsuspend",
+    "suspendedBadge": "Suspended",
+    "suspended": "Card suspended",
+    "unsuspended": "Card turned back on"
   },
   "import": {
     "title": "Add from a list",

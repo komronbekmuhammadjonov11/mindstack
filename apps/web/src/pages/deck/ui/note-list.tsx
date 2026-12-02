@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { MoreVertical, Pencil, Search, Trash2 } from "lucide-react";
+import { MoreVertical, Pause, Pencil, Play, Search, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import type { QueueKind } from "@/entities/card";
 import { useDeleteNote } from "@/features/delete-note";
+import { setNoteSuspended } from "@/features/toggle-suspend";
 import { cn } from "@/shared/lib/utils";
 import { useMediaUrl } from "@/shared/media";
 import { Button, buttonVariants } from "@/shared/ui/button";
@@ -67,7 +69,10 @@ export function NoteList({ notes }: { notes: DeckNoteRow[] }) {
       {visible.length > 0 && (
         <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-xs">
           {visible.slice(0, shown).map((note) => (
-            <li key={note.id} className="flex items-center gap-1 pr-1">
+            <li
+              key={note.id}
+              className={cn("flex items-center gap-1 pr-1", note.suspended && "opacity-55")}
+            >
               <Link
                 to="/notes/$noteId"
                 params={{ noteId: note.id }}
@@ -79,7 +84,14 @@ export function NoteList({ notes }: { notes: DeckNoteRow[] }) {
                 />
                 {note.imageId && <NoteThumbnail id={note.imageId} />}
                 <span className="grid min-w-0 flex-1">
-                  <span className="truncate font-semibold">{note.front || "—"}</span>
+                  <span className="flex items-center gap-2">
+                    <span className="truncate font-semibold">{note.front || "—"}</span>
+                    {note.suspended && (
+                      <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                        {t("notes.suspendedBadge")}
+                      </span>
+                    )}
+                  </span>
                   <span className="truncate text-sm text-muted-foreground">
                     {[note.back, ...note.tags.map((tag) => `#${tag}`)].filter(Boolean).join("  ") ||
                       " "}
@@ -103,6 +115,15 @@ export function NoteList({ notes }: { notes: DeckNoteRow[] }) {
                   >
                     <Pencil />
                     {t("deck.edit")}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={async () => {
+                      await setNoteSuspended(note.id, !note.suspended);
+                      toast(t(note.suspended ? "notes.unsuspended" : "notes.suspended"));
+                    }}
+                  >
+                    {note.suspended ? <Play /> : <Pause />}
+                    {t(note.suspended ? "notes.unsuspend" : "notes.suspend")}
                   </DropdownMenuItem>
                   <DropdownMenuItem variant="destructive" onClick={() => void deleteNote(note.id)}>
                     <Trash2 />

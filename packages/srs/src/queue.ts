@@ -8,6 +8,8 @@ export interface QueueCard {
   state: CardState;
   due: number;
   createdAt: number;
+  suspended?: boolean;
+  buriedUntil?: number | null;
 }
 
 /** A review given today, used for daily limits and sibling burying. */
@@ -77,6 +79,7 @@ export function buildQueue<C extends QueueCard>(input: QueueInput<C>): StudyQueu
   const review: C[] = [];
   const fresh: C[] = [];
   for (const card of cards) {
+    if (card.suspended || (card.buriedUntil ?? 0) > now) continue;
     switch (card.state) {
       case CardState.Learning:
       case CardState.Relearning:
