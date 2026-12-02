@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { buttonVariants } from "@/shared/ui/button";
 
 interface SessionDoneProps {
-  deckId: string;
+  deckId: string | null;
   totalCards: number;
   learningLater: number;
   nextDue: number | null;
@@ -58,26 +58,35 @@ export function SessionDone({
         )}
 
         <div className="flex w-full flex-col gap-2">
-          {totalCards === 0 && (
+          {totalCards === 0 && deckId && (
             <Link
               to="/decks/$deckId/add"
               params={{ deckId }}
-              className={buttonVariants({ className: "h-11 text-base" })}
+              className={buttonVariants({ variant: "cta", className: "h-12 text-base" })}
             >
               <Plus />
               {t("deck.addCard")}
             </Link>
           )}
-          <Link
-            to="/decks/$deckId"
-            params={{ deckId }}
-            className={buttonVariants({
-              variant: totalCards === 0 ? "outline" : "default",
-              className: "h-11 text-base",
-            })}
-          >
-            {t("review.backToDeck")}
-          </Link>
+          {deckId ? (
+            <Link
+              to="/decks/$deckId"
+              params={{ deckId }}
+              className={buttonVariants({
+                variant: totalCards === 0 ? "outline" : "cta",
+                className: "h-12 rounded-full text-base",
+              })}
+            >
+              {t("review.backToDeck")}
+            </Link>
+          ) : (
+            <Link
+              to="/"
+              className={buttonVariants({ variant: "cta", className: "h-12 text-base" })}
+            >
+              {t("review.backHome")}
+            </Link>
+          )}
         </div>
       </div>
     </main>

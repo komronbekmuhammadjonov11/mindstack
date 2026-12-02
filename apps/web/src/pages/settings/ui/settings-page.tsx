@@ -1,40 +1,44 @@
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { LanguagePicker } from "@/features/switch-language";
 import { ModePicker, PalettePicker } from "@/features/switch-theme";
 import { StudySettingsForm } from "@/features/update-study-settings";
+import { PageContent } from "@/shared/ui/page-content";
+import { TopBar } from "@/shared/ui/top-bar";
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="grid gap-2">
+      <h2 className="px-1 text-sm font-semibold text-muted-foreground uppercase">{title}</h2>
+      <div className="grid gap-5 rounded-3xl border bg-card p-4 shadow-xs sm:p-5">{children}</div>
+    </section>
+  );
+}
 
 export function SettingsPage() {
   const { t } = useTranslation();
 
   return (
     <>
-      <header className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight">{t("settings.title")}</h1>
-      </header>
-
-      <div className="grid gap-4">
-        <section className="grid gap-6 rounded-2xl border bg-card p-4 md:p-6">
-          <h2 className="text-lg font-semibold">{t("settings.appearance")}</h2>
+      <TopBar title={t("settings.title")} />
+      <PageContent className="grid gap-6">
+        <Section title={t("settings.study")}>
+          <StudySettingsForm />
+        </Section>
+        <Section title={t("settings.appearance")}>
           <div className="grid gap-2">
-            <h3 className="text-sm font-medium text-muted-foreground">{t("settings.mode")}</h3>
+            <h3 className="text-sm font-medium">{t("settings.mode")}</h3>
             <ModePicker />
           </div>
           <div className="grid gap-2">
-            <h3 className="text-sm font-medium text-muted-foreground">{t("settings.color")}</h3>
+            <h3 className="text-sm font-medium">{t("settings.color")}</h3>
             <PalettePicker />
           </div>
-        </section>
-
-        <section className="grid gap-4 rounded-2xl border bg-card p-4 md:p-6">
-          <h2 className="text-lg font-semibold">{t("settings.study")}</h2>
-          <StudySettingsForm />
-        </section>
-
-        <section className="grid gap-4 rounded-2xl border bg-card p-4 md:p-6">
-          <h2 className="text-lg font-semibold">{t("settings.language")}</h2>
+        </Section>
+        <Section title={t("settings.language")}>
           <LanguagePicker />
-        </section>
-      </div>
+        </Section>
+      </PageContent>
     </>
   );
 }

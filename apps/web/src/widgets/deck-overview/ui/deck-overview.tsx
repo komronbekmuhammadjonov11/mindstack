@@ -1,11 +1,11 @@
 import type { Deck } from "@flashcard/shared";
 import { queueCounts, studyDayStart } from "@flashcard/srs";
 import { Link } from "@tanstack/react-router";
-import { CalendarCheck, Layers, MoreHorizontal, Pencil, Play, Plus, Trash2 } from "lucide-react";
+import { MoreVertical, Pencil, Play, Plus, Trash2 } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { estimateMinutes, QueueCountsView, studyQueueFor, useStudyData } from "@/entities/card";
-import { type DeckNode, flattenDeckTree, subtreeIds, useDecks } from "@/entities/deck";
+import { cardTotals, QueueCountsView, studyQueueFor, useStudyData } from "@/entities/card";
+import { DeckAvatar, type DeckNode, flattenDeckTree, subtreeIds, useDecks } from "@/entities/deck";
 import { useDeckConfig } from "@/entities/deck-config";
 import { useDeleteDeck } from "@/features/delete-deck";
 import { useNow } from "@/shared/lib/use-now";
@@ -17,6 +17,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
+import { ProgressBar } from "@/shared/ui/progress-bar";
 
 // Dialogs are only needed once a menu item is chosen, so their code loads on demand.
 const CreateDeckDialog = lazy(async () => ({
@@ -26,9 +27,15 @@ const RenameDeckDialog = lazy(async () => ({
   default: (await import("@/features/rename-deck")).RenameDeckDialog,
 }));
 
-/** Today's workload and the deck tree with per-deck counts (each including its sub-decks). */
+interface DeckSummary {
+  counts: { new: number; learning: number; review: number };
+  due: number;
+  total: number;
+  learned: number;
+}
+
+/** The deck tree. Each deck's numbers include its sub-decks. */
 export function DeckOverview() {
-  const { t } = useTranslation();
   const decks = useDecks();
   const config = useDeckConfig();
   const now = useNow(30_000);
@@ -39,52 +46,34 @@ export function DeckOverview() {
 
   if (!decks || !data) return null;
 
-  const nodes = flattenDeckTree(decks);
-  const counts = new Map(
-    nodes.map(({ deck }) => [
-      deck.id,
-      queueCounts(studyQueueFor(subtreeIds(decks, deck.id), data, config, now)),
-    ]),
+  const summaries = new Map<string, DeckSummary>(
+    decks.map((deck) => {
+      const ids = subtreeIds(decks, deck.id);
+      const counts = queueCounts(studyQueueFor(ids, data, config, now));
+      const { total, learned } = cardTotals(data, ids);
+      return [
+        deck.id,
+        { counts, due: counts.new + counts.learning + counts.review, total, learned },
+      ];
+    }),
   );
-  const dueOf = (id: string) => {
-    const c = counts.get(id);
-    return c ? c.new + c.learning + c.review : 0;
-  };
-  // Sub-decks are already counted in their parents, so only top-level decks are summed.
-  const totalDue = nodes
-    .filter((node) => node.depth === 0)
-    .reduce((sum, node) => sum + dueOf(node.deck.id), 0);
 
   return (
     <>
-      <section className="mb-6 flex items-center gap-4 rounded-2xl border bg-card p-4">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-          <CalendarCheck className="size-5.5" />
-        </span>
-        <div className="min-w-0">
-          <h2 className="font-semibold">
-            {totalDue > 0 ? t("today.due", { count: totalDue }) : t("today.allDone")}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            {totalDue > 0
-              ? t("today.estimate", { count: estimateMinutes(totalDue, data) })
-              : t("today.reviewed", { count: data.todayLogs.length })}
-          </p>
-        </div>
-      </section>
-
-      <ul className="grid gap-2">
-        {nodes.map((node) => (
-          <DeckRow
-            key={node.deck.id}
-            node={node}
-            counts={counts.get(node.deck.id) ?? { new: 0, learning: 0, review: 0 }}
-            due={dueOf(node.deck.id)}
-            onRename={() => setRenaming(node.deck)}
-            onAddSubdeck={() => setAddingTo(node.deck.id)}
-            onDelete={() => void deleteDeck(node.deck)}
-          />
-        ))}
+      <ul className="grid gap-2.5">
+        {flattenDeckTree(decks).map((node) => {
+          const summary = summaries.get(node.deck.id);
+          return summary ? (
+            <DeckRow
+              key={node.deck.id}
+              node={node}
+              summary={summary}
+              onRename={() => setRenaming(node.deck)}
+              onAddSubdeck={() => setAddingTo(node.deck.id)}
+              onDelete={() => void deleteDeck(node.deck)}
+            />
+          ) : null;
+        })}
       </ul>
 
       <Suspense>
@@ -109,39 +98,50 @@ export function DeckOverview() {
 
 interface DeckRowProps {
   node: DeckNode;
-  counts: { new: number; learning: number; review: number };
-  due: number;
+  summary: DeckSummary;
   onRename: () => void;
   onAddSubdeck: () => void;
   onDelete: () => void;
 }
 
-function DeckRow({ node, counts, due, onRename, onAddSubdeck, onDelete }: DeckRowProps) {
+function DeckRow({ node, summary, onRename, onAddSubdeck, onDelete }: DeckRowProps) {
   const { t } = useTranslation();
   const { deck, depth } = node;
 
   return (
     <li
-      className="flex animate-in items-center gap-1 rounded-xl border bg-card py-1 pr-1 duration-200 fade-in slide-in-from-bottom-1"
-      style={{ paddingLeft: `${0.75 + depth * 1.25}rem` }}
+      className="flex animate-in items-center gap-1 rounded-2xl border bg-card py-2 pr-1.5 shadow-xs duration-200 fade-in slide-in-from-bottom-1"
+      style={{ marginLeft: `${depth * 1.25}rem`, paddingLeft: "0.75rem" }}
     >
       <Link
         to="/decks/$deckId"
         params={{ deckId: deck.id }}
-        className="flex min-w-0 flex-1 items-center gap-3 rounded-lg py-2 pr-2 outline-none focus-visible:ring-3 focus-visible:ring-ring"
+        className="flex min-w-0 flex-1 items-center gap-3 rounded-xl py-1 pr-2 outline-none focus-visible:ring-3 focus-visible:ring-ring"
       >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-          <Layers className="size-4.5" />
+        <DeckAvatar name={deck.name} />
+        <span className="grid min-w-0 flex-1 gap-1">
+          <span className="truncate font-semibold">{deck.name}</span>
+          <span className="flex items-center gap-2 text-xs text-muted-foreground">
+            {t("deck.cardCount", { count: summary.total })}
+            {summary.due > 0 && <QueueCountsView counts={summary.counts} className="gap-1.5" />}
+          </span>
+          <ProgressBar
+            value={summary.total ? summary.learned / summary.total : 0}
+            label={t("deck.learnedShare", { learned: summary.learned, total: summary.total })}
+            className="h-1"
+          />
         </span>
-        <span className="min-w-0 flex-1 truncate font-medium">{deck.name}</span>
-        <QueueCountsView counts={counts} className="text-sm" />
       </Link>
-      {due > 0 && (
+      {summary.due > 0 && (
         <Link
           to="/study/$deckId"
           params={{ deckId: deck.id }}
           aria-label={t("deck.studyNamed", { name: deck.name })}
-          className={buttonVariants({ size: "icon", className: "size-10" })}
+          className={buttonVariants({
+            variant: "cta",
+            size: "icon",
+            className: "size-10 shadow-md",
+          })}
         >
           <Play className="fill-current" />
         </Link>
@@ -155,7 +155,7 @@ function DeckRow({ node, counts, due, onRename, onAddSubdeck, onDelete }: DeckRo
             className: "size-10 text-muted-foreground",
           })}
         >
-          <MoreHorizontal />
+          <MoreVertical />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-48">
           <DropdownMenuItem onClick={onRename}>

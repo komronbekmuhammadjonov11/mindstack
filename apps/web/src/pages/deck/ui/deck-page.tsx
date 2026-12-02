@@ -1,24 +1,47 @@
 import { queueCounts, studyDayStart } from "@flashcard/srs";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ChevronRight, FileText, Pencil, Play, Plus, Trash2, Upload } from "lucide-react";
+import { ArrowLeft, Check, MoreVertical, Pencil, Plus, Trash2, Upload } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { estimateMinutes, QueueCountsView, studyQueueFor, useStudyData } from "@/entities/card";
-import { ancestors, subtreeIds, useDeck, useDecks } from "@/entities/deck";
+import {
+  cardTotals,
+  estimateMinutes,
+  QueueCountsView,
+  studyQueueFor,
+  useStudyData,
+} from "@/entities/card";
+import {
+  ancestors,
+  DeckAvatar,
+  flattenDeckTree,
+  subtreeIds,
+  useDeck,
+  useDecks,
+} from "@/entities/deck";
 import { useDeckConfig } from "@/entities/deck-config";
 import { useDeleteDeck } from "@/features/delete-deck";
-import { useDeleteNote } from "@/features/delete-note";
 import { useNow } from "@/shared/lib/use-now";
-import { Button, buttonVariants } from "@/shared/ui/button";
+import { buttonVariants } from "@/shared/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/shared/ui/dropdown-menu";
 import { NotFound } from "@/shared/ui/not-found";
+import { PageContent } from "@/shared/ui/page-content";
+import { ProgressBar } from "@/shared/ui/progress-bar";
+import { TopBar, topBarIconClass } from "@/shared/ui/top-bar";
 import { useDeckNotes } from "../model/use-deck-notes";
+import { NoteList } from "./note-list";
 
 const RenameDeckDialog = lazy(async () => ({
   default: (await import("@/features/rename-deck")).RenameDeckDialog,
 }));
-
-/** Rendering thousands of rows at once would be slow; the full card browser comes later. */
-const PAGE_SIZE = 100;
+const CreateDeckDialog = lazy(async () => ({
+  default: (await import("@/features/create-deck")).CreateDeckDialog,
+}));
 
 export function DeckPage({ deckId }: { deckId: string }) {
   const { t } = useTranslation();
@@ -30,159 +53,164 @@ export function DeckPage({ deckId }: { deckId: string }) {
   const data = useStudyData(studyDayStart(now));
   const notes = useDeckNotes(deckId);
   const deleteDeck = useDeleteDeck();
-  const deleteNote = useDeleteNote();
-  const [renaming, setRenaming] = useState(false);
-  const [shown, setShown] = useState(PAGE_SIZE);
+  const [dialog, setDialog] = useState<"rename" | "subdeck" | null>(null);
 
-  if (deck === undefined || !decks || !data) return null;
+  if (deck === undefined || !decks || !data) return <TopBar />;
   if (deck === null) return <NotFound title={t("deck.notFound")} />;
 
-  const counts = queueCounts(studyQueueFor(subtreeIds(decks, deckId), data, config, now));
+  const ids = subtreeIds(decks, deckId);
+  const counts = queueCounts(studyQueueFor(ids, data, config, now));
   const due = counts.new + counts.learning + counts.review;
+  const totals = cardTotals(data, ids);
+  const parent = ancestors(decks, deckId).at(-1);
+  const children = flattenDeckTree(decks).filter((node) => node.deck.parentId === deckId);
 
   return (
     <>
-      <header className="mb-6">
-        <nav
-          aria-label={t("deck.breadcrumb")}
-          className="mb-1 flex flex-wrap items-center gap-1 text-sm text-muted-foreground"
-        >
-          <Link to="/" className="hover:text-foreground">
-            {t("decks.title")}
-          </Link>
-          {ancestors(decks, deckId).map((parent) => (
-            <span key={parent.id} className="flex items-center gap-1">
-              <ChevronRight className="size-3.5" />
-              <Link
-                to="/decks/$deckId"
-                params={{ deckId: parent.id }}
-                className="hover:text-foreground"
-              >
-                {parent.name}
-              </Link>
-            </span>
-          ))}
-        </nav>
-        <div className="flex items-start justify-between gap-2">
-          <h1 className="min-w-0 text-2xl font-semibold tracking-tight break-words">{deck.name}</h1>
-          <div className="flex shrink-0 gap-1">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-10"
-              aria-label={t("deck.rename")}
-              onClick={() => setRenaming(true)}
-            >
-              <Pencil />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-10 text-muted-foreground"
-              aria-label={t("deck.delete")}
-              onClick={async () => {
-                await deleteDeck(deck);
-                void navigate({ to: "/" });
-              }}
-            >
-              <Trash2 />
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <section className="mb-4 grid gap-4 rounded-2xl border bg-card p-4 sm:flex sm:items-center sm:justify-between">
-        <div className="grid gap-1">
-          <QueueCountsView counts={counts} className="text-2xl" />
-          <p className="text-sm text-muted-foreground">
-            {due > 0
-              ? t("today.estimate", { count: estimateMinutes(due, data) })
-              : t("deck.nothingDue")}
-          </p>
-        </div>
-        {due > 0 && (
+      <TopBar
+        start={
           <Link
-            to="/study/$deckId"
-            params={{ deckId }}
-            className={buttonVariants({ className: "h-12 px-6 text-base" })}
+            to={parent ? "/decks/$deckId" : "/decks"}
+            params={parent ? { deckId: parent.id } : {}}
+            aria-label={parent?.name ?? t("decks.title")}
+            className={topBarIconClass}
           >
-            <Play className="fill-current" />
-            {t("deck.study")}
+            <ArrowLeft />
           </Link>
-        )}
-      </section>
+        }
+        title={deck.name}
+        end={
+          <>
+            <Link
+              to="/decks/$deckId/import"
+              params={{ deckId }}
+              aria-label={t("deck.import")}
+              title={t("deck.import")}
+              className={topBarIconClass}
+            >
+              <Upload />
+            </Link>
+            <DropdownMenu>
+              <DropdownMenuTrigger aria-label={t("deck.more")} className={topBarIconClass}>
+                <MoreVertical />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-48">
+                <DropdownMenuItem onClick={() => setDialog("rename")}>
+                  <Pencil />
+                  {t("deck.rename")}
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setDialog("subdeck")}>
+                  <Plus />
+                  {t("deck.addSubdeck")}
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  variant="destructive"
+                  onClick={async () => {
+                    await deleteDeck(deck);
+                    void navigate({ to: "/decks" });
+                  }}
+                >
+                  <Trash2 />
+                  {t("deck.delete")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </>
+        }
+      />
 
-      <div className="mb-8 grid grid-cols-2 gap-2">
-        <Link
-          to="/decks/$deckId/add"
-          params={{ deckId }}
-          className={buttonVariants({ variant: "outline", className: "h-11 text-base" })}
-        >
-          <Plus />
-          {t("deck.addCard")}
-        </Link>
-        <Link
-          to="/decks/$deckId/import"
-          params={{ deckId }}
-          className={buttonVariants({ variant: "outline", className: "h-11 text-base" })}
-        >
-          <Upload />
-          {t("deck.import")}
-        </Link>
-      </div>
-
-      <section aria-labelledby="deck-notes-title">
-        <h2 id="deck-notes-title" className="mb-3 text-lg font-semibold">
-          {t("deck.notes", { count: notes?.reduce((sum, note) => sum + note.cardCount, 0) ?? 0 })}
-        </h2>
-        {notes?.length === 0 && (
-          <p className="rounded-2xl border border-dashed px-6 py-10 text-center text-sm text-muted-foreground">
-            {t("deck.noNotes")}
-          </p>
-        )}
-        <ul className="grid gap-2">
-          {notes?.slice(0, shown).map((note) => (
-            <li key={note.id} className="flex items-center gap-1 rounded-xl border bg-card pr-1">
-              <Link
-                to="/notes/$noteId"
-                params={{ noteId: note.id }}
-                className="flex min-w-0 flex-1 items-center gap-3 rounded-lg py-2.5 pl-4 outline-none focus-visible:ring-3 focus-visible:ring-ring"
-              >
-                <FileText className="size-4 shrink-0 text-muted-foreground" />
-                <span className="grid min-w-0 flex-1">
-                  <span className="truncate font-medium">{note.primary || "—"}</span>
-                  <span className="truncate text-sm text-muted-foreground">
-                    {[note.secondary, ...note.tags.map((tag) => `#${tag}`)]
-                      .filter(Boolean)
-                      .join("  ") || " "}
-                  </span>
+      <PageContent className="grid gap-5">
+        <section className="grid gap-4 rounded-3xl border bg-card p-5 shadow-xs">
+          <div className="flex items-center gap-4">
+            <DeckAvatar name={deck.name} className="size-14 rounded-2xl text-2xl" />
+            <div className="grid min-w-0 flex-1 gap-1.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-sm text-muted-foreground">
+                  {t("deck.cardCount", { count: totals.total })}
                 </span>
-              </Link>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="size-10 text-muted-foreground"
-                aria-label={t("notes.delete")}
-                onClick={() => void deleteNote(note.id)}
-              >
-                <Trash2 />
-              </Button>
-            </li>
-          ))}
-        </ul>
-        {notes && notes.length > shown && (
-          <Button
-            variant="ghost"
-            className="mt-2 h-11 w-full"
-            onClick={() => setShown((n) => n + PAGE_SIZE)}
+                <span className="text-sm font-medium text-muted-foreground tabular-nums">
+                  {t("deck.learnedShare", { learned: totals.learned, total: totals.total })}
+                </span>
+              </div>
+              <ProgressBar
+                value={totals.total ? totals.learned / totals.total : 0}
+                className="h-2"
+              />
+            </div>
+          </div>
+
+          {due > 0 ? (
+            <Link
+              to="/study/$deckId"
+              params={{ deckId }}
+              className={buttonVariants({
+                variant: "cta",
+                className: "h-14 w-full justify-between px-6 text-base",
+              })}
+            >
+              <span className="grid text-left">
+                <span className="font-bold tracking-wide uppercase">{t("learn.start")}</span>
+                <span className="text-xs font-medium opacity-85">
+                  {t("today.estimate", { count: estimateMinutes(due, data) })}
+                </span>
+              </span>
+              <QueueCountsView
+                counts={counts}
+                className="rounded-full bg-background/90 px-3 py-1 text-sm"
+              />
+            </Link>
+          ) : (
+            <p className="flex items-center justify-center gap-2 rounded-2xl bg-muted/60 py-3.5 text-sm font-medium text-muted-foreground">
+              <Check className="size-4" />
+              {t("deck.nothingDue")}
+            </p>
+          )}
+
+          <Link
+            to="/decks/$deckId/add"
+            params={{ deckId }}
+            className={buttonVariants({
+              variant: "outline",
+              className: "h-12 rounded-full text-base",
+            })}
           >
-            {t("deck.showMore", { count: notes.length - shown })}
-          </Button>
+            <Plus />
+            {t("deck.addCard")}
+          </Link>
+        </section>
+
+        {children.length > 0 && (
+          <section className="grid gap-2">
+            <h2 className="px-1 text-sm font-semibold text-muted-foreground uppercase">
+              {t("deck.subdecks")}
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {children.map(({ deck: child }) => (
+                <Link
+                  key={child.id}
+                  to="/decks/$deckId"
+                  params={{ deckId: child.id }}
+                  className="inline-flex items-center gap-2 rounded-full border bg-card py-1 pr-4 pl-1 text-sm font-medium shadow-xs transition-colors hover:bg-muted/50"
+                >
+                  <DeckAvatar name={child.name} className="size-7 rounded-full text-xs" />
+                  {child.name}
+                </Link>
+              ))}
+            </div>
+          </section>
         )}
-      </section>
+
+        {notes && <NoteList notes={notes} />}
+      </PageContent>
 
       <Suspense>
-        {renaming && <RenameDeckDialog deck={deck} open onOpenChange={setRenaming} />}
+        {dialog === "rename" && (
+          <RenameDeckDialog deck={deck} open onOpenChange={() => setDialog(null)} />
+        )}
+        {dialog === "subdeck" && (
+          <CreateDeckDialog open parentId={deckId} onOpenChange={() => setDialog(null)} />
+        )}
       </Suspense>
     </>
   );

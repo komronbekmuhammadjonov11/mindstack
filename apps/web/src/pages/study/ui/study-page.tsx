@@ -5,14 +5,18 @@ import { useTranslation } from "react-i18next";
 import { useDeck } from "@/entities/deck";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import { NotFound } from "@/shared/ui/not-found";
+import { ProgressBar } from "@/shared/ui/progress-bar";
 import { useReviewSession } from "../model/use-review-session";
 import { ReviewCard } from "./review-card";
 import { SessionDone } from "./session-done";
 
-/** Full-screen study session, outside the app shell so nothing distracts from the card. */
-export function StudyPage({ deckId }: { deckId: string }) {
+/**
+ * Full-screen study session for a deck, or all decks when `deckId` is null. It sits outside
+ * the app shell so nothing distracts from the card.
+ */
+export function StudyPage({ deckId }: { deckId: string | null }) {
   const { t } = useTranslation();
-  const deck = useDeck(deckId);
+  const deck = useDeck(deckId ?? "");
   const { state, answer, undo, canUndo, stats } = useReviewSession(deckId);
 
   useEffect(() => {
@@ -28,20 +32,34 @@ export function StudyPage({ deckId }: { deckId: string }) {
 
   if (state.status === "missing") return <NotFound title={t("deck.notFound")} />;
 
+  const remaining =
+    state.status === "card"
+      ? state.current.counts.new + state.current.counts.learning + state.current.counts.review
+      : 0;
+  const progress =
+    state.status === "done" ? 1 : stats.answered / Math.max(1, stats.answered + remaining);
+  const closeLink = deckId
+    ? ({ to: "/decks/$deckId", params: { deckId } } as const)
+    : ({ to: "/", params: {} } as const);
+
   return (
-    <div className="flex h-dvh flex-col">
-      <header className="flex items-center gap-2 px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-1">
+    <div className="flex h-dvh flex-col bg-background">
+      <header className="mx-auto flex w-full max-w-2xl items-center gap-3 px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-1">
         <Link
-          to="/decks/$deckId"
-          params={{ deckId }}
+          {...closeLink}
           aria-label={t("review.close")}
           className={buttonVariants({ variant: "ghost", size: "icon", className: "size-11" })}
         >
           <X className="size-5" />
         </Link>
-        <p className="min-w-0 flex-1 truncate text-center text-sm font-medium text-muted-foreground">
-          {deck?.name}
-        </p>
+        <div className="grid min-w-0 flex-1 gap-1">
+          <ProgressBar value={progress} label={t("review.progress")} className="h-2.5" />
+          {deck && (
+            <p className="truncate text-center text-xs font-medium text-muted-foreground">
+              {deck.name}
+            </p>
+          )}
+        </div>
         <Button
           variant="ghost"
           size="icon"

@@ -1,7 +1,6 @@
 {
   "common": {
     "close": "Close",
-    "back": "Back",
     "save": "Save",
     "saveError": "Could not save. Please try again.",
     "toDecks": "Back to decks",
@@ -10,7 +9,8 @@
   "nav": {
     "label": "Main",
     "decks": "Decks",
-    "settings": "Settings"
+    "settings": "Settings",
+    "learn": "Learn"
   },
   "decks": {
     "title": "Decks",
@@ -22,19 +22,18 @@
   },
   "createDeck": {
     "title": "New deck",
-    "subTitle": "New sub-deck",
     "description": "Cards are grouped into decks. You can rename it later.",
     "nameLabel": "Name",
     "namePlaceholder": "For example: English B2",
     "parentLabel": "Inside deck",
     "noParent": "Top level",
-    "submit": "Create"
+    "submit": "Create",
+    "subTitle": "New sub-deck"
   },
   "renameDeck": {
     "title": "Rename deck"
   },
   "deck": {
-    "study": "Study",
     "studyNamed": "Study \"{{name}}\"",
     "menu": "Actions for \"{{name}}\"",
     "rename": "Rename",
@@ -42,23 +41,23 @@
     "delete": "Delete deck",
     "addCard": "Add card",
     "import": "Add from a list",
-    "breadcrumb": "Path",
     "notFound": "Deck not found",
     "nothingDue": "Everything is reviewed for today",
-    "notes_one": "Cards ({{count}})",
-    "notes_other": "Cards ({{count}})",
     "noNotes": "This deck has no cards yet.",
     "showMore_one": "Show {{count}} more",
-    "showMore_other": "Show {{count}} more"
+    "showMore_other": "Show {{count}} more",
+    "cardCount_one": "{{count}} card",
+    "cardCount_other": "{{count}} cards",
+    "learnedShare": "{{learned}} of {{total}} learned",
+    "subdecks": "Sub-decks",
+    "search": "Search cards",
+    "noResults": "Nothing found",
+    "edit": "Edit",
+    "more": "More"
   },
   "today": {
-    "due_one": "{{count}} card today",
-    "due_other": "{{count}} card today",
     "estimate_one": "About {{count}} minute",
-    "estimate_other": "About {{count}} minute",
-    "allDone": "You're done for today",
-    "reviewed_one": "{{count}} card reviewed today",
-    "reviewed_other": "{{count}} card reviewed today"
+    "estimate_other": "About {{count}} minute"
   },
   "queue": {
     "new": "New",
@@ -81,7 +80,9 @@
     "statCorrect": "correct",
     "learningLater_one": "{{count}} more card comes back in {{minutes}} min.",
     "learningLater_other": "{{count}} more card comes back in {{minutes}} min.",
-    "backToDeck": "Back to deck"
+    "backToDeck": "Back to deck",
+    "progress": "Session progress",
+    "backHome": "Back to home"
   },
   "interval": {
     "minute": "{{count}}m",
@@ -108,12 +109,12 @@
     "deck": "Deck",
     "tags": "Tags",
     "tagsPlaceholder": "For example: verbs b2",
-    "add": "Add",
     "added": "Card added",
     "saved": "Saved",
     "cloze": "Cloze",
     "clozePlaceholder": "Write the text, select a word and press Cloze",
     "errorEmptyFront": "Fill in the front.",
+    "add": "Add",
     "errorNoCloze": "Add at least one cloze: select a word and press Cloze."
   },
   "notes": {
@@ -123,7 +124,7 @@
   },
   "import": {
     "title": "Add from a list",
-    "description": "One card per line: a question and an answer with a separator between them.",
+    "description": "One card per line: a question and an answer with a separator between them. Cards go into “{{deck}}”.",
     "textLabel": "Text",
     "textPlaceholder": "bonjour - hello\nmerci - thank you\nchat - cat",
     "chooseFile": "Choose file",
@@ -189,5 +190,23 @@
   "pwa": {
     "updateReady": "A new version is ready",
     "update": "Update"
+  },
+  "learn": {
+    "allDecks": "All decks",
+    "chooseScope": "What to study?",
+    "start": "Start learning",
+    "leftToday": "left today",
+    "toLearn": "To learn",
+    "reviewedToday": "Reviewed",
+    "learned": "Learned",
+    "allDone": "All done!",
+    "allDoneText": "You've finished today's cards. Add new ones or come back tomorrow.",
+    "myDecks": "My decks",
+    "addCard": "Add card",
+    "streak_one": "{{count}}-day streak",
+    "streak_other": "{{count}}-day streak",
+    "progressLabel": "{{done}} of {{total}} done today",
+    "welcomeTitle": "Welcome to Mindstack",
+    "welcomeText": "Create cards and review for a few minutes a day. The app works out when each card is due."
   }
 }

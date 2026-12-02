@@ -21,7 +21,12 @@ export function AddSampleDeckButton({ onAdded }: { onAdded?: (deckId: string) =>
   }
 
   return (
-    <Button variant="outline" onClick={handleClick} disabled={busy} className="h-11 px-5 text-base">
+    <Button
+      variant="outline"
+      onClick={handleClick}
+      disabled={busy}
+      className="h-11 rounded-full px-5 text-base"
+    >
       <Sparkles />
       {t("sampleDeck.add")}
     </Button>

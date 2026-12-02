@@ -41,11 +41,11 @@ function kindOf(state: CardState): QueueKind {
 }
 
 /**
- * Runs a study session for a deck and its sub-decks. After every answer the queue is rebuilt
+ * Runs a study session for a deck and its sub-decks, or for all decks when `deckId` is null. After every answer the queue is rebuilt
  * from the database, so limits, sibling burying and learning steps always reflect the latest
  * state rather than a list prepared when the session started.
  */
-export function useReviewSession(deckId: string) {
+export function useReviewSession(deckId: string | null) {
   const [state, setState] = useState<SessionState>({ status: "loading" });
   const [answers, setAnswers] = useState<AnsweredCard[]>([]);
   const busy = useRef(false);
@@ -58,11 +58,11 @@ export function useReviewSession(deckId: string) {
         getDeckConfig(),
         loadStudyData(studyDayStart(now)),
       ]);
-      if (!decks.some((deck) => deck.id === deckId)) {
+      if (deckId && !decks.some((deck) => deck.id === deckId)) {
         setState({ status: "missing" });
         return;
       }
-      const deckIds = subtreeIds(decks, deckId);
+      const deckIds = deckId ? subtreeIds(decks, deckId) : decks.map((deck) => deck.id);
       const queue = studyQueueFor(deckIds, data, config, now);
       const card =
         (preferCardId && data.cards.find((c) => c.id === preferCardId)) || nextCard(queue, now);

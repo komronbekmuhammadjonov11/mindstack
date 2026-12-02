@@ -1,7 +1,6 @@
 {
   "common": {
     "close": "Закрыть",
-    "back": "Назад",
     "save": "Сохранить",
     "saveError": "Не удалось сохранить. Попробуйте ещё раз.",
     "toDecks": "К колодам",
@@ -10,7 +9,8 @@
   "nav": {
     "label": "Основное",
     "decks": "Колоды",
-    "settings": "Настройки"
+    "settings": "Настройки",
+    "learn": "Учить"
   },
   "decks": {
     "title": "Колоды",
@@ -22,19 +22,18 @@
   },
   "createDeck": {
     "title": "Новая колода",
-    "subTitle": "Новая подколода",
     "description": "Карточки собираются в колоды. Название можно изменить позже.",
     "nameLabel": "Название",
     "namePlaceholder": "Например: Английский B2",
     "parentLabel": "Внутри колоды",
     "noParent": "На верхнем уровне",
-    "submit": "Создать"
+    "submit": "Создать",
+    "subTitle": "Новая подколода"
   },
   "renameDeck": {
     "title": "Переименовать колоду"
   },
   "deck": {
-    "study": "Учить",
     "studyNamed": "Учить колоду «{{name}}»",
     "menu": "Действия с колодой «{{name}}»",
     "rename": "Переименовать",
@@ -42,33 +41,29 @@
     "delete": "Удалить колоду",
     "addCard": "Добавить карточку",
     "import": "Добавить списком",
-    "breadcrumb": "Путь",
     "notFound": "Колода не найдена",
     "nothingDue": "На сегодня всё повторено",
-    "notes_one": "Карточки ({{count}})",
-    "notes_few": "Карточки ({{count}})",
-    "notes_many": "Карточки ({{count}})",
-    "notes_other": "Карточки ({{count}})",
     "noNotes": "В этой колоде пока нет карточек.",
     "showMore_one": "Показать ещё {{count}}",
     "showMore_few": "Показать ещё {{count}}",
     "showMore_many": "Показать ещё {{count}}",
-    "showMore_other": "Показать ещё {{count}}"
+    "showMore_other": "Показать ещё {{count}}",
+    "cardCount_one": "{{count}} карточка",
+    "cardCount_few": "{{count}} карточки",
+    "cardCount_many": "{{count}} карточек",
+    "cardCount_other": "{{count}} карточки",
+    "learnedShare": "Выучено {{learned}} из {{total}}",
+    "subdecks": "Подколоды",
+    "search": "Поиск карточек",
+    "noResults": "Ничего не найдено",
+    "edit": "Редактировать",
+    "more": "Ещё"
   },
   "today": {
-    "due_one": "Сегодня {{count}} карточка",
-    "due_few": "Сегодня {{count}} карточки",
-    "due_many": "Сегодня {{count}} карточек",
-    "due_other": "Сегодня {{count}} карточки",
     "estimate_one": "Примерно {{count}} минута",
     "estimate_few": "Примерно {{count}} минуты",
     "estimate_many": "Примерно {{count}} минут",
-    "estimate_other": "Примерно {{count}} минуты",
-    "allDone": "Карточки на сегодня закончились",
-    "reviewed_one": "Сегодня повторена {{count}} карточка",
-    "reviewed_few": "Сегодня повторены {{count}} карточки",
-    "reviewed_many": "Сегодня повторено {{count}} карточек",
-    "reviewed_other": "Сегодня повторены {{count}} карточки"
+    "estimate_other": "Примерно {{count}} минуты"
   },
   "queue": {
     "new": "Новые",
@@ -93,7 +88,9 @@
     "learningLater_few": "Ещё {{count}} карточки вернутся через {{minutes}} мин.",
     "learningLater_many": "Ещё {{count}} карточек вернутся через {{minutes}} мин.",
     "learningLater_other": "Ещё {{count}} карточки вернутся через {{minutes}} мин.",
-    "backToDeck": "Вернуться к колоде"
+    "backToDeck": "Вернуться к колоде",
+    "progress": "Прогресс сессии",
+    "backHome": "На главную"
   },
   "interval": {
     "minute": "{{count}} мин",
@@ -120,12 +117,12 @@
     "deck": "Колода",
     "tags": "Теги",
     "tagsPlaceholder": "Например: глаголы b2",
-    "add": "Добавить",
     "added": "Карточка добавлена",
     "saved": "Сохранено",
     "cloze": "Пропуск",
     "clozePlaceholder": "Напишите текст, выделите слово и нажмите «Пропуск»",
     "errorEmptyFront": "Заполните лицевую сторону.",
+    "add": "Добавить",
     "errorNoCloze": "Добавьте хотя бы один пропуск: выделите слово и нажмите «Пропуск»."
   },
   "notes": {
@@ -135,7 +132,7 @@
   },
   "import": {
     "title": "Добавить списком",
-    "description": "Одна карточка на строку: вопрос и ответ через разделитель.",
+    "description": "Одна карточка на строку: вопрос и ответ через разделитель. Карточки попадут в колоду «{{deck}}».",
     "textLabel": "Текст",
     "textPlaceholder": "apple - яблоко\npear - груша\ngrapes - виноград",
     "chooseFile": "Выбрать файл",
@@ -209,5 +206,25 @@
   "pwa": {
     "updateReady": "Доступна новая версия",
     "update": "Обновить"
+  },
+  "learn": {
+    "allDecks": "Все колоды",
+    "chooseScope": "Что учим?",
+    "start": "Начать обучение",
+    "leftToday": "осталось сегодня",
+    "toLearn": "Осталось",
+    "reviewedToday": "Повторено",
+    "learned": "Выучено",
+    "allDone": "Готово!",
+    "allDoneText": "Карточки на сегодня закончились. Добавьте новые или возвращайтесь завтра.",
+    "myDecks": "Мои колоды",
+    "addCard": "Добавить карточку",
+    "streak_one": "{{count}} день подряд",
+    "streak_few": "{{count}} дня подряд",
+    "streak_many": "{{count}} дней подряд",
+    "streak_other": "{{count}} дня подряд",
+    "progressLabel": "Сегодня выполнено {{done}} из {{total}}",
+    "welcomeTitle": "Добро пожаловать в Mindstack",
+    "welcomeText": "Создавайте карточки и повторяйте по несколько минут в день. Когда повторять, приложение рассчитает само."
   }
 }

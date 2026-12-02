@@ -1,6 +1,8 @@
 export { listCardsOfDecks, listCardsOfNote } from "./api/card-repository";
 export { loadStudyData, type StudyData } from "./api/study-data";
+export { type CardTotals, cardTotals } from "./lib/card-stats";
 export { estimateMinutes, studyQueueFor } from "./lib/study-queue";
+export { useStreak } from "./model/use-streak";
 export { useStudyData } from "./model/use-study-data";
 export { CardFace } from "./ui/card-face";
 export { QueueCountsView, type QueueKind } from "./ui/queue-counts";

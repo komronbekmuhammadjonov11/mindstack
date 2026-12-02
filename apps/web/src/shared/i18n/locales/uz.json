@@ -1,7 +1,6 @@
 {
   "common": {
     "close": "Yopish",
-    "back": "Orqaga",
     "save": "Saqlash",
     "saveError": "Saqlab bo'lmadi. Qayta urinib ko'ring.",
     "toDecks": "Decklarga qaytish",
@@ -10,7 +9,8 @@
   "nav": {
     "label": "Asosiy",
     "decks": "Decklar",
-    "settings": "Sozlamalar"
+    "settings": "Sozlamalar",
+    "learn": "O'rganish"
   },
   "decks": {
     "title": "Decklar",
@@ -22,19 +22,18 @@
   },
   "createDeck": {
     "title": "Yangi deck",
-    "subTitle": "Yangi ichki deck",
     "description": "Kartalar decklarga yig'iladi. Nomini keyin o'zgartirish mumkin.",
     "nameLabel": "Nomi",
     "namePlaceholder": "Masalan: Ingliz tili B2",
     "parentLabel": "Qaysi deck ichida",
     "noParent": "Yuqori darajada",
-    "submit": "Yaratish"
+    "submit": "Yaratish",
+    "subTitle": "Yangi ichki deck"
   },
   "renameDeck": {
     "title": "Deck nomini o'zgartirish"
   },
   "deck": {
-    "study": "O'rganish",
     "studyNamed": "\"{{name}}\" deckini o'rganish",
     "menu": "\"{{name}}\" uchun amallar",
     "rename": "Nomini o'zgartirish",
@@ -42,23 +41,23 @@
     "delete": "Deckni o'chirish",
     "addCard": "Karta qo'shish",
     "import": "Ro'yxatdan qo'shish",
-    "breadcrumb": "Yo'l",
     "notFound": "Deck topilmadi",
     "nothingDue": "Bugun uchun hammasi takrorlandi",
-    "notes_one": "Kartalar ({{count}})",
-    "notes_other": "Kartalar ({{count}})",
     "noNotes": "Bu deckda hali karta yo'q.",
     "showMore_one": "Yana {{count}} tasini ko'rsatish",
-    "showMore_other": "Yana {{count}} tasini ko'rsatish"
+    "showMore_other": "Yana {{count}} tasini ko'rsatish",
+    "cardCount_one": "{{count}} ta karta",
+    "cardCount_other": "{{count}} ta karta",
+    "learnedShare": "{{learned}} / {{total}} o'rganilgan",
+    "subdecks": "Ichki decklar",
+    "search": "Kartalarni qidirish",
+    "noResults": "Hech narsa topilmadi",
+    "edit": "Tahrirlash",
+    "more": "Boshqa amallar"
   },
   "today": {
-    "due_one": "Bugun {{count}} ta karta",
-    "due_other": "Bugun {{count}} ta karta",
     "estimate_one": "Taxminan {{count}} daqiqa",
-    "estimate_other": "Taxminan {{count}} daqiqa",
-    "allDone": "Bugungi kartalar tugadi",
-    "reviewed_one": "Bugun {{count}} ta karta takrorlandi",
-    "reviewed_other": "Bugun {{count}} ta karta takrorlandi"
+    "estimate_other": "Taxminan {{count}} daqiqa"
   },
   "queue": {
     "new": "Yangi",
@@ -81,7 +80,9 @@
     "statCorrect": "to'g'ri",
     "learningLater_one": "Yana {{count}} ta karta {{minutes}} daqiqadan keyin qaytadi.",
     "learningLater_other": "Yana {{count}} ta karta {{minutes}} daqiqadan keyin qaytadi.",
-    "backToDeck": "Deckka qaytish"
+    "backToDeck": "Deckka qaytish",
+    "progress": "Sessiya jarayoni",
+    "backHome": "Bosh sahifaga"
   },
   "interval": {
     "minute": "{{count}} daq",
@@ -108,12 +109,12 @@
     "deck": "Deck",
     "tags": "Teglar",
     "tagsPlaceholder": "Masalan: fe'llar b2",
-    "add": "Qo'shish",
     "added": "Karta qo'shildi",
     "saved": "Saqlandi",
     "cloze": "Bo'sh joy",
     "clozePlaceholder": "Matnni yozing, so'zni belgilab «Bo'sh joy» tugmasini bosing",
     "errorEmptyFront": "Old tomonini to'ldiring.",
+    "add": "Qo'shish",
     "errorNoCloze": "Kamida bitta bo'sh joy qo'shing: so'zni belgilab «Bo'sh joy» tugmasini bosing."
   },
   "notes": {
@@ -123,7 +124,7 @@
   },
   "import": {
     "title": "Ro'yxatdan qo'shish",
-    "description": "Har bir qatorda bitta karta: savol va javob, ajratuvchi bilan.",
+    "description": "Har bir qatorda bitta karta: savol va javob, orasida ajratuvchi. Kartalar «{{deck}}» deckiga qo'shiladi.",
     "textLabel": "Matn",
     "textPlaceholder": "apple - olma\npear - nok\ngrapes - uzum",
     "chooseFile": "Fayl tanlash",
@@ -189,5 +190,23 @@
   "pwa": {
     "updateReady": "Yangi versiya tayyor",
     "update": "Yangilash"
+  },
+  "learn": {
+    "allDecks": "Barcha decklar",
+    "chooseScope": "Nimani o'rganamiz?",
+    "start": "O'rganishni boshlash",
+    "leftToday": "bugun qoldi",
+    "toLearn": "Qoldi",
+    "reviewedToday": "Takrorlandi",
+    "learned": "O'rganilgan",
+    "allDone": "Tamom!",
+    "allDoneText": "Bugungi kartalar tugadi. Yangi karta qo'shing yoki ertaga qayting.",
+    "myDecks": "Mening decklarim",
+    "addCard": "Karta qo'shish",
+    "streak_one": "{{count}} kun ketma-ket",
+    "streak_other": "{{count}} kun ketma-ket",
+    "progressLabel": "Bugun {{total}} tadan {{done}} tasi bajarildi",
+    "welcomeTitle": "Mindstack'ga xush kelibsiz",
+    "welcomeText": "Kartalar yarating va har kuni bir necha daqiqa takrorlang. Qachon takrorlashni ilovaning o'zi hisoblaydi."
   }
 }

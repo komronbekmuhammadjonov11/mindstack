@@ -1,21 +1,23 @@
 import { Link, type LinkProps, useRouterState } from "@tanstack/react-router";
-import { Layers, type LucideIcon, Settings } from "lucide-react";
+import { GalleryVerticalEnd, Layers, type LucideIcon, Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/shared/lib/utils";
 
 interface NavItem {
   to: LinkProps["to"];
-  labelKey: "nav.decks" | "nav.settings";
+  labelKey: "nav.learn" | "nav.decks" | "nav.settings";
   icon: LucideIcon;
   /** Whether the item owns the current page, including pages nested under it. */
   matches: (pathname: string) => boolean;
 }
 
 const ITEMS: NavItem[] = [
+  { to: "/", labelKey: "nav.learn", icon: GalleryVerticalEnd, matches: (path) => path === "/" },
   {
-    to: "/",
+    to: "/decks",
     labelKey: "nav.decks",
     icon: Layers,
-    matches: (path) => path === "/" || path.startsWith("/decks") || path.startsWith("/notes"),
+    matches: (path) => path.startsWith("/decks") || path.startsWith("/notes"),
   },
   {
     to: "/settings",
@@ -25,62 +27,43 @@ const ITEMS: NavItem[] = [
   },
 ];
 
-function useActiveItem() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  return ITEMS.find((item) => item.matches(pathname));
-}
-
-/** Desktop: persistent panel on the left. */
-export function Sidebar() {
-  const { t } = useTranslation();
-  const active = useActiveItem();
-
-  return (
-    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-1 border-r border-sidebar-border bg-sidebar p-3 text-sidebar-foreground md:flex">
-      <div className="flex items-center gap-2 px-2 py-3">
-        <img src="/logo.svg" alt="" className="size-7 rounded-lg" />
-        <span className="font-semibold tracking-tight">Mindstack</span>
-      </div>
-      <nav className="grid gap-1" aria-label={t("nav.label")}>
-        {ITEMS.map((item) => (
-          <Link
-            key={item.labelKey}
-            to={item.to}
-            data-active={item === active}
-            aria-current={item === active ? "page" : undefined}
-            className="flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground"
-          >
-            <item.icon className="size-4.5" />
-            {t(item.labelKey)}
-          </Link>
-        ))}
-      </nav>
-    </aside>
-  );
-}
-
-/** Phone: at the bottom, within thumb reach. */
+/** Bottom navigation, on every screen size, within thumb reach on phones. */
 export function TabBar() {
   const { t } = useTranslation();
-  const active = useActiveItem();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const active = ITEMS.find((item) => item.matches(pathname));
 
   return (
     <nav
       aria-label={t("nav.label")}
-      className="fixed inset-x-0 bottom-0 z-40 flex border-t bg-background/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg"
     >
-      {ITEMS.map((item) => (
-        <Link
-          key={item.labelKey}
-          to={item.to}
-          data-active={item === active}
-          aria-current={item === active ? "page" : undefined}
-          className="flex h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground transition-colors data-[active=true]:text-primary"
-        >
-          <item.icon className="size-5.5" />
-          {t(item.labelKey)}
-        </Link>
-      ))}
+      <div className="mx-auto grid h-[4.25rem] max-w-2xl grid-cols-3">
+        {ITEMS.map((item) => {
+          const isActive = item === active;
+          return (
+            <Link
+              key={item.labelKey}
+              to={item.to}
+              aria-current={isActive ? "page" : undefined}
+              className={cn(
+                "group flex flex-col items-center justify-center gap-1 text-[0.7rem] font-semibold tracking-wide text-muted-foreground uppercase transition-colors",
+                isActive && "text-primary",
+              )}
+            >
+              <span
+                className={cn(
+                  "flex h-8 w-14 items-center justify-center rounded-full transition-colors group-hover:bg-muted",
+                  isActive && "bg-accent group-hover:bg-accent",
+                )}
+              >
+                <item.icon className="size-5" />
+              </span>
+              {t(item.labelKey)}
+            </Link>
+          );
+        })}
+      </div>
     </nav>
   );
 }

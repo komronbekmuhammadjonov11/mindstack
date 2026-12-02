@@ -1,4 +1,6 @@
+import { CardState } from "@flashcard/shared";
 import { useLiveQuery } from "dexie-react-hooks";
+import type { QueueKind } from "@/entities/card";
 import { listCardsOfDecks } from "@/entities/card";
 import { getNotes } from "@/entities/note";
 import { getNoteType, notePreview } from "@/entities/note-type";
@@ -9,15 +11,18 @@ export interface DeckNoteRow {
   secondary: string;
   tags: string[];
   cardCount: number;
+  /** Where the note's cards are overall: all new, all learned, or somewhere in between. */
+  stage: QueueKind;
 }
 
 /** Notes with cards in this deck (not its sub-decks), newest first. */
 export function useDeckNotes(deckId: string): DeckNoteRow[] | undefined {
   return useLiveQuery(async () => {
     const cards = await listCardsOfDecks([deckId]);
-    const cardCount = new Map<string, number>();
-    for (const card of cards) cardCount.set(card.noteId, (cardCount.get(card.noteId) ?? 0) + 1);
-    const notes = await getNotes([...cardCount.keys()]);
+    const byNote = new Map<string, CardState[]>();
+    for (const card of cards)
+      byNote.set(card.noteId, [...(byNote.get(card.noteId) ?? []), card.state]);
+    const notes = await getNotes([...byNote.keys()]);
     return notes
       .sort((a, b) => b.createdAt - a.createdAt)
       .map((note) => {
@@ -25,7 +30,11 @@ export function useDeckNotes(deckId: string): DeckNoteRow[] | undefined {
         const preview = noteType
           ? notePreview(noteType, note.fields)
           : { primary: "", secondary: "" };
-        return { id: note.id, ...preview, tags: note.tags, cardCount: cardCount.get(note.id) ?? 0 };
+        const states = byNote.get(note.id) ?? [];
+        let stage: QueueKind = "learning";
+        if (states.every((state) => state === CardState.New)) stage = "new";
+        else if (states.every((state) => state === CardState.Review)) stage = "review";
+        return { id: note.id, ...preview, tags: note.tags, cardCount: states.length, stage };
       });
   }, [deckId]);
 }

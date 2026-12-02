@@ -73,16 +73,25 @@ export function ReviewCard({ current, onRate }: ReviewCardProps) {
 
   const swipe = Math.max(-1, Math.min(1, dragX / SWIPE_THRESHOLD));
   const face =
-    "flex min-h-64 w-full items-center justify-center rounded-3xl border bg-card p-6 shadow-sm [backface-visibility:hidden] [grid-area:1/1] sm:min-h-80 sm:p-10";
+    "flex min-h-[22rem] w-full items-center justify-center rounded-3xl border bg-card p-6 shadow-lg shadow-black/5 [backface-visibility:hidden] [grid-area:1/1] sm:min-h-[26rem] sm:p-10";
 
   return (
     <>
       <div className="flex justify-center pb-1">
-        <QueueCountsView counts={current.counts} active={current.kind} />
+        <QueueCountsView counts={current.counts} active={current.kind} className="text-sm" />
       </div>
 
-      <main className="flex flex-1 overflow-y-auto px-4">
-        <div className="m-auto w-full max-w-2xl py-4 [perspective:1600px]">
+      <main className="flex flex-1 overflow-y-auto px-5">
+        <div className="relative m-auto w-full max-w-xl py-6 [perspective:1600px]">
+          {/* The cards waiting underneath, so the session feels like a physical deck. */}
+          <div
+            aria-hidden
+            className="absolute inset-x-3 top-4 bottom-8 -rotate-2 rounded-3xl border bg-card/70"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-x-2 top-5 bottom-7 rotate-[1.5deg] rounded-3xl border bg-card/80"
+          />
           <div
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -142,7 +151,7 @@ export function ReviewCard({ current, onRate }: ReviewCardProps) {
       </main>
 
       <footer className="px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <div className="mx-auto max-w-2xl">
+        <div className="mx-auto max-w-xl">
           {revealed ? (
             <RatingButtons
               card={current.card}
@@ -152,8 +161,9 @@ export function ReviewCard({ current, onRate }: ReviewCardProps) {
             />
           ) : (
             <Button
+              variant="cta"
               onClick={() => setRevealed(true)}
-              className="h-16 w-full text-base"
+              className="h-14 w-full text-base font-bold tracking-wide uppercase"
               aria-keyshortcuts="Space"
             >
               {t("review.showAnswer")}

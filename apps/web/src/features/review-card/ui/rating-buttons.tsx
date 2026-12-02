@@ -43,7 +43,7 @@ export function RatingButtons({ card, scheduler, shownAt, disabled, onRate }: Ra
             onClick={() => onRate(rating)}
             aria-keyshortcuts={String(index + 1)}
             className={cn(
-              "flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl text-sm font-semibold outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring disabled:opacity-50",
+              "flex h-16 flex-col items-center justify-center gap-0.5 rounded-2xl text-sm font-bold outline-none transition-[background-color,transform] focus-visible:ring-3 focus-visible:ring-ring active:scale-95 disabled:opacity-50",
               STYLE[rating],
             )}
           >
