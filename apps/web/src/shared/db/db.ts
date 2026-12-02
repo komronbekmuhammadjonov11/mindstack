@@ -8,6 +8,7 @@ import type {
   ReviewLog,
 } from "@flashcard/shared";
 import Dexie, { type EntityTable } from "dexie";
+import { migrateToSimpleCards } from "./migrations/simple-cards";
 
 /** A media record together with the file itself. */
 export interface StoredMedia extends MediaRecord {
@@ -43,6 +44,7 @@ db.version(2).stores({
 db.version(3).stores({
   media: "id, updatedAt",
 });
+db.version(4).stores({}).upgrade(migrateToSimpleCards);
 
 /**
  * Asks the browser not to evict our data under storage pressure.

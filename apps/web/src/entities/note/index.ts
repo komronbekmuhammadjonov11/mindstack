@@ -6,4 +6,5 @@ export {
   restoreNote,
   updateNote,
 } from "./api/note-writes";
+export { cardOrdinals, isReversed, noteTypeIdFor } from "./lib/note-shape";
 export { useNote } from "./model/use-note";

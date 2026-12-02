@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import type { QueueKind } from "@/entities/card";
 import { useDeleteNote } from "@/features/delete-note";
 import { cn } from "@/shared/lib/utils";
+import { useMediaUrl } from "@/shared/media";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import {
   DropdownMenu,
@@ -32,7 +33,7 @@ export function NoteList({ notes }: { notes: DeckNoteRow[] }) {
   const needle = query.trim().toLowerCase();
   const visible = needle
     ? notes.filter((note) =>
-        [note.primary, note.secondary, ...note.tags].some((text) =>
+        [note.front, note.back, note.description, ...note.tags].some((text) =>
           text.toLowerCase().includes(needle),
         ),
       )
@@ -76,12 +77,12 @@ export function NoteList({ notes }: { notes: DeckNoteRow[] }) {
                   className={cn("h-9 w-1 shrink-0 rounded-full", STAGE_COLOR[note.stage])}
                   title={t(`queue.${note.stage}`)}
                 />
+                {note.imageId && <NoteThumbnail id={note.imageId} />}
                 <span className="grid min-w-0 flex-1">
-                  <span className="truncate font-semibold">{note.primary || "—"}</span>
+                  <span className="truncate font-semibold">{note.front || "—"}</span>
                   <span className="truncate text-sm text-muted-foreground">
-                    {[note.secondary, ...note.tags.map((tag) => `#${tag}`)]
-                      .filter(Boolean)
-                      .join("  ") || " "}
+                    {[note.back, ...note.tags.map((tag) => `#${tag}`)].filter(Boolean).join("  ") ||
+                      " "}
                   </span>
                 </span>
               </Link>
@@ -124,5 +125,14 @@ export function NoteList({ notes }: { notes: DeckNoteRow[] }) {
         </Button>
       )}
     </section>
+  );
+}
+
+function NoteThumbnail({ id }: { id: string }) {
+  const url = useMediaUrl(id);
+  return url ? (
+    <img src={url} alt="" className="size-10 shrink-0 rounded-lg object-cover" />
+  ) : (
+    <span className="size-10 shrink-0 rounded-lg bg-muted" />
   );
 }

@@ -1,8 +1,0 @@
-/* Placeholder text for an empty editor (set by Tiptap's Placeholder extension). */
-.rich-text-editor p.is-editor-empty:first-child::before {
-  content: attr(data-placeholder);
-  float: left;
-  height: 0;
-  color: var(--muted-foreground);
-  pointer-events: none;
-}

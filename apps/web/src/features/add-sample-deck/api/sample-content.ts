@@ -2,10 +2,8 @@ import type { Locale } from "@flashcard/shared";
 
 interface SampleContent {
   deckName: string;
-  /** Country → capital, as basic cards. */
+  /** Country → capital. */
   pairs: [string, string][];
-  /** A cloze example, so the sample shows both card types. */
-  cloze: string;
 }
 
 export const SAMPLE_CONTENT: Record<Locale, SampleContent> = {
@@ -24,7 +22,6 @@ export const SAMPLE_CONTENT: Record<Locale, SampleContent> = {
       ["Janubiy Koreya", "Seul"],
       ["Qozog'iston", "Astana"],
     ],
-    cloze: "O'zbekistonning poytaxti — {{c1::Toshkent}}",
   },
   ru: {
     deckName: "Столицы мира",
@@ -41,7 +38,6 @@ export const SAMPLE_CONTENT: Record<Locale, SampleContent> = {
       ["Южная Корея", "Сеул"],
       ["Казахстан", "Астана"],
     ],
-    cloze: "Столица Узбекистана — {{c1::Ташкент}}",
   },
   en: {
     deckName: "World capitals",
@@ -58,6 +54,5 @@ export const SAMPLE_CONTENT: Record<Locale, SampleContent> = {
       ["South Korea", "Seoul"],
       ["Kazakhstan", "Astana"],
     ],
-    cloze: "The capital of Uzbekistan is {{c1::Tashkent}}",
   },
 };

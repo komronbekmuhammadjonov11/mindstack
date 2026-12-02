@@ -1,35 +1,42 @@
-import { BuiltinNoteTypeId, type Note } from "@flashcard/shared";
-import { Brackets } from "lucide-react";
-import { type FormEvent, useId, useRef, useState } from "react";
+import { CardField, type Note } from "@flashcard/shared";
+import {
+  type ClipboardEvent,
+  type FormEvent,
+  type KeyboardEvent,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { flattenDeckTree, useDecks } from "@/entities/deck";
-import { insertNotes, updateNote } from "@/entities/note";
-import {
-  cardOrdinals,
-  fieldNameKey,
-  getNoteType,
-  listNoteTypes,
-  nextClozeNumber,
-  noteTypeNameKey,
-} from "@/entities/note-type";
+import { insertNotes, isReversed, noteTypeIdFor, updateNote } from "@/entities/note";
+import { ImageTooLargeError } from "@/shared/media";
 import { Button } from "@/shared/ui/button";
+import { ImageInput, readPastedImage } from "@/shared/ui/image-input";
 import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
 import { NativeSelect } from "@/shared/ui/native-select";
-import { RichTextEditor, type RichTextEditorHandle } from "@/shared/ui/rich-text-editor";
-import { SegmentedControl } from "@/shared/ui/segmented-control";
+import { Switch } from "@/shared/ui/switch";
+import { Textarea } from "@/shared/ui/textarea";
 import { formatTags, parseTags } from "../lib/tags";
 
-// Remembered between visits, so adding many cards of one kind needs no extra clicks.
-const LAST_TYPE_KEY = "fc-last-note-type";
+// Remembered between visits, so adding many cards of one kind needs no extra taps.
+const REVERSE_KEY = "fc-reverse";
 
-function readLastType(): string {
+function readReverse(): boolean {
   try {
-    const id = localStorage.getItem(LAST_TYPE_KEY);
-    return id && getNoteType(id) ? id : BuiltinNoteTypeId.Basic;
+    return localStorage.getItem(REVERSE_KEY) === "1";
   } catch {
-    return BuiltinNoteTypeId.Basic;
+    return false;
+  }
+}
+
+function rememberReverse(value: boolean) {
+  try {
+    localStorage.setItem(REVERSE_KEY, value ? "1" : "0");
+  } catch {
+    // Not remembering the choice is fine.
   }
 }
 
@@ -37,73 +44,60 @@ type NoteFormProps =
   | { mode: "create"; deckId: string }
   | { mode: "edit"; note: Note; deckId: string; onSaved: () => void };
 
+/**
+ * A card is front and back (required), plus an optional description, picture and tags.
+ * Enter on the front jumps to the back; Enter on the back saves, so a list of words can be
+ * typed without touching the mouse. Shift+Enter adds a new line.
+ */
 export function NoteForm(props: NoteFormProps) {
   const { t } = useTranslation();
   const decks = useDecks();
-  const idPrefix = useId();
-  const firstEditor = useRef<RichTextEditorHandle>(null);
+  const id = useId();
+  const frontRef = useRef<HTMLTextAreaElement>(null);
+  const backRef = useRef<HTMLTextAreaElement>(null);
+  const initial = props.mode === "edit" ? props.note.fields : {};
 
   const [deckId, setDeckId] = useState(props.deckId);
-  const [noteTypeId, setNoteTypeId] = useState(() =>
-    props.mode === "edit" ? props.note.noteTypeId : readLastType(),
+  const [reversed, setReversed] = useState(() =>
+    props.mode === "edit" ? isReversed(props.note.noteTypeId) : readReverse(),
   );
-  const [fields, setFields] = useState<Record<string, string>>(() =>
-    props.mode === "edit" ? props.note.fields : {},
-  );
+  const [front, setFront] = useState(initial[CardField.Front] ?? "");
+  const [back, setBack] = useState(initial[CardField.Back] ?? "");
+  const [description, setDescription] = useState(initial[CardField.Description] ?? "");
+  const [imageId, setImageId] = useState<string | null>(initial[CardField.Image] || null);
   const [tags, setTags] = useState(() =>
     props.mode === "edit" ? formatTags(props.note.tags) : "",
   );
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
-  const noteType = getNoteType(noteTypeId);
-  if (!noteType) return null;
-  const isCloze = noteType.kind === "cloze";
-
-  function changeType(id: string) {
-    const next = getNoteType(id);
-    if (!next || !noteType) return;
-    // Carry the text over by position, so switching type does not lose what was typed.
-    const carried = Object.fromEntries(
-      next.fields.map((name, index) => [name, fields[noteType.fields[index] ?? ""] ?? ""]),
-    );
-    setNoteTypeId(id);
-    setFields(carried);
-    setError(null);
-    try {
-      localStorage.setItem(LAST_TYPE_KEY, id);
-    } catch {
-      // Not remembering the choice is fine.
-    }
-  }
-
-  function insertCloze() {
-    const text = fields[noteType?.fields[0] ?? ""] ?? "";
-    const n = nextClozeNumber(text);
-    firstEditor.current?.wrapSelection(`{{c${n}::`, "}}");
-    return true;
-  }
-
   async function save() {
-    if (!noteType || saving) return;
-    const ordinals = cardOrdinals(noteType, fields);
-    if (ordinals.length === 0) {
-      setError(t(isCloze ? "noteForm.errorNoCloze" : "noteForm.errorEmptyFront"));
+    if (saving) return;
+    if (!front.trim() || !back.trim()) {
+      setError(t("noteForm.errorRequired"));
+      (front.trim() ? backRef : frontRef).current?.focus();
       return;
     }
     setError(null);
     setSaving(true);
+    const fields = {
+      [CardField.Front]: front.trim(),
+      [CardField.Back]: back.trim(),
+      [CardField.Description]: description.trim(),
+      [CardField.Image]: imageId ?? "",
+    };
+    const noteTypeId = noteTypeIdFor(reversed);
     try {
-      const values = Object.fromEntries(noteType.fields.map((name) => [name, fields[name] ?? ""]));
       if (props.mode === "create") {
-        await insertNotes([
-          { deckId, noteTypeId, fields: values, tags: parseTags(tags), ordinals },
-        ]);
+        await insertNotes([{ deckId, noteTypeId, fields, tags: parseTags(tags) }]);
         toast.success(t("noteForm.added"), { id: "note-added" });
-        setFields({});
-        firstEditor.current?.focus();
+        setFront("");
+        setBack("");
+        setDescription("");
+        setImageId(null);
+        frontRef.current?.focus();
       } else {
-        await updateNote(props.note, { fields: values, tags: parseTags(tags) }, ordinals, deckId);
+        await updateNote(props.note, { noteTypeId, fields, tags: parseTags(tags) }, deckId);
         toast.success(t("noteForm.saved"));
         props.onSaved();
       }
@@ -119,93 +113,148 @@ export function NoteForm(props: NoteFormProps) {
     void save();
   }
 
-  const shortcuts = {
-    "Mod-Enter": () => {
+  function handleKeyDown(event: KeyboardEvent<HTMLFormElement>) {
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
       void save();
-      return true;
-    },
-    ...(isCloze && { "Mod-Shift-c": insertCloze }),
-  };
+    }
+  }
+
+  /** Enter moves on (or saves) in the front and back fields; Shift+Enter is a new line. */
+  function enterGoesTo(next: () => void) {
+    return (event: KeyboardEvent<HTMLTextAreaElement>) => {
+      if (event.key !== "Enter" || event.shiftKey || event.metaKey || event.ctrlKey) return;
+      if (event.nativeEvent.isComposing) return;
+      event.preventDefault();
+      next();
+    };
+  }
+
+  async function handlePaste(event: ClipboardEvent<HTMLFormElement>) {
+    try {
+      const pasted = await readPastedImage(event);
+      if (pasted) setImageId(pasted);
+    } catch (pasteError) {
+      toast.error(
+        t(pasteError instanceof ImageTooLargeError ? "imageInput.tooLarge" : "imageInput.error"),
+      );
+    }
+  }
+
+  const fieldClass = "min-h-14 rounded-2xl px-4 py-3.5 text-lg md:text-lg";
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-5">
-      {props.mode === "create" && (
-        <>
-          <SegmentedControl
-            ariaLabel={t("noteForm.type")}
-            value={noteTypeId}
-            onChange={changeType}
-            options={listNoteTypes().map((type) => {
-              const key = noteTypeNameKey(type.id);
-              return { value: type.id, label: key ? t(key) : type.name };
-            })}
-          />
-          {decks && decks.length > 1 && (
-            <div className="grid gap-2">
-              <Label htmlFor={`${idPrefix}-deck`}>{t("noteForm.deck")}</Label>
-              <NativeSelect
-                id={`${idPrefix}-deck`}
-                value={deckId}
-                onChange={(event) => setDeckId(event.target.value)}
-              >
-                {flattenDeckTree(decks).map(({ deck, depth }) => (
-                  <option key={deck.id} value={deck.id}>
-                    {"  ".repeat(depth)}
-                    {deck.name}
-                  </option>
-                ))}
-              </NativeSelect>
-            </div>
-          )}
-        </>
-      )}
-
-      {noteType.fields.map((name, index) => {
-        const labelId = `${idPrefix}-field-${index}`;
-        const labelKey = fieldNameKey(name);
-        return (
-          <div key={`${noteTypeId}-${name}`} className="grid gap-2">
-            <span id={labelId} className="text-sm font-medium">
-              {labelKey ? t(labelKey) : name}
-            </span>
-            <RichTextEditor
-              ref={index === 0 ? firstEditor : undefined}
-              labelId={labelId}
-              value={fields[name] ?? ""}
-              onChange={(html) => setFields((current) => ({ ...current, [name]: html }))}
-              placeholder={index === 0 && isCloze ? t("noteForm.clozePlaceholder") : undefined}
-              autoFocus={index === 0}
-              shortcuts={shortcuts}
-              toolbarExtra={
-                index === 0 && isCloze ? (
-                  <button
-                    type="button"
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={insertCloze}
-                    title={`${t("noteForm.cloze")} (Ctrl+Shift+C)`}
-                    className="ml-auto flex h-9 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-primary transition-colors hover:bg-accent"
-                  >
-                    <Brackets className="size-4" />
-                    {t("noteForm.cloze")}
-                  </button>
-                ) : undefined
-              }
-            />
-          </div>
-        );
-      })}
+    <form
+      onSubmit={handleSubmit}
+      onKeyDown={handleKeyDown}
+      onPaste={handlePaste}
+      className="grid gap-5"
+    >
+      <div className="grid gap-2">
+        <Label htmlFor={`${id}-front`}>{t("noteForm.front")}</Label>
+        <Textarea
+          ref={frontRef}
+          id={`${id}-front`}
+          value={front}
+          onChange={(event) => setFront(event.target.value)}
+          onKeyDown={enterGoesTo(() => backRef.current?.focus())}
+          placeholder={t("noteForm.frontPlaceholder")}
+          enterKeyHint="next"
+          rows={1}
+          autoFocus
+          aria-required
+          className={fieldClass}
+        />
+      </div>
 
       <div className="grid gap-2">
-        <Label htmlFor={`${idPrefix}-tags`}>{t("noteForm.tags")}</Label>
+        <Label htmlFor={`${id}-back`}>{t("noteForm.back")}</Label>
+        <Textarea
+          ref={backRef}
+          id={`${id}-back`}
+          value={back}
+          onChange={(event) => setBack(event.target.value)}
+          onKeyDown={enterGoesTo(() => void save())}
+          placeholder={t("noteForm.backPlaceholder")}
+          enterKeyHint="done"
+          rows={1}
+          aria-required
+          className={fieldClass}
+        />
+      </div>
+
+      <div className="grid gap-2">
+        <Label htmlFor={`${id}-description`}>
+          {t("noteForm.description")}
+          <span className="font-normal text-muted-foreground">{t("noteForm.optional")}</span>
+        </Label>
+        <Textarea
+          id={`${id}-description`}
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+          placeholder={t("noteForm.descriptionPlaceholder")}
+          rows={2}
+          className="min-h-20 rounded-2xl px-4 py-3 text-base md:text-base"
+        />
+      </div>
+
+      <div className="grid gap-2">
+        <span className="text-sm font-medium">
+          {t("noteForm.image")}{" "}
+          <span className="font-normal text-muted-foreground">{t("noteForm.optional")}</span>
+        </span>
+        <ImageInput value={imageId} onChange={setImageId} />
+      </div>
+
+      <div className="grid gap-2">
+        <Label htmlFor={`${id}-tags`}>
+          {t("noteForm.tags")}
+          <span className="font-normal text-muted-foreground">{t("noteForm.optional")}</span>
+        </Label>
         <Input
-          id={`${idPrefix}-tags`}
+          id={`${id}-tags`}
           value={tags}
           onChange={(event) => setTags(event.target.value)}
           placeholder={t("noteForm.tagsPlaceholder")}
           autoComplete="off"
-          className="h-11 text-base"
+          className="h-12 rounded-2xl px-4 text-base md:text-base"
         />
       </div>
+
+      <div className="flex items-center justify-between gap-4 rounded-2xl border bg-card px-4 py-3.5">
+        <Label htmlFor={`${id}-reverse`} className="grid gap-0.5">
+          <span>{t("noteForm.reverse")}</span>
+          <span className="text-sm font-normal text-muted-foreground">
+            {t("noteForm.reverseHint")}
+          </span>
+        </Label>
+        <Switch
+          id={`${id}-reverse`}
+          checked={reversed}
+          onCheckedChange={(checked) => {
+            setReversed(checked);
+            if (props.mode === "create") rememberReverse(checked);
+          }}
+        />
+      </div>
+
+      {props.mode === "create" && decks && decks.length > 1 && (
+        <div className="grid gap-2">
+          <Label htmlFor={`${id}-deck`}>{t("noteForm.deck")}</Label>
+          <NativeSelect
+            id={`${id}-deck`}
+            value={deckId}
+            onChange={(event) => setDeckId(event.target.value)}
+          >
+            {flattenDeckTree(decks).map(({ deck, depth }) => (
+              <option key={deck.id} value={deck.id}>
+                {"  ".repeat(depth)}
+                {deck.name}
+              </option>
+            ))}
+          </NativeSelect>
+        </div>
+      )}
 
       {error && (
         <p role="alert" className="text-sm font-medium text-destructive">
@@ -213,12 +262,14 @@ export function NoteForm(props: NoteFormProps) {
         </p>
       )}
 
-      <div className="flex items-center gap-3">
-        <Button type="submit" disabled={saving} className="h-11 px-6 text-base">
-          {t(props.mode === "create" ? "noteForm.add" : "common.save")}
-        </Button>
-        <span className="hidden text-sm text-muted-foreground sm:inline">Ctrl+Enter</span>
-      </div>
+      <Button
+        type="submit"
+        variant="cta"
+        disabled={saving}
+        className="h-14 text-base font-bold tracking-wide uppercase"
+      >
+        {t(props.mode === "create" ? "noteForm.add" : "common.save")}
+      </Button>
     </form>
   );
 }

@@ -8,11 +8,16 @@ import {
   studyDayStart,
 } from "@flashcard/srs";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { loadStudyData, type QueueKind, studyQueueFor } from "@/entities/card";
+import {
+  type CardSides,
+  cardSides,
+  loadStudyData,
+  type QueueKind,
+  studyQueueFor,
+} from "@/entities/card";
 import { listDecks, subtreeIds } from "@/entities/deck";
 import { getDeckConfig } from "@/entities/deck-config";
 import { getNote } from "@/entities/note";
-import { getNoteType, renderCard } from "@/entities/note-type";
 import { type AnsweredCard, answerCard, undoAnswer } from "@/features/review-card";
 
 /** Longer pauses are not thinking time; capping keeps statistics meaningful. */
@@ -20,8 +25,7 @@ const MAX_ANSWER_MS = 60_000;
 
 export interface CurrentCard {
   card: Card;
-  front: string;
-  back: string;
+  sides: CardSides;
   kind: QueueKind;
   counts: QueueCounts;
   scheduler: Scheduler;
@@ -77,17 +81,11 @@ export function useReviewSession(deckId: string | null) {
         return;
       }
       const note = await getNote(card.noteId);
-      const noteType = note && getNoteType(note.noteTypeId);
-      const { front, back } =
-        note && noteType
-          ? renderCard(noteType, note.fields, card.templateIndex)
-          : { front: "", back: "" };
       setState({
         status: "card",
         current: {
           card,
-          front,
-          back,
+          sides: cardSides(note?.fields ?? {}, card.templateIndex),
           kind: kindOf(card.state),
           counts: queueCounts(queue),
           scheduler: createScheduler(config),

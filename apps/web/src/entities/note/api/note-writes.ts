@@ -8,6 +8,7 @@ import {
   restoreRows,
   softDeleteRows,
 } from "@/shared/db";
+import { cardOrdinals } from "../lib/note-shape";
 
 type Fields = Record<string, string>;
 
@@ -16,8 +17,6 @@ export interface NoteDraft {
   noteTypeId: string;
   fields: Fields;
   tags: string[];
-  /** Template indexes of the cards to create; see `cardOrdinals` in the note-type entity. */
-  ordinals: number[];
 }
 
 function newCard(noteId: string, deckId: string, templateIndex: number, now: number): Card {
@@ -39,7 +38,9 @@ export async function insertNotes(drafts: readonly NoteDraft[]): Promise<void> {
       tags: draft.tags,
     };
     notes.push(note);
-    for (const ordinal of draft.ordinals) cards.push(newCard(note.id, draft.deckId, ordinal, now));
+    for (const ordinal of cardOrdinals(draft.noteTypeId)) {
+      cards.push(newCard(note.id, draft.deckId, ordinal, now));
+    }
   });
   await db.transaction("rw", db.notes, db.cards, async () => {
     await db.notes.bulkAdd(notes);
@@ -49,16 +50,17 @@ export async function insertNotes(drafts: readonly NoteDraft[]): Promise<void> {
 }
 
 /**
- * Saves edited fields and brings the cards in line with them: cards that should exist are kept
- * (with their review history) or brought back, and cards that no longer apply are deleted.
+ * Saves edits and brings the cards in line with them: cards that should exist are kept (with
+ * their review history) or brought back, and cards that no longer apply are deleted. Turning
+ * the reverse card off and on again therefore restores its history.
  */
 export async function updateNote(
   note: Note,
-  changes: { fields: Fields; tags: string[] },
-  ordinals: readonly number[],
+  changes: { noteTypeId: string; fields: Fields; tags: string[] },
   fallbackDeckId: string,
 ): Promise<void> {
   const now = Date.now();
+  const ordinals = cardOrdinals(changes.noteTypeId);
   await db.transaction("rw", db.notes, db.cards, async () => {
     await db.notes.put({ ...note, ...changes, updatedAt: now });
     const cards = await db.cards.where("noteId").equals(note.id).toArray();

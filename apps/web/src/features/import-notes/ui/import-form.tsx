@@ -1,15 +1,13 @@
-import { BuiltinNoteTypeId } from "@flashcard/shared";
+import { CardField } from "@flashcard/shared";
 import { Upload } from "lucide-react";
 import { type ChangeEvent, type FormEvent, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { insertNotes, type NoteDraft } from "@/entities/note";
-import { cardOrdinals, getNoteType } from "@/entities/note-type";
-import { escapeHtml } from "@/shared/lib/html";
+import { insertNotes, type NoteDraft, noteTypeIdFor } from "@/entities/note";
 import { Button } from "@/shared/ui/button";
 import { Label } from "@/shared/ui/label";
 import { NativeSelect } from "@/shared/ui/native-select";
-import { SegmentedControl } from "@/shared/ui/segmented-control";
+import { Switch } from "@/shared/ui/switch";
 import { Textarea } from "@/shared/ui/textarea";
 import { detectSeparator, parseRows, SEPARATORS, type Separator } from "../lib/parse-delimited";
 
@@ -25,13 +23,15 @@ export function ImportForm({ deckId, onImported }: ImportFormProps) {
   const id = useId();
   const [text, setText] = useState("");
   const [separator, setSeparator] = useState<Separator | "auto">("auto");
-  const [reversed, setReversed] = useState<"no" | "yes">("no");
+  const [reversed, setReversed] = useState(false);
   const [skipHeader, setSkipHeader] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const effective = separator === "auto" ? detectSeparator(text) : separator;
   const rows = parseRows(text, effective).slice(skipHeader ? 1 : 0);
-  const usable = rows.filter(([front]) => front);
+  // Front and back are both required; a third column, if any, becomes the description.
+  const usable = rows.filter(([front, back]) => front && back);
+  const hasDescriptions = rows.some((cells) => cells[2]);
   const skipped = rows.length - usable.length;
 
   async function readFile(event: ChangeEvent<HTMLInputElement>) {
@@ -44,17 +44,20 @@ export function ImportForm({ deckId, onImported }: ImportFormProps) {
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (usable.length === 0 || saving) return;
-    const noteTypeId =
-      reversed === "yes" ? BuiltinNoteTypeId.BasicReversed : BuiltinNoteTypeId.Basic;
-    const noteType = getNoteType(noteTypeId);
-    if (!noteType) return;
+    const noteTypeId = noteTypeIdFor(reversed);
     setSaving(true);
     try {
-      const drafts: NoteDraft[] = usable.map(([front = "", back = ""]) => {
-        // Imported cells are plain text, so they are escaped rather than trusted as HTML.
-        const fields = { Front: escapeHtml(front), Back: escapeHtml(back) };
-        return { deckId, noteTypeId, fields, tags: [], ordinals: cardOrdinals(noteType, fields) };
-      });
+      const drafts: NoteDraft[] = usable.map(([front = "", back = "", description = ""]) => ({
+        deckId,
+        noteTypeId,
+        fields: {
+          [CardField.Front]: front,
+          [CardField.Back]: back,
+          [CardField.Description]: description,
+          [CardField.Image]: "",
+        },
+        tags: [],
+      }));
       await insertNotes(drafts);
       onImported(drafts.length);
     } catch {
@@ -107,17 +110,12 @@ export function ImportForm({ deckId, onImported }: ImportFormProps) {
             ))}
           </NativeSelect>
         </div>
-        <div className="grid gap-2">
-          <span className="text-sm font-medium">{t("import.cards")}</span>
-          <SegmentedControl
-            ariaLabel={t("import.cards")}
-            value={reversed}
-            onChange={setReversed}
-            options={[
-              { value: "no", label: t("noteType.basic") },
-              { value: "yes", label: t("noteType.basicReversed") },
-            ]}
-          />
+        <div className="flex items-center justify-between gap-4 self-end rounded-2xl border bg-card px-4 py-3">
+          <label htmlFor={`${id}-reverse`} className="grid gap-0.5 text-sm font-medium">
+            {t("noteForm.reverse")}
+            <span className="font-normal text-muted-foreground">{t("noteForm.reverseHint")}</span>
+          </label>
+          <Switch id={`${id}-reverse`} checked={reversed} onCheckedChange={setReversed} />
         </div>
       </div>
 
@@ -137,8 +135,11 @@ export function ImportForm({ deckId, onImported }: ImportFormProps) {
             <table className="w-full table-fixed text-sm">
               <thead className="bg-muted text-left text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-2 font-medium">{t("noteType.field.front")}</th>
-                  <th className="px-3 py-2 font-medium">{t("noteType.field.back")}</th>
+                  <th className="px-3 py-2 font-medium">{t("noteForm.front")}</th>
+                  <th className="px-3 py-2 font-medium">{t("noteForm.back")}</th>
+                  {hasDescriptions && (
+                    <th className="px-3 py-2 font-medium">{t("noteForm.description")}</th>
+                  )}
                 </tr>
               </thead>
               <tbody>
@@ -147,6 +148,9 @@ export function ImportForm({ deckId, onImported }: ImportFormProps) {
                   <tr key={index} className="border-t">
                     <td className="truncate px-3 py-2">{cells[0]}</td>
                     <td className="truncate px-3 py-2 text-muted-foreground">{cells[1]}</td>
+                    {hasDescriptions && (
+                      <td className="truncate px-3 py-2 text-muted-foreground">{cells[2]}</td>
+                    )}
                   </tr>
                 ))}
               </tbody>

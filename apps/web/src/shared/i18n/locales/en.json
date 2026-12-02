@@ -91,31 +91,26 @@
     "month": "{{count}}mo",
     "year": "{{count}}y"
   },
-  "noteType": {
-    "basic": "Basic",
-    "basicReversed": "Two-sided",
-    "cloze": "Cloze",
-    "field": {
-      "front": "Front",
-      "back": "Back",
-      "text": "Text",
-      "extra": "Extra"
-    }
-  },
   "noteForm": {
     "addTitle": "Add card",
     "editTitle": "Edit card",
-    "type": "Card type",
     "deck": "Deck",
     "tags": "Tags",
     "tagsPlaceholder": "For example: verbs b2",
     "added": "Card added",
     "saved": "Saved",
-    "cloze": "Cloze",
-    "clozePlaceholder": "Write the text, select a word and press Cloze",
-    "errorEmptyFront": "Fill in the front.",
     "add": "Add",
-    "errorNoCloze": "Add at least one cloze: select a word and press Cloze."
+    "front": "Front",
+    "back": "Back",
+    "description": "Description",
+    "optional": "(optional)",
+    "frontPlaceholder": "For example: bonjour",
+    "backPlaceholder": "For example: hello",
+    "descriptionPlaceholder": "An example sentence, a note or a hint",
+    "image": "Image",
+    "reverse": "Also create the reverse card",
+    "reverseHint": "A second card asks for the front from the back",
+    "errorRequired": "Fill in both the front and the back."
   },
   "notes": {
     "delete": "Delete card",
@@ -124,7 +119,7 @@
   },
   "import": {
     "title": "Add from a list",
-    "description": "One card per line: a question and an answer with a separator between them. Cards go into “{{deck}}”.",
+    "description": "One card per line: front, back and an optional description, with a separator between them. Cards go into “{{deck}}”.",
     "textLabel": "Text",
     "textPlaceholder": "bonjour - hello\nmerci - thank you\nchat - cat",
     "chooseFile": "Choose file",
@@ -136,17 +131,16 @@
       "comma": "Comma (,)",
       "dash": "Dash ( - )"
     },
-    "cards": "Card type",
     "skipHeader": "The first row is a header",
     "preview": "Preview",
     "summary_one": "{{count}} card will be added.",
     "summary_other": "{{count}} card will be added.",
-    "skipped_one": "{{count}} row without a question will be skipped.",
-    "skipped_other": "{{count}} row without a question will be skipped.",
     "submit_one": "Add {{count}} card",
     "submit_other": "Add {{count}} card",
     "done_one": "Added {{count}} card",
-    "done_other": "Added {{count}} card"
+    "done_other": "Added {{count}} card",
+    "skipped_one": "{{count}} row without a front or back will be skipped.",
+    "skipped_other": "{{count}} rows without a front or back will be skipped."
   },
   "sampleDeck": {
     "add": "Start with a sample"
@@ -157,17 +151,6 @@
     "retention": "Desired retention",
     "retentionOption": "{{percent}}%",
     "retentionHint": "Higher means more reviews but less forgetting. 90% suits most people."
-  },
-  "editor": {
-    "toolbar": "Formatting",
-    "bold": "Bold",
-    "italic": "Italic",
-    "underline": "Underline",
-    "bulletList": "Bulleted list",
-    "orderedList": "Numbered list",
-    "image": "Add image",
-    "imageError": "Could not add the image. Try another file.",
-    "imageTooLarge": "The image is too large (over 25 MB)."
   },
   "settings": {
     "title": "Settings",
@@ -211,5 +194,12 @@
     "progressLabel": "{{done}} of {{total}} done today",
     "welcomeTitle": "Welcome to Mindstack",
     "welcomeText": "Create cards and review for a few minutes a day. The app works out when each card is due."
+  },
+  "imageInput": {
+    "add": "Add image",
+    "hint": "Gallery, camera or Ctrl+V",
+    "remove": "Remove image",
+    "error": "Could not add the image. Try another file.",
+    "tooLarge": "The image is too large (over 25 MB)."
   }
 }

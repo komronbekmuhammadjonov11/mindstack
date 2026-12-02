@@ -1,5 +1,6 @@
 export { listCardsOfDecks, listCardsOfNote } from "./api/card-repository";
 export { loadStudyData, type StudyData } from "./api/study-data";
+export { type CardSides, cardSides } from "./lib/card-sides";
 export { type CardTotals, cardTotals } from "./lib/card-stats";
 export { estimateMinutes, studyQueueFor } from "./lib/study-queue";
 export { useStreak } from "./model/use-streak";

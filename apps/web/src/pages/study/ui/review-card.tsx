@@ -122,14 +122,14 @@ export function ReviewCard({ current, onRate }: ReviewCardProps) {
                   "cursor-pointer text-left outline-none focus-visible:ring-3 focus-visible:ring-ring",
                 )}
               >
-                <CardFace html={current.front} />
+                <CardFace sides={current.sides} side="front" />
               </button>
               <section
                 aria-hidden={!revealed}
                 aria-live="polite"
                 className={cn(face, "[transform:rotateY(180deg)]")}
               >
-                {revealed && <CardFace html={current.back} />}
+                {revealed && <CardFace sides={current.sides} side="back" />}
               </section>
             </div>
             {swipe !== 0 && (

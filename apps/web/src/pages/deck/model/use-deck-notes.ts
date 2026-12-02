@@ -1,14 +1,15 @@
-import { CardState } from "@flashcard/shared";
+import { CardField, CardState } from "@flashcard/shared";
 import { useLiveQuery } from "dexie-react-hooks";
 import type { QueueKind } from "@/entities/card";
 import { listCardsOfDecks } from "@/entities/card";
 import { getNotes } from "@/entities/note";
-import { getNoteType, notePreview } from "@/entities/note-type";
 
 export interface DeckNoteRow {
   id: string;
-  primary: string;
-  secondary: string;
+  front: string;
+  back: string;
+  description: string;
+  imageId: string | null;
   tags: string[];
   cardCount: number;
   /** Where the note's cards are overall: all new, all learned, or somewhere in between. */
@@ -26,15 +27,20 @@ export function useDeckNotes(deckId: string): DeckNoteRow[] | undefined {
     return notes
       .sort((a, b) => b.createdAt - a.createdAt)
       .map((note) => {
-        const noteType = getNoteType(note.noteTypeId);
-        const preview = noteType
-          ? notePreview(noteType, note.fields)
-          : { primary: "", secondary: "" };
         const states = byNote.get(note.id) ?? [];
         let stage: QueueKind = "learning";
         if (states.every((state) => state === CardState.New)) stage = "new";
         else if (states.every((state) => state === CardState.Review)) stage = "review";
-        return { id: note.id, ...preview, tags: note.tags, cardCount: states.length, stage };
+        return {
+          id: note.id,
+          front: note.fields[CardField.Front] ?? "",
+          back: note.fields[CardField.Back] ?? "",
+          description: note.fields[CardField.Description] ?? "",
+          imageId: note.fields[CardField.Image] || null,
+          tags: note.tags,
+          cardCount: states.length,
+          stage,
+        };
       });
   }, [deckId]);
 }

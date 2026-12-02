@@ -1,4 +1,3 @@
-import { mediaIdFromSrc, mediaSrc } from "@flashcard/shared";
 import { db, requestPersistentStorage } from "@/shared/db";
 import { MAX_IMAGE_BYTES, prepareImage } from "./prepare-image";
 
@@ -9,7 +8,12 @@ async function sha256Hex(blob: Blob): Promise<string> {
 
 export class ImageTooLargeError extends Error {}
 
-/** Prepares an image, stores it once per content hash and returns the `media:` src for note HTML. */
+/** The image files in a file list, e.g. from a file input, a paste or a drop. */
+export function imageFiles(list: FileList | null | undefined): File[] {
+  return [...(list ?? [])].filter((file) => file.type.startsWith("image/"));
+}
+
+/** Prepares an image, stores it once per content hash and returns its media ID. */
 export async function saveImage(file: Blob): Promise<string> {
   if (file.size > MAX_IMAGE_BYTES) throw new ImageTooLargeError();
   const { blob, width, height } = await prepareImage(file);
@@ -29,11 +33,11 @@ export async function saveImage(file: Blob): Promise<string> {
     });
     void requestPersistentStorage();
   }
-  return mediaSrc(id);
+  return id;
 }
 
 // Object URLs are created once per file and kept for the session, so a card shown again
-// does not re-read IndexedDB and its images appear immediately.
+// does not re-read IndexedDB and its image appears immediately.
 const urls = new Map<string, Promise<string | null>>();
 
 /** A displayable URL for a media ID, or null if the file is not on this device. */
@@ -44,10 +48,4 @@ export function getMediaUrl(id: string): Promise<string | null> {
     urls.set(id, url);
   }
   return url;
-}
-
-/** The URL to display for any img src: `media:` refs are resolved, other srcs pass through. */
-export async function displaySrc(src: string): Promise<string | null> {
-  const id = mediaIdFromSrc(src);
-  return id ? getMediaUrl(id) : src;
 }

@@ -1,2 +1,2 @@
-export { displaySrc, getMediaUrl, ImageTooLargeError, saveImage } from "./media-store";
-export { useResolvedHtml } from "./use-resolved-html";
+export { getMediaUrl, ImageTooLargeError, imageFiles, saveImage } from "./media-store";
+export { useMediaUrl } from "./use-media-url";

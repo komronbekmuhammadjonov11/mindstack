@@ -91,31 +91,26 @@
     "month": "{{count}} oy",
     "year": "{{count}} yil"
   },
-  "noteType": {
-    "basic": "Oddiy",
-    "basicReversed": "Ikki tomonlama",
-    "cloze": "Bo'sh joy",
-    "field": {
-      "front": "Old tomoni",
-      "back": "Orqa tomoni",
-      "text": "Matn",
-      "extra": "Qo'shimcha"
-    }
-  },
   "noteForm": {
     "addTitle": "Karta qo'shish",
     "editTitle": "Kartani tahrirlash",
-    "type": "Karta turi",
     "deck": "Deck",
     "tags": "Teglar",
     "tagsPlaceholder": "Masalan: fe'llar b2",
     "added": "Karta qo'shildi",
     "saved": "Saqlandi",
-    "cloze": "Bo'sh joy",
-    "clozePlaceholder": "Matnni yozing, so'zni belgilab «Bo'sh joy» tugmasini bosing",
-    "errorEmptyFront": "Old tomonini to'ldiring.",
     "add": "Qo'shish",
-    "errorNoCloze": "Kamida bitta bo'sh joy qo'shing: so'zni belgilab «Bo'sh joy» tugmasini bosing."
+    "front": "Old tomoni",
+    "back": "Orqa tomoni",
+    "description": "Izoh",
+    "optional": "(ixtiyoriy)",
+    "frontPlaceholder": "Masalan: apple",
+    "backPlaceholder": "Masalan: olma",
+    "descriptionPlaceholder": "Misol gap, izoh yoki eslatma",
+    "image": "Rasm",
+    "reverse": "Teskari kartani ham yaratish",
+    "reverseHint": "Orqa tomonidan old tomonini so'raydigan ikkinchi karta",
+    "errorRequired": "Old va orqa tomonini to'ldiring."
   },
   "notes": {
     "delete": "Kartani o'chirish",
@@ -124,7 +119,7 @@
   },
   "import": {
     "title": "Ro'yxatdan qo'shish",
-    "description": "Har bir qatorda bitta karta: savol va javob, orasida ajratuvchi. Kartalar «{{deck}}» deckiga qo'shiladi.",
+    "description": "Har bir qatorda bitta karta: old tomoni, orqa tomoni va ixtiyoriy izoh, orasida ajratuvchi. Kartalar «{{deck}}» deckiga qo'shiladi.",
     "textLabel": "Matn",
     "textPlaceholder": "apple - olma\npear - nok\ngrapes - uzum",
     "chooseFile": "Fayl tanlash",
@@ -136,17 +131,16 @@
       "comma": "Vergul (,)",
       "dash": "Tire ( - )"
     },
-    "cards": "Karta turi",
     "skipHeader": "Birinchi qator — sarlavha",
     "preview": "Ko'rib chiqish",
     "summary_one": "{{count}} ta karta qo'shiladi.",
     "summary_other": "{{count}} ta karta qo'shiladi.",
-    "skipped_one": "{{count}} ta qatorda savol yo'q, ular o'tkazib yuboriladi.",
-    "skipped_other": "{{count}} ta qatorda savol yo'q, ular o'tkazib yuboriladi.",
     "submit_one": "{{count}} ta kartani qo'shish",
     "submit_other": "{{count}} ta kartani qo'shish",
     "done_one": "{{count}} ta karta qo'shildi",
-    "done_other": "{{count}} ta karta qo'shildi"
+    "done_other": "{{count}} ta karta qo'shildi",
+    "skipped_one": "{{count}} ta qatorda old yoki orqa tomoni yo'q, ular o'tkazib yuboriladi.",
+    "skipped_other": "{{count}} ta qatorda old yoki orqa tomoni yo'q, ular o'tkazib yuboriladi."
   },
   "sampleDeck": {
     "add": "Namuna bilan boshlash"
@@ -157,17 +151,6 @@
     "retention": "Eslab qolish darajasi",
     "retentionOption": "{{percent}}%",
     "retentionHint": "Daraja qanchalik yuqori bo'lsa, takrorlash shunchalik ko'p, lekin unutish kam bo'ladi. Ko'pchilik uchun 90% mos."
-  },
-  "editor": {
-    "toolbar": "Formatlash",
-    "bold": "Qalin",
-    "italic": "Kursiv",
-    "underline": "Tagiga chizilgan",
-    "bulletList": "Ro'yxat",
-    "orderedList": "Raqamli ro'yxat",
-    "image": "Rasm qo'shish",
-    "imageError": "Rasmni qo'shib bo'lmadi. Boshqa faylni sinab ko'ring.",
-    "imageTooLarge": "Rasm juda katta (25 MB dan ortiq)."
   },
   "settings": {
     "title": "Sozlamalar",
@@ -211,5 +194,12 @@
     "progressLabel": "Bugun {{total}} tadan {{done}} tasi bajarildi",
     "welcomeTitle": "Mindstack'ga xush kelibsiz",
     "welcomeText": "Kartalar yarating va har kuni bir necha daqiqa takrorlang. Qachon takrorlashni ilovaning o'zi hisoblaydi."
+  },
+  "imageInput": {
+    "add": "Rasm qo'shish",
+    "hint": "Galereya, kamera yoki Ctrl+V",
+    "remove": "Rasmni olib tashlash",
+    "error": "Rasmni qo'shib bo'lmadi. Boshqa faylni sinab ko'ring.",
+    "tooLarge": "Rasm juda katta (25 MB dan ortiq)."
   }
 }
