@@ -50,6 +50,9 @@ importers:
       drizzle-orm:
         specifier: ^0.45.4
         version: 0.45.4(postgres@4.2.0)
+      fastify:
+        specifier: 5.12.8
+        version: 5.12.8
       google-auth-library:
         specifier: ^11.3.4
         version: 11.3.4
