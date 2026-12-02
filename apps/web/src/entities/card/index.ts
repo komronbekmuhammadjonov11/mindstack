@@ -14,8 +14,6 @@ export {
   customPool,
   customStudyCounts,
   EXTRA_NEW,
-  isStudyMode,
-  STUDY_MODES,
   type StudyMode,
 } from "./lib/custom-study";
 export { estimateMinutes, studyQueueFor } from "./lib/study-queue";

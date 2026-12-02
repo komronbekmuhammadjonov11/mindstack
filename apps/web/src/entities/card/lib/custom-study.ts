@@ -1,13 +1,9 @@
 import { type Card, CardState, Rating, type ReviewLog } from "@flashcard/shared";
 
 /** Ways to study beyond the day's normal queue. */
-export const STUDY_MODES = ["normal", "ahead", "forgotten", "extraNew", "practice"] as const;
+const STUDY_MODES = ["normal", "ahead", "forgotten", "extraNew", "practice"] as const;
 export type StudyMode = (typeof STUDY_MODES)[number];
 export type CustomStudyMode = Exclude<StudyMode, "normal">;
-
-export function isStudyMode(value: unknown): value is StudyMode {
-  return STUDY_MODES.includes(value as StudyMode);
-}
 
 const DAY_MS = 86_400_000;
 /** "Review ahead" looks this far into the future. */
