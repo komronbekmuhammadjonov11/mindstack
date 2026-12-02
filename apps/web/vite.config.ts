@@ -54,6 +54,14 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    // In development the API runs separately; proxying keeps it on the same origin, so the
+    // refresh-token cookie works without cross-site settings.
+    proxy: { "/api": "http://localhost:3000" },
+  },
+  preview: {
+    proxy: { "/api": "http://localhost:3000" },
+  },
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
