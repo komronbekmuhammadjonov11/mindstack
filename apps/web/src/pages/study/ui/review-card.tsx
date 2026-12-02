@@ -1,12 +1,13 @@
 import { RATINGS, Rating } from "@flashcard/shared";
 import { Volume2 } from "lucide-react";
-import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { type FormEvent, type PointerEvent, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CardFace, QueueCountsView } from "@/entities/card";
 import { RatingButtons } from "@/features/study/review";
 import { canSpeak, speak, stopSpeaking } from "@/shared/lib/speech";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
+import { Input } from "@/shared/ui/input";
 import type { CurrentCard } from "../model/use-review-session";
 
 /** How far a card must be dragged sideways to count as an answer. */
@@ -36,6 +37,7 @@ export function ReviewCard({ current, onRate, practice = false }: ReviewCardProp
   const [revealed, setRevealed] = useState(false);
   const [dragX, setDragX] = useState(0);
   const dragStart = useRef<number | null>(null);
+  const [typed, setTyped] = useState("");
 
   // The reverse card asks with the back, so its prompt is in the back's language.
   const { deck, sides, card } = current;
@@ -56,6 +58,12 @@ export function ReviewCard({ current, onRate, practice = false }: ReviewCardProp
     if (deck?.autoSpeak) readAloud();
   }, [revealed]);
   useEffect(() => stopSpeaking, []);
+
+  const typeAnswer = deck?.typeAnswer ?? false;
+  function check(event: FormEvent) {
+    event.preventDefault();
+    setRevealed(true);
+  }
 
   function rate(rating: Rating) {
     navigator.vibrate?.(8);
@@ -158,7 +166,9 @@ export function ReviewCard({ current, onRate, practice = false }: ReviewCardProp
                 aria-live="polite"
                 className={cn(face, "[transform:rotateY(180deg)]")}
               >
-                {revealed && <CardFace sides={sides} side="back" />}
+                {revealed && (
+                  <CardFace sides={sides} side="back" typed={typeAnswer ? typed : undefined} />
+                )}
               </section>
             </div>
             {speakable && (
@@ -223,6 +233,29 @@ export function ReviewCard({ current, onRate, practice = false }: ReviewCardProp
                 onRate={rate}
               />
             )
+          ) : typeAnswer ? (
+            <form onSubmit={check} className="flex gap-2">
+              <Input
+                value={typed}
+                onChange={(event) => setTyped(event.target.value)}
+                placeholder={t("review.typePlaceholder")}
+                aria-label={t("review.typePlaceholder")}
+                autoFocus
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="done"
+                className="h-14 flex-1 rounded-2xl px-4 text-base"
+              />
+              <Button
+                type="submit"
+                variant="cta"
+                className="h-14 px-6 text-base font-bold tracking-wide uppercase"
+              >
+                {t("review.check")}
+              </Button>
+            </form>
           ) : (
             <Button
               variant="cta"

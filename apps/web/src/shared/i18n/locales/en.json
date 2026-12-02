@@ -90,7 +90,11 @@
     "suspended": "Card suspended. You can turn it back on from the deck page.",
     "leech": "This card keeps being forgotten, so it was suspended and tagged “leech”. Try rewriting it more simply.",
     "knewIt": "I knew it",
-    "speak": "Read aloud"
+    "speak": "Read aloud",
+    "typePlaceholder": "Type the answer",
+    "check": "Check",
+    "correct": "Correct",
+    "yourAnswer": "Your answer"
   },
   "interval": {
     "minute": "{{count}}m",
@@ -406,6 +410,8 @@
     "noLanguage": "Not set",
     "autoSpeak": "Read aloud automatically",
     "autoSpeakHint": "Reads the card when it appears and the answer when it's shown",
-    "noSpeech": "This browser can't read text aloud"
+    "noSpeech": "This browser can't read text aloud",
+    "typeAnswer": "Type the answer",
+    "typeAnswerHint": "Type your answer before the card turns, and it gets checked"
   }
 }

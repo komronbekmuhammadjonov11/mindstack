@@ -8,6 +8,7 @@ export {
 export { loadStudyData, type StudyData } from "./api/study-data";
 export { type CardSides, cardSides } from "./lib/card-sides";
 export { type CardTotals, cardTotals } from "./lib/card-stats";
+export { isAnswerCorrect } from "./lib/check-answer";
 export {
   AHEAD_DAYS,
   type CustomStudyMode,

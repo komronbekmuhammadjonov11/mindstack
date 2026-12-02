@@ -90,7 +90,11 @@
     "suspended": "Karta to'xtatildi. Uni deck sahifasidan qayta yoqish mumkin.",
     "leech": "Bu karta ko'p unutilyapti, shuning uchun to'xtatildi va «leech» tegi qo'shildi. Uni soddaroq qilib qayta yozib ko'ring.",
     "knewIt": "Bildim",
-    "speak": "Ovoz chiqarib o'qish"
+    "speak": "Ovoz chiqarib o'qish",
+    "typePlaceholder": "Javobni yozing",
+    "check": "Tekshirish",
+    "correct": "To'g'ri",
+    "yourAnswer": "Sizning javobingiz"
   },
   "interval": {
     "minute": "{{count}} daq",
@@ -406,6 +410,8 @@
     "noLanguage": "Ko'rsatilmagan",
     "autoSpeak": "Avtomatik o'qish",
     "autoSpeakHint": "Karta ochilganda va javob ko'rsatilganda ovoz chiqarib o'qiydi",
-    "noSpeech": "Bu brauzer matnni ovoz chiqarib o'qiy olmaydi"
+    "noSpeech": "Bu brauzer matnni ovoz chiqarib o'qiy olmaydi",
+    "typeAnswer": "Javobni yozish",
+    "typeAnswerHint": "Kartani ochishdan oldin javobni yozasiz va u tekshiriladi"
   }
 }

@@ -75,6 +75,7 @@ export function DeckOptionsDialog({ deck, open, onOpenChange }: DeckOptionsDialo
           t(speech ? "deckOptions.autoSpeakHint" : "deckOptions.noSpeech"),
           !speech || (!deck.frontLang && !deck.backLang),
         )}
+        {switchRow("typeAnswer", t("deckOptions.typeAnswer"), t("deckOptions.typeAnswerHint"))}
       </div>
     </ResponsiveDialog>
   );
