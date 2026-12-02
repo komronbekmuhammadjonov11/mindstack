@@ -484,5 +484,15 @@
     "mistakes": "Mistakes",
     "playAgain": "Play again",
     "backToDeck": "Back to deck"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "unlocked": "Unlocked",
+    "reviews_one": "{{formatted}} review",
+    "reviews_other": "{{formatted}} reviews",
+    "streak_one": "{{formatted}}-day streak",
+    "streak_other": "{{formatted}}-day streak",
+    "learned_one": "{{formatted}} card learned",
+    "learned_other": "{{formatted}} cards learned"
   }
 }

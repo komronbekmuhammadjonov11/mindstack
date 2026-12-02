@@ -11,7 +11,9 @@ import { ColumnChart } from "@/shared/ui/column-chart";
 import { PageContent } from "@/shared/ui/page-content";
 import { SegmentedBar } from "@/shared/ui/segmented-bar";
 import { TopBar, topBarIconClass } from "@/shared/ui/top-bar";
+import { achievementsOf } from "../model/achievements";
 import { useStats } from "../model/use-stats";
+import { AchievementGrid } from "./achievement-grid";
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -145,6 +147,10 @@ export function StatsPage() {
                 },
               ]}
             />
+          </Card>
+
+          <Card title={t("achievements.title")}>
+            <AchievementGrid achievements={achievementsOf(stats, streak)} />
           </Card>
         </PageContent>
       )}

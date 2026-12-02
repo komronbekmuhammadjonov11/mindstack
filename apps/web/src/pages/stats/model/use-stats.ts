@@ -25,6 +25,8 @@ export interface Stats {
   /** Share of review-state answers that were not "Again", over 30 days. Null with no reviews. */
   retention: number | null;
   allTimeReviews: number;
+  /** Longest run of study days in a row within the last year. */
+  bestStreak: number;
   states: { new: number; learning: number; learned: number };
 }
 
@@ -75,6 +77,13 @@ export function useStats(today: number): Stats | undefined {
     const weekday = (new Date(today).getDay() + 6) % 7;
     const yearFrom = addDays(today, -(52 * 7 + weekday));
 
+    let bestStreak = 0;
+    let run = 0;
+    for (let day = studyDayStart(yearStart); day <= today; day = addDays(day, 1)) {
+      run = perDay.has(day) ? run + 1 : 0;
+      bestStreak = Math.max(bestStreak, run);
+    }
+
     return {
       year: series(yearFrom, 52 * 7 + weekday + 1, perDay),
       last30: series(monthAgo, 30, perDay),
@@ -83,6 +92,7 @@ export function useStats(today: number): Stats | undefined {
       minutesToday: Math.round(msToday / 60_000),
       retention: reviewAnswers ? reviewCorrect / reviewAnswers : null,
       allTimeReviews,
+      bestStreak,
       states,
     };
   }, [today]);

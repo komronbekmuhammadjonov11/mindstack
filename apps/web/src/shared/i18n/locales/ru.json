@@ -530,5 +530,21 @@
     "mistakes": "Ошибки",
     "playAgain": "Сыграть ещё",
     "backToDeck": "К колоде"
+  },
+  "achievements": {
+    "title": "Достижения",
+    "unlocked": "Получено",
+    "reviews_one": "{{formatted}} повторение",
+    "reviews_few": "{{formatted}} повторения",
+    "reviews_many": "{{formatted}} повторений",
+    "reviews_other": "{{formatted}} повторения",
+    "streak_one": "Серия {{formatted}} день",
+    "streak_few": "Серия {{formatted}} дня",
+    "streak_many": "Серия {{formatted}} дней",
+    "streak_other": "Серия {{formatted}} дня",
+    "learned_one": "{{formatted}} выученная карточка",
+    "learned_few": "{{formatted}} выученные карточки",
+    "learned_many": "{{formatted}} выученных карточек",
+    "learned_other": "{{formatted}} выученной карточки"
   }
 }

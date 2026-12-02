@@ -484,5 +484,15 @@
     "mistakes": "Xatolar",
     "playAgain": "Yana o'ynash",
     "backToDeck": "Deckka qaytish"
+  },
+  "achievements": {
+    "title": "Yutuqlar",
+    "unlocked": "Olindi",
+    "reviews_one": "{{formatted}} ta takror",
+    "reviews_other": "{{formatted}} ta takror",
+    "streak_one": "{{formatted}} kunlik seriya",
+    "streak_other": "{{formatted}} kunlik seriya",
+    "learned_one": "{{formatted}} ta o'rganilgan karta",
+    "learned_other": "{{formatted}} ta o'rganilgan karta"
   }
 }
