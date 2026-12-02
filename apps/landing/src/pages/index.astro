@@ -1,0 +1,92 @@
+---
+import Base from "../layouts/Base.astro";
+
+const appUrl = import.meta.env.PUBLIC_APP_URL ?? "http://localhost:5173";
+
+const features = [
+  {
+    title: "Internetsiz ishlaydi",
+    text: "Kartalar qurilmangizda saqlanadi. Metroda ham, samolyotda ham takrorlashda davom etasiz, internet paydo bo'lganda hammasi o'zi sinxronlanadi.",
+    icon: "M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01",
+  },
+  {
+    title: "Aqlli takrorlash",
+    text: "FSRS algoritmi har bir kartani unutish arafasida ko'rsatadi. Kamroq vaqt sarflab, ko'proq eslab qolasiz.",
+    icon: "M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z",
+  },
+  {
+    title: "Har qanday qurilmada",
+    text: "Telefon, planshet yoki kompyuter: bitta ilova, bir xil ko'rinish. Bosh ekranga o'rnating va oddiy ilovadek ishlating.",
+    icon: "M12 18h.01M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z",
+  },
+];
+---
+
+<Base
+  title="Mindstack: takrorlash orqali eslab qolish"
+  description="Offline ishlaydigan flash kartalar ilovasi. FSRS algoritmi har bir kartani kerakli paytda ko'rsatadi."
+>
+  <header class="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-5 sm:px-6">
+    <a href="/" class="flex items-center gap-2 font-semibold tracking-tight">
+      <img src="/logo.svg" alt="" width="28" height="28" class="size-7 rounded-lg" />
+      Mindstack
+    </a>
+    <a
+      href={appUrl}
+      class="inline-flex h-10 items-center rounded-lg bg-secondary px-4 text-sm font-medium text-secondary-foreground transition-colors hover:bg-accent"
+    >
+      Kirish
+    </a>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-3xl px-4 pt-16 pb-20 text-center sm:px-6 sm:pt-24">
+      <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+        O'rganganingizni <span class="text-primary">unutmang</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-pretty text-muted-foreground">
+        Flash kartalar va ilmiy asoslangan takrorlash usuli bilan so'zlar, formulalar va sanalarni
+        uzoq muddatga eslab qoling.
+      </p>
+      <div class="mt-10 flex justify-center">
+        <a
+          href={appUrl}
+          class="inline-flex h-12 items-center rounded-xl bg-primary px-7 text-base font-medium text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          Bepul boshlash
+        </a>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-5xl gap-4 px-4 pb-24 sm:px-6 md:grid-cols-3">
+      {
+        features.map((feature) => (
+          <article class="rounded-2xl border bg-card p-6">
+            <span class="flex size-11 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+              <svg
+                viewBox="0 0 24 24"
+                class="size-5.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d={feature.icon} />
+              </svg>
+            </span>
+            <h2 class="mt-4 text-lg font-semibold">{feature.title}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{feature.text}</p>
+          </article>
+        ))
+      }
+    </section>
+  </main>
+
+  <footer class="border-t">
+    <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-muted-foreground sm:px-6">
+      © {new Date().getFullYear()} Mindstack
+    </div>
+  </footer>
+</Base>

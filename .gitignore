@@ -1,0 +1,16 @@
+node_modules
+dist
+dev-dist
+.turbo
+.astro
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+coverage
+playwright-report
+test-results
+
+# Local planning notes, kept out of the repository
+PLAN.md
