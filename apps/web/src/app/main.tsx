@@ -4,7 +4,6 @@ import { createRoot } from "react-dom/client";
 import { initSession } from "@/entities/session";
 import { initI18n } from "@/shared/i18n";
 import { initTheme } from "@/shared/theme";
-import { initSync } from "./init-sync";
 import { routeTree } from "./route-tree-gen";
 import "./styles.css";
 
@@ -29,7 +28,8 @@ if (!root) throw new Error("#root element not found");
 // Translations must be ready before the first render, otherwise the UI flashes raw keys.
 await initI18n();
 initSession();
-initSync();
+// Sync needs the database layer; loading it separately keeps it off the critical path of first paint.
+void import("./init-sync").then(({ initSync }) => initSync());
 
 createRoot(root).render(
   <StrictMode>
