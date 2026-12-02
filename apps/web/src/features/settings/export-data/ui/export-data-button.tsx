@@ -2,8 +2,9 @@ import { Download } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { saveFile } from "@/shared/lib/save-file";
 import { Button } from "@/shared/ui/button";
-import { exportData, saveFile } from "../api/export-data";
+import { exportData } from "../api/export-data";
 
 export function ExportDataButton() {
   const { t } = useTranslation();

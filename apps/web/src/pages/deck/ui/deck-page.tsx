@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeft,
   Check,
+  Download,
   Dumbbell,
   MoreVertical,
   Pencil,
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import {
   cardTotals,
   estimateMinutes,
@@ -30,6 +32,7 @@ import {
 } from "@/entities/deck";
 import { useDeckConfig } from "@/entities/deck-config";
 import { useDeleteDeck } from "@/features/deck/delete";
+import { saveFile } from "@/shared/lib/save-file";
 import { useNow } from "@/shared/lib/use-now";
 import { buttonVariants } from "@/shared/ui/button";
 import {
@@ -73,6 +76,19 @@ export function DeckPage({ deckId }: { deckId: string }) {
 
   if (deck === undefined || !decks || !data) return <TopBar />;
   if (deck === null) return <NotFound title={t("deck.notFound")} />;
+
+  async function exportToAnki() {
+    if (!deck) return;
+    const toastId = toast.loading(t("ankiExport.working"));
+    try {
+      // Loaded on demand: the export pulls in SQLite (sql.js) and zip code.
+      const { exportDeckToAnki } = await import("@/features/deck/export-anki");
+      saveFile(await exportDeckToAnki(deckId), `${deck.name}.apkg`);
+      toast.success(t("ankiExport.done"), { id: toastId });
+    } catch {
+      toast.error(t("ankiExport.failed"), { id: toastId });
+    }
+  }
 
   const ids = subtreeIds(decks, deckId);
   const counts = queueCounts(studyQueueFor(ids, data, config, now));
@@ -122,6 +138,10 @@ export function DeckPage({ deckId }: { deckId: string }) {
                 <DropdownMenuItem onClick={() => setDialog("options")}>
                   <Settings2 />
                   {t("deckOptions.title")}
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => void exportToAnki()}>
+                  <Download />
+                  {t("ankiExport.action")}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem

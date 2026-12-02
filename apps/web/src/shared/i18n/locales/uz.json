@@ -413,5 +413,11 @@
     "noSpeech": "Bu brauzer matnni ovoz chiqarib o'qiy olmaydi",
     "typeAnswer": "Javobni yozish",
     "typeAnswerHint": "Kartani ochishdan oldin javobni yozasiz va u tekshiriladi"
+  },
+  "ankiExport": {
+    "action": "Anki uchun eksport (.apkg)",
+    "working": "Anki fayli tayyorlanmoqda…",
+    "done": "Fayl saqlandi",
+    "failed": "Eksport qilib bo'lmadi"
   }
 }

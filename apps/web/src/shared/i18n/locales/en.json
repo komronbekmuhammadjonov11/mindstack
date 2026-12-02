@@ -413,5 +413,11 @@
     "noSpeech": "This browser can't read text aloud",
     "typeAnswer": "Type the answer",
     "typeAnswerHint": "Type your answer before the card turns, and it gets checked"
+  },
+  "ankiExport": {
+    "action": "Export for Anki (.apkg)",
+    "working": "Preparing the Anki file…",
+    "done": "File saved",
+    "failed": "Couldn't export"
   }
 }

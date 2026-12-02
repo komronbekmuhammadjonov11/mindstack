@@ -30,13 +30,3 @@ export async function exportData(): Promise<Blob> {
   const file = { app: "Mindstack", format: 1, exportedAt: new Date().toISOString(), tables };
   return new Blob([JSON.stringify(file)], { type: "application/json" });
 }
-
-/** Saves a blob through the browser's download. */
-export function saveFile(blob: Blob, name: string) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
-}
