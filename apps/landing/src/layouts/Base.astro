@@ -1,16 +1,22 @@
 ---
 import "../styles/global.css";
+import { DEFAULT_LOCALE, LOCALES, type Locale } from "@flashcard/shared";
+import { localePath } from "../i18n";
 
 interface Props {
+  locale: Locale;
   title: string;
   description: string;
 }
 
-const { title, description } = Astro.props;
+const { locale, title, description } = Astro.props;
+
+// Absolute URLs need `site` in astro.config.mjs; without it we fall back to relative paths.
+const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
 ---
 
 <!doctype html>
-<html lang="uz">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,6 +25,10 @@ const { title, description } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale} />
+    <link rel="canonical" href={absolute(localePath(locale))} />
+    {LOCALES.map((code) => <link rel="alternate" hreflang={code} href={absolute(localePath(code))} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(localePath(DEFAULT_LOCALE))} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     <script is:inline>

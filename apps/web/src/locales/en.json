@@ -1,0 +1,52 @@
+{
+  "common": {
+    "close": "Close"
+  },
+  "nav": {
+    "label": "Main",
+    "decks": "Decks",
+    "settings": "Settings"
+  },
+  "decks": {
+    "title": "Decks",
+    "new": "New deck",
+    "create": "Create deck",
+    "emptyTitle": "No decks yet",
+    "emptyText": "Create your first deck and add cards to it.",
+    "deleted": "\"{{name}}\" deleted",
+    "undo": "Undo",
+    "deleteLabel": "Delete deck \"{{name}}\""
+  },
+  "newDeck": {
+    "title": "New deck",
+    "description": "Cards are grouped into decks. You can rename it later.",
+    "nameLabel": "Name",
+    "namePlaceholder": "For example: English B2",
+    "submit": "Create",
+    "error": "Could not save the deck. Please try again."
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "mode": "Mode",
+    "color": "Color",
+    "language": "Language",
+    "languageError": "Could not load the language. Check your connection and try again."
+  },
+  "theme": {
+    "mode": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "palette": {
+      "indigo": "Indigo",
+      "emerald": "Emerald",
+      "rose": "Rose"
+    }
+  },
+  "pwa": {
+    "updateReady": "A new version is ready",
+    "update": "Update"
+  }
+}

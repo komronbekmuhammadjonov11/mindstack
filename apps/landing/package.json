@@ -9,9 +9,11 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@flashcard/shared": "workspace:*",
     "@flashcard/ui": "workspace:*",
     "@fontsource-variable/geist": "^5.3.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "i18next": "^27.2.10"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

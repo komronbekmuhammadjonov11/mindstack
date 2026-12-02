@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "title": "Mindstack: remember what you learn",
+    "description": "Flash cards that work offline. The FSRS algorithm shows each card right when you need it."
+  },
+  "header": {
+    "signIn": "Sign in",
+    "language": "Language"
+  },
+  "hero": {
+    "title": "Never <accent>forget</accent> what you learn",
+    "text": "Flash cards and science-backed spaced repetition help you remember words, formulas and dates for the long term.",
+    "cta": "Start for free"
+  },
+  "features": {
+    "offline": {
+      "title": "Works offline",
+      "text": "Your cards live on your device. Keep reviewing on the subway or on a plane, and everything syncs on its own once you are back online."
+    },
+    "srs": {
+      "title": "Smart repetition",
+      "text": "The FSRS algorithm shows each card just before you would forget it. You spend less time studying and remember more."
+    },
+    "devices": {
+      "title": "On any device",
+      "text": "Phone, tablet or computer: one app with the same look everywhere. Add it to your home screen and use it like a regular app."
+    }
+  }
+}

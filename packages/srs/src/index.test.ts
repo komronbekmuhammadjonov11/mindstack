@@ -1,6 +1,6 @@
 import { CardState, Rating } from "@flashcard/shared";
 import { describe, expect, it } from "vitest";
-import { createScheduler, formatInterval, isDue, newCardSrs } from "./index.js";
+import { createScheduler, describeInterval, isDue, newCardSrs } from "./index.js";
 
 const NOW = Date.UTC(2026, 0, 1);
 const DAY = 86_400_000;
@@ -62,15 +62,16 @@ describe("createScheduler", () => {
   });
 });
 
-describe("formatInterval", () => {
+describe("describeInterval", () => {
   it.each([
-    [10 * 60_000, "10m"],
-    [3 * 3_600_000, "3s"],
-    [4 * DAY, "4k"],
-    [60 * DAY, "2oy"],
-    [365 * DAY, "1y"],
-    [0, "1m"],
-  ])("%d ms → %s", (ms, expected) => {
-    expect(formatInterval(NOW, NOW + ms)).toBe(expected);
+    [10 * 60_000, { value: 10, unit: "minute" }],
+    [3 * 3_600_000, { value: 3, unit: "hour" }],
+    [4 * DAY, { value: 4, unit: "day" }],
+    [60 * DAY, { value: 2, unit: "month" }],
+    [365 * DAY, { value: 1, unit: "year" }],
+    [548 * DAY, { value: 1.5, unit: "year" }],
+    [0, { value: 1, unit: "minute" }],
+  ])("%d ms → %o", (ms, expected) => {
+    expect(describeInterval(NOW, NOW + ms)).toEqual(expected);
   });
 });

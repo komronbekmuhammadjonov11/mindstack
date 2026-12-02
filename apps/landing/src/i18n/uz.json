@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "title": "Mindstack: takrorlash orqali eslab qolish",
+    "description": "Offline ishlaydigan flash kartalar ilovasi. FSRS algoritmi har bir kartani kerakli paytda ko'rsatadi."
+  },
+  "header": {
+    "signIn": "Kirish",
+    "language": "Til"
+  },
+  "hero": {
+    "title": "O'rganganingizni <accent>unutmang</accent>",
+    "text": "Flash kartalar va ilmiy asoslangan takrorlash usuli bilan so'zlar, formulalar va sanalarni uzoq muddatga eslab qoling.",
+    "cta": "Bepul boshlash"
+  },
+  "features": {
+    "offline": {
+      "title": "Internetsiz ishlaydi",
+      "text": "Kartalar qurilmangizda saqlanadi. Metroda ham, samolyotda ham takrorlashda davom etasiz, internet paydo bo'lganda hammasi o'zi sinxronlanadi."
+    },
+    "srs": {
+      "title": "Aqlli takrorlash",
+      "text": "FSRS algoritmi har bir kartani unutish arafasida ko'rsatadi. Kamroq vaqt sarflab, ko'proq eslab qolasiz."
+    },
+    "devices": {
+      "title": "Har qanday qurilmada",
+      "text": "Telefon, planshet yoki kompyuter: bitta ilova, bir xil ko'rinish. Bosh ekranga o'rnating va oddiy ilovadek ishlating."
+    }
+  }
+}

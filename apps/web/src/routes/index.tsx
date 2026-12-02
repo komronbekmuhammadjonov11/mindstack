@@ -2,6 +2,7 @@ import type { Deck } from "@flashcard/shared";
 import { createFileRoute } from "@tanstack/react-router";
 import { Layers, Plus, Trash2 } from "lucide-react";
 import { type ComponentProps, lazy, Suspense, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { deleteDeck, restoreDeck, useDecks } from "@/db/decks";
@@ -13,6 +14,7 @@ const loadNewDeckDialog = () => import("@/components/new-deck-dialog");
 const NewDeckDialog = lazy(async () => ({ default: (await loadNewDeckDialog()).NewDeckDialog }));
 
 function DecksPage() {
+  const { t } = useTranslation();
   const decks = useDecks();
   const [dialogOpen, setDialogOpen] = useState(false);
   // Start loading as soon as the button is touched, so the dialog is ready by the time it is pressed.
@@ -25,11 +27,11 @@ function DecksPage() {
   return (
     <>
       <header className="mb-6 flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold tracking-tight">Decklar</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("decks.title")}</h1>
         {decks && decks.length > 0 && (
           <Button {...createButtonProps} className="h-10 px-3.5">
             <Plus />
-            Yangi deck
+            {t("decks.new")}
           </Button>
         )}
       </header>
@@ -51,10 +53,12 @@ function DecksPage() {
 }
 
 function DeckRow({ deck }: { deck: Deck }) {
+  const { t } = useTranslation();
+
   async function handleDelete() {
     await deleteDeck(deck.id);
-    toast(`"${deck.name}" o'chirildi`, {
-      action: { label: "Qaytarish", onClick: () => void restoreDeck(deck.id) },
+    toast(t("decks.deleted", { name: deck.name }), {
+      action: { label: t("decks.undo"), onClick: () => void restoreDeck(deck.id) },
     });
   }
 
@@ -68,7 +72,7 @@ function DeckRow({ deck }: { deck: Deck }) {
         variant="ghost"
         size="icon"
         onClick={handleDelete}
-        aria-label={`"${deck.name}" deckini o'chirish`}
+        aria-label={t("decks.deleteLabel", { name: deck.name })}
         className="size-11 text-muted-foreground"
       >
         <Trash2 />
@@ -78,20 +82,20 @@ function DeckRow({ deck }: { deck: Deck }) {
 }
 
 function EmptyState({ createButtonProps }: { createButtonProps: ComponentProps<typeof Button> }) {
+  const { t } = useTranslation();
+
   return (
     <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed px-6 py-16 text-center">
       <span className="flex size-14 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
         <Layers className="size-7" />
       </span>
       <div className="grid gap-1">
-        <h2 className="text-lg font-semibold">Hali deck yo'q</h2>
-        <p className="max-w-xs text-sm text-muted-foreground">
-          Birinchi deckingizni yarating va unga kartalar qo'shing.
-        </p>
+        <h2 className="text-lg font-semibold">{t("decks.emptyTitle")}</h2>
+        <p className="max-w-xs text-sm text-muted-foreground">{t("decks.emptyText")}</p>
       </div>
       <Button {...createButtonProps} className="h-11 px-5 text-base">
         <Plus />
-        Deck yaratish
+        {t("decks.create")}
       </Button>
     </div>
   );

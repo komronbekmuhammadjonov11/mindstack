@@ -1,44 +1,45 @@
 import { Check, type LucideIcon, Monitor, Moon, Sun } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { MODES, type Mode, PALETTES, type Palette, useTheme } from "@/lib/theme";
 
-const MODE_LABELS: Record<Mode, { label: string; icon: LucideIcon }> = {
-  light: { label: "Yorug'", icon: Sun },
-  dark: { label: "Qorong'i", icon: Moon },
-  system: { label: "Tizim", icon: Monitor },
+const MODE_ICONS: Record<Mode, LucideIcon> = {
+  light: Sun,
+  dark: Moon,
+  system: Monitor,
 };
 
 // Swatches don't use the theme tokens: each button has to show its own palette.
-const PALETTE_LABELS: Record<Palette, { label: string; swatch: string }> = {
-  indigo: { label: "Indigo", swatch: "oklch(0.5 0.2 275)" },
-  emerald: { label: "Zumrad", swatch: "oklch(0.5 0.13 160)" },
-  rose: { label: "Atirgul", swatch: "oklch(0.55 0.2 12)" },
+const PALETTE_SWATCHES: Record<Palette, string> = {
+  indigo: "oklch(0.5 0.2 275)",
+  emerald: "oklch(0.5 0.13 160)",
+  rose: "oklch(0.55 0.2 12)",
 };
 
 export function ModePicker() {
+  const { t } = useTranslation();
   const mode = useTheme((state) => state.mode);
   const setMode = useTheme((state) => state.setMode);
 
   return (
     <div
       role="radiogroup"
-      aria-label="Rejim"
+      aria-label={t("settings.mode")}
       className="grid grid-cols-3 gap-1 rounded-xl bg-muted p-1"
     >
       {MODES.map((value) => {
-        const { label, icon: Icon } = MODE_LABELS[value];
-        const selected = value === mode;
+        const Icon = MODE_ICONS[value];
         return (
           // biome-ignore lint/a11y/useSemanticElements: a button with a role is simpler than restyling a radio input into a button
           <button
             key={value}
             type="button"
             role="radio"
-            aria-checked={selected}
+            aria-checked={value === mode}
             onClick={() => setMode(value)}
             className="flex h-11 items-center justify-center gap-2 rounded-lg text-sm font-medium text-muted-foreground outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring aria-checked:bg-background aria-checked:text-foreground aria-checked:shadow-sm"
           >
             <Icon className="size-4" />
-            {label}
+            {t(`theme.mode.${value}`)}
           </button>
         );
       })}
@@ -47,13 +48,13 @@ export function ModePicker() {
 }
 
 export function PalettePicker() {
+  const { t } = useTranslation();
   const palette = useTheme((state) => state.palette);
   const setPalette = useTheme((state) => state.setPalette);
 
   return (
-    <div role="radiogroup" aria-label="Rang" className="grid grid-cols-3 gap-2">
+    <div role="radiogroup" aria-label={t("settings.color")} className="grid grid-cols-3 gap-2">
       {PALETTES.map((value) => {
-        const { label, swatch } = PALETTE_LABELS[value];
         const selected = value === palette;
         return (
           // biome-ignore lint/a11y/useSemanticElements: same reason as above
@@ -67,11 +68,11 @@ export function PalettePicker() {
           >
             <span
               className="flex size-9 items-center justify-center rounded-full text-white"
-              style={{ backgroundColor: swatch }}
+              style={{ backgroundColor: PALETTE_SWATCHES[value] }}
             >
               {selected && <Check className="size-4.5" strokeWidth={3} />}
             </span>
-            {label}
+            {t(`theme.palette.${value}`)}
           </button>
         );
       })}

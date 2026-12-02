@@ -1,0 +1,119 @@
+---
+import { LOCALE_NAMES, LOCALES, type Locale } from "@flashcard/shared";
+import { getT, localePath } from "../i18n";
+import Base from "../layouts/Base.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getT(locale);
+const appUrl = import.meta.env.PUBLIC_APP_URL ?? "http://localhost:5173";
+
+// The highlighted word sits in a different place in each language, so translators mark it
+// with <accent>…</accent> inside the sentence instead of us gluing fragments together.
+const [, titleBefore = "", titleAccent = "", titleAfter = ""] =
+  t("hero.title").match(/^(.*)<accent>(.*)<\/accent>(.*)$/s) ?? [];
+
+const features = [
+  {
+    title: t("features.offline.title"),
+    text: t("features.offline.text"),
+    icon: "M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01",
+  },
+  {
+    title: t("features.srs.title"),
+    text: t("features.srs.text"),
+    icon: "M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z",
+  },
+  {
+    title: t("features.devices.title"),
+    text: t("features.devices.text"),
+    icon: "M12 18h.01M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z",
+  },
+];
+---
+
+<Base locale={locale} title={t("meta.title")} description={t("meta.description")}>
+  <header class="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-5 sm:px-6">
+    <a href={localePath(locale)} class="flex items-center gap-2 font-semibold tracking-tight">
+      <img src="/logo.svg" alt="" width="28" height="28" class="size-7 rounded-lg" />
+      Mindstack
+    </a>
+    <div class="flex items-center gap-2">
+      <nav aria-label={t("header.language")} class="flex rounded-lg bg-muted p-0.5 text-sm">
+        {
+          LOCALES.map((code) => (
+            <a
+              href={localePath(code)}
+              lang={code}
+              hreflang={code}
+              title={LOCALE_NAMES[code]}
+              aria-current={code === locale ? "page" : undefined}
+              class="rounded-md px-2.5 py-1.5 font-medium text-muted-foreground uppercase transition-colors hover:text-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground aria-[current=page]:shadow-sm"
+            >
+              {code}
+            </a>
+          ))
+        }
+      </nav>
+      <a
+        href={appUrl}
+        class="inline-flex h-10 items-center rounded-lg bg-secondary px-4 text-sm font-medium text-secondary-foreground transition-colors hover:bg-accent"
+      >
+        {t("header.signIn")}
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-3xl px-4 pt-16 pb-20 text-center sm:px-6 sm:pt-24">
+      <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+        {titleBefore}<span class="text-primary">{titleAccent}</span>{titleAfter}
+      </h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-pretty text-muted-foreground">
+        {t("hero.text")}
+      </p>
+      <div class="mt-10 flex justify-center">
+        <a
+          href={appUrl}
+          class="inline-flex h-12 items-center rounded-xl bg-primary px-7 text-base font-medium text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          {t("hero.cta")}
+        </a>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-5xl gap-4 px-4 pb-24 sm:px-6 md:grid-cols-3">
+      {
+        features.map((feature) => (
+          <article class="rounded-2xl border bg-card p-6">
+            <span class="flex size-11 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+              <svg
+                viewBox="0 0 24 24"
+                class="size-5.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d={feature.icon} />
+              </svg>
+            </span>
+            <h2 class="mt-4 text-lg font-semibold">{feature.title}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{feature.text}</p>
+          </article>
+        ))
+      }
+    </section>
+  </main>
+
+  <footer class="border-t">
+    <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-muted-foreground sm:px-6">
+      © {new Date().getFullYear()} Mindstack
+    </div>
+  </footer>
+</Base>

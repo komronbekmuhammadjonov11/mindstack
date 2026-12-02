@@ -12,7 +12,7 @@
     <title>Mindstack</title>
     <script>
       // Applies the theme before React loads; otherwise the page flashes the wrong colors.
-      // The storage keys must match the ones in src/lib/theme.ts.
+      // The storage keys must match the ones in src/lib/theme.ts and src/lib/i18n.ts.
       (() => {
         try {
           const mode = localStorage.getItem("fc-mode") || "system";
@@ -22,6 +22,8 @@
           const root = document.documentElement;
           root.classList.toggle("dark", dark);
           root.dataset.theme = localStorage.getItem("fc-theme") || "indigo";
+          const lang = localStorage.getItem("fc-lang");
+          if (lang) root.lang = lang;
           const color = localStorage.getItem("fc-theme-color");
           if (color) document.querySelector('meta[name="theme-color"]').content = color;
         } catch {}

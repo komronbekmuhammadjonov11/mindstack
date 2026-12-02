@@ -1,4 +1,5 @@
 import { type FormEvent, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,9 +21,6 @@ import { Label } from "@/components/ui/label";
 import { createDeck } from "@/db/decks";
 import { useIsDesktop } from "@/hooks/use-media-query";
 
-const TITLE = "Yangi deck";
-const DESCRIPTION = "Kartalar decklarga yig'iladi. Nomini keyin o'zgartirish mumkin.";
-
 interface NewDeckDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -30,6 +28,7 @@ interface NewDeckDialogProps {
 
 /** A dialog on desktop, a bottom sheet on phones. */
 export function NewDeckDialog({ open, onOpenChange }: NewDeckDialogProps) {
+  const { t } = useTranslation();
   const isDesktop = useIsDesktop();
   const form = <NewDeckForm onDone={() => onOpenChange(false)} />;
 
@@ -38,8 +37,8 @@ export function NewDeckDialog({ open, onOpenChange }: NewDeckDialogProps) {
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{TITLE}</DialogTitle>
-            <DialogDescription>{DESCRIPTION}</DialogDescription>
+            <DialogTitle>{t("newDeck.title")}</DialogTitle>
+            <DialogDescription>{t("newDeck.description")}</DialogDescription>
           </DialogHeader>
           {form}
         </DialogContent>
@@ -51,8 +50,8 @@ export function NewDeckDialog({ open, onOpenChange }: NewDeckDialogProps) {
     <Drawer open={open} onOpenChange={onOpenChange} showSwipeHandle>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>{TITLE}</DrawerTitle>
-          <DrawerDescription>{DESCRIPTION}</DrawerDescription>
+          <DrawerTitle>{t("newDeck.title")}</DrawerTitle>
+          <DrawerDescription>{t("newDeck.description")}</DrawerDescription>
         </DrawerHeader>
         <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{form}</div>
       </DrawerContent>
@@ -61,6 +60,7 @@ export function NewDeckDialog({ open, onOpenChange }: NewDeckDialogProps) {
 }
 
 function NewDeckForm({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation();
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
   const trimmed = name.trim();
@@ -73,7 +73,7 @@ function NewDeckForm({ onDone }: { onDone: () => void }) {
       await createDeck({ name: trimmed });
       onDone();
     } catch {
-      toast.error("Deck saqlanmadi. Qayta urinib ko'ring.");
+      toast.error(t("newDeck.error"));
       setSaving(false);
     }
   }
@@ -81,12 +81,12 @@ function NewDeckForm({ onDone }: { onDone: () => void }) {
   return (
     <form onSubmit={handleSubmit} className="grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor="deck-name">Nomi</Label>
+        <Label htmlFor="deck-name">{t("newDeck.nameLabel")}</Label>
         <Input
           id="deck-name"
           value={name}
           onChange={(event) => setName(event.target.value)}
-          placeholder="Masalan: Ingliz tili B2"
+          placeholder={t("newDeck.namePlaceholder")}
           maxLength={120}
           autoComplete="off"
           autoFocus
@@ -94,7 +94,7 @@ function NewDeckForm({ onDone }: { onDone: () => void }) {
         />
       </div>
       <Button type="submit" disabled={!trimmed || saving} className="h-11 text-base">
-        Yaratish
+        {t("newDeck.submit")}
       </Button>
     </form>
   );

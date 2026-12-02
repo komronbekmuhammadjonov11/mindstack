@@ -1,6 +1,7 @@
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { initI18n } from "@/lib/i18n";
 import { initTheme } from "@/lib/theme";
 import { routeTree } from "./routeTree.gen";
 import "./styles.css";
@@ -22,6 +23,9 @@ declare module "@tanstack/react-router" {
 
 const root = document.getElementById("root");
 if (!root) throw new Error("#root element not found");
+
+// Translations must be ready before the first render, otherwise the UI flashes raw keys.
+await initI18n();
 
 createRoot(root).render(
   <StrictMode>

@@ -1,0 +1,52 @@
+{
+  "common": {
+    "close": "Yopish"
+  },
+  "nav": {
+    "label": "Asosiy",
+    "decks": "Decklar",
+    "settings": "Sozlamalar"
+  },
+  "decks": {
+    "title": "Decklar",
+    "new": "Yangi deck",
+    "create": "Deck yaratish",
+    "emptyTitle": "Hali deck yo'q",
+    "emptyText": "Birinchi deckingizni yarating va unga kartalar qo'shing.",
+    "deleted": "\"{{name}}\" o'chirildi",
+    "undo": "Qaytarish",
+    "deleteLabel": "\"{{name}}\" deckini o'chirish"
+  },
+  "newDeck": {
+    "title": "Yangi deck",
+    "description": "Kartalar decklarga yig'iladi. Nomini keyin o'zgartirish mumkin.",
+    "nameLabel": "Nomi",
+    "namePlaceholder": "Masalan: Ingliz tili B2",
+    "submit": "Yaratish",
+    "error": "Deck saqlanmadi. Qayta urinib ko'ring."
+  },
+  "settings": {
+    "title": "Sozlamalar",
+    "appearance": "Ko'rinish",
+    "mode": "Rejim",
+    "color": "Rang",
+    "language": "Til",
+    "languageError": "Tilni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."
+  },
+  "theme": {
+    "mode": {
+      "light": "Yorug'",
+      "dark": "Qorong'i",
+      "system": "Tizim"
+    },
+    "palette": {
+      "indigo": "Indigo",
+      "emerald": "Zumrad",
+      "rose": "Atirgul"
+    }
+  },
+  "pwa": {
+    "updateReady": "Yangi versiya tayyor",
+    "update": "Yangilash"
+  }
+}
