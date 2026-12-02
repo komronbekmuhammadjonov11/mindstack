@@ -22,7 +22,8 @@ const ITEMS: NavItem[] = [
     to: "/decks",
     labelKey: "nav.decks",
     icon: Layers,
-    matches: (path) => path.startsWith("/decks") || path.startsWith("/notes"),
+    matches: (path) =>
+      path.startsWith("/decks") || path.startsWith("/notes") || path.startsWith("/browse"),
   },
   {
     to: "/settings",

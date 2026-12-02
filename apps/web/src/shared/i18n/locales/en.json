@@ -311,5 +311,47 @@
     "next30Summary_other": "{{count}} cards due tomorrow",
     "todayShort": "Today",
     "cardStates": "Card states"
+  },
+  "browse": {
+    "title": "All cards",
+    "select": "Select",
+    "selectAll": "Select all",
+    "selectNone": "Select none",
+    "clearSelection": "Close selection",
+    "selected_one": "{{count}} selected",
+    "selected_other": "{{count}} selected",
+    "deck": "Deck",
+    "state": "State",
+    "sort": "Sort",
+    "allTags": "All tags",
+    "states": {
+      "all": "All states",
+      "new": "New",
+      "learning": "Learning",
+      "review": "Learned",
+      "suspended": "Suspended"
+    },
+    "sorts": {
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "alphabetical": "Alphabetical",
+      "due": "Due date"
+    },
+    "empty": "No cards yet.",
+    "move": "Move to another deck",
+    "moveTitle": "Move to which deck?",
+    "tag": "Add tag",
+    "tagTitle": "Add a tag",
+    "delete": "Delete",
+    "moved_one": "Moved {{count}} card",
+    "moved_other": "Moved {{count}} cards",
+    "suspended_one": "Suspended {{count}} card",
+    "suspended_other": "Suspended {{count}} cards",
+    "unsuspended_one": "Turned {{count}} card back on",
+    "unsuspended_other": "Turned {{count}} cards back on",
+    "tagged_one": "Added #{{tag}} to {{count}} card",
+    "tagged_other": "Added #{{tag}} to {{count}} cards",
+    "deleted_one": "Deleted {{count}} card",
+    "deleted_other": "Deleted {{count}} cards"
   }
 }

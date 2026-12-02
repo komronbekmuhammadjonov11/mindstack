@@ -311,5 +311,47 @@
     "next30Summary_other": "Ertaga {{count}} ta karta",
     "todayShort": "Bugun",
     "cardStates": "Kartalar holati"
+  },
+  "browse": {
+    "title": "Barcha kartalar",
+    "select": "Tanlash",
+    "selectAll": "Hammasini tanlash",
+    "selectNone": "Tanlovni bekor qilish",
+    "clearSelection": "Tanlashni yopish",
+    "selected_one": "{{count}} ta tanlandi",
+    "selected_other": "{{count}} ta tanlandi",
+    "deck": "Deck",
+    "state": "Holat",
+    "sort": "Saralash",
+    "allTags": "Barcha teglar",
+    "states": {
+      "all": "Barcha holatlar",
+      "new": "Yangi",
+      "learning": "O'rganilmoqda",
+      "review": "O'rganilgan",
+      "suspended": "To'xtatilgan"
+    },
+    "sorts": {
+      "newest": "Avval yangilari",
+      "oldest": "Avval eskilari",
+      "alphabetical": "Alifbo bo'yicha",
+      "due": "Takrorlash vaqti"
+    },
+    "empty": "Hali karta yo'q.",
+    "move": "Boshqa deckka ko'chirish",
+    "moveTitle": "Qaysi deckka ko'chiramiz?",
+    "tag": "Teg qo'shish",
+    "tagTitle": "Teg qo'shish",
+    "delete": "O'chirish",
+    "moved_one": "{{count}} ta karta ko'chirildi",
+    "moved_other": "{{count}} ta karta ko'chirildi",
+    "suspended_one": "{{count}} ta karta to'xtatildi",
+    "suspended_other": "{{count}} ta karta to'xtatildi",
+    "unsuspended_one": "{{count}} ta karta qayta yoqildi",
+    "unsuspended_other": "{{count}} ta karta qayta yoqildi",
+    "tagged_one": "{{count}} ta kartaga #{{tag}} qo'shildi",
+    "tagged_other": "{{count}} ta kartaga #{{tag}} qo'shildi",
+    "deleted_one": "{{count}} ta karta o'chirildi",
+    "deleted_other": "{{count}} ta karta o'chirildi"
   }
 }

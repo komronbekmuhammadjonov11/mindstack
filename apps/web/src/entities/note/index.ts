@@ -1,6 +1,7 @@
-export { getNote, getNotes } from "./api/note-repository";
+export { getNote, getNotes, listLiveNotes } from "./api/note-repository";
 export {
   deleteNote,
+  deleteNotes,
   insertNotes,
   type NoteDraft,
   restoreNote,

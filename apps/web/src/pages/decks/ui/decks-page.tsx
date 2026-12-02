@@ -1,5 +1,5 @@
-import { useNavigate } from "@tanstack/react-router";
-import { Layers, Plus } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { Layers, Plus, Search } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDecks } from "@/entities/deck";
@@ -30,14 +30,24 @@ export function DecksPage() {
       <TopBar
         title={t("decks.title")}
         end={
-          <button
-            type="button"
-            {...createButtonProps}
-            aria-label={t("decks.new")}
-            className={topBarIconClass}
-          >
-            <Plus />
-          </button>
+          <>
+            <Link
+              to="/browse"
+              aria-label={t("browse.title")}
+              title={t("browse.title")}
+              className={topBarIconClass}
+            >
+              <Search />
+            </Link>
+            <button
+              type="button"
+              {...createButtonProps}
+              aria-label={t("decks.new")}
+              className={topBarIconClass}
+            >
+              <Plus />
+            </button>
+          </>
         }
       />
       <PageContent>

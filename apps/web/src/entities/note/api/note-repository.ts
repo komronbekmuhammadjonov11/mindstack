@@ -11,3 +11,7 @@ export async function getNotes(ids: readonly string[]): Promise<Note[]> {
   const notes = await db.notes.bulkGet([...ids]);
   return notes.filter((note): note is Note => note !== undefined && isLive(note));
 }
+
+export async function listLiveNotes(): Promise<Note[]> {
+  return db.notes.filter(isLive).toArray();
+}

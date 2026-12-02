@@ -87,11 +87,20 @@ export async function updateNote(
 }
 
 /** Deletes a note and its cards. Returns the deletion time, which `restoreNote` takes to undo it. */
-export async function deleteNote(id: string): Promise<number> {
+export function deleteNote(id: string): Promise<number> {
+  return deleteNotes([id]);
+}
+
+/** Deletes several notes and their cards at once; one `restoreNote` call brings them all back. */
+export async function deleteNotes(ids: readonly string[]): Promise<number> {
   const at = Date.now();
   await db.transaction("rw", db.notes, db.cards, async () => {
-    const cards = await db.cards.where("noteId").equals(id).filter(isLive).toArray();
-    await softDeleteRows(db.notes, [id], at);
+    const cards = await db.cards
+      .where("noteId")
+      .anyOf([...ids])
+      .filter(isLive)
+      .toArray();
+    await softDeleteRows(db.notes, ids, at);
     await softDeleteRows(
       db.cards,
       cards.map((card) => card.id),
