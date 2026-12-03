@@ -1,5 +1,3 @@
-import i18n from "i18next";
-
 const BASE_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? "/api";
 
 /** The server answered with an error status. `code` is the API's machine-readable reason, if any. */
@@ -62,7 +60,7 @@ async function send(
   options: RequestOptions,
   token: string | null,
 ): Promise<Response> {
-  const headers: Record<string, string> = { "X-Locale": i18n.language };
+  const headers: Record<string, string> = {};
   if (options.body !== undefined) headers["Content-Type"] = "application/json";
   if (token) headers.Authorization = `Bearer ${token}`;
   try {

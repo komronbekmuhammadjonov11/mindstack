@@ -10,10 +10,10 @@ export function errorMessage(error: unknown, t: TFunction): string {
     switch (error.code) {
       case AuthErrorCode.InvalidCredentials:
         return t("apiError.invalidCredentials");
-      case AuthErrorCode.EmailTaken:
-        return t("apiError.emailTaken");
-      case AuthErrorCode.InvalidToken:
-        return t("apiError.invalidToken");
+      case AuthErrorCode.UsernameTaken:
+        return t("apiError.usernameTaken");
+      case AuthErrorCode.InvalidRecoveryCode:
+        return t("apiError.invalidRecoveryCode");
       case AuthErrorCode.InvalidInput:
         return t("apiError.invalidInput");
       case AuthErrorCode.ProviderNotConfigured:

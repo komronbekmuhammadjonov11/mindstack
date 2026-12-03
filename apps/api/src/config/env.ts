@@ -26,10 +26,6 @@ const envSchema = z.object({
   /** Signs access tokens. Generate with: openssl rand -base64 48 */
   JWT_SECRET: z.string().min(32),
 
-  /** e.g. smtps://user:pass@smtp.example.com. Without it, emails are printed to the log. */
-  SMTP_URL: optional,
-  MAIL_FROM: z.string().default("Mindstack <no-reply@mindstack.local>"),
-
   /** OAuth client ID for "Sign in with Google". Without it the option is turned off. */
   GOOGLE_CLIENT_ID: optional,
   /** Bot token for the Telegram Login Widget. Without it the option is turned off. */

@@ -1,12 +1,13 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { ForgotPasswordForm } from "@/features/auth/by-email";
+import { RecoverForm } from "@/features/auth/by-password";
 import { PageContent } from "@/shared/ui/page-content";
 import { TopBar, topBarIconClass } from "@/shared/ui/top-bar";
 
-export function ForgotPasswordPage() {
+export function RecoverPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   return (
     <>
       <TopBar
@@ -15,10 +16,10 @@ export function ForgotPasswordPage() {
             <ArrowLeft />
           </Link>
         }
-        title={t("auth.forgotTitle")}
+        title={t("recovery.recoverTitle")}
       />
       <PageContent className="max-w-md pt-8">
-        <ForgotPasswordForm />
+        <RecoverForm onDone={() => void navigate({ to: "/settings" })} />
       </PageContent>
     </>
   );

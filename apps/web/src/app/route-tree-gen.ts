@@ -12,8 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as FocusRouteImport } from './routes/_focus'
 import { Route as ShellRouteImport } from './routes/_shell'
 import { Route as FocusLibraryRouteImport } from './routes/_focus/library'
-import { Route as FocusResetPasswordRouteImport } from './routes/_focus/reset-password'
-import { Route as FocusVerifyEmailRouteImport } from './routes/_focus/verify-email'
 import { Route as ShellIndexRouteImport } from './routes/_shell/index'
 import { Route as ShellBrowseRouteImport } from './routes/_shell/browse'
 import { Route as ShellSettingsRouteImport } from './routes/_shell/settings'
@@ -23,7 +21,7 @@ import { Route as StudyIndexRouteImport } from './routes/study.index'
 import { Route as StudyDeckIdRouteImport } from './routes/study.$deckId'
 import { Route as TestDeckIdRouteImport } from './routes/test.$deckId'
 import { Route as FocusAuthIndexRouteImport } from './routes/_focus/auth.index'
-import { Route as FocusAuthForgotRouteImport } from './routes/_focus/auth.forgot'
+import { Route as FocusAuthRecoverRouteImport } from './routes/_focus/auth.recover'
 import { Route as FocusImportAnkiRouteImport } from './routes/_focus/import.anki'
 import { Route as FocusNotesNoteIdRouteImport } from './routes/_focus/notes.$noteId'
 import { Route as FocusSharedSlugRouteImport } from './routes/_focus/shared.$slug'
@@ -43,16 +41,6 @@ const ShellRoute = ShellRouteImport.update({
 const FocusLibraryRoute = FocusLibraryRouteImport.update({
   id: '/library',
   path: '/library',
-  getParentRoute: () => FocusRoute,
-} as any)
-const FocusResetPasswordRoute = FocusResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => FocusRoute,
-} as any)
-const FocusVerifyEmailRoute = FocusVerifyEmailRouteImport.update({
-  id: '/verify-email',
-  path: '/verify-email',
   getParentRoute: () => FocusRoute,
 } as any)
 const ShellIndexRoute = ShellIndexRouteImport.update({
@@ -100,9 +88,9 @@ const FocusAuthIndexRoute = FocusAuthIndexRouteImport.update({
   path: '/auth/',
   getParentRoute: () => FocusRoute,
 } as any)
-const FocusAuthForgotRoute = FocusAuthForgotRouteImport.update({
-  id: '/auth/forgot',
-  path: '/auth/forgot',
+const FocusAuthRecoverRoute = FocusAuthRecoverRouteImport.update({
+  id: '/auth/recover',
+  path: '/auth/recover',
   getParentRoute: () => FocusRoute,
 } as any)
 const FocusImportAnkiRoute = FocusImportAnkiRouteImport.update({
@@ -144,8 +132,6 @@ const ShellDecksDeckIdIndexRoute = ShellDecksDeckIdIndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof ShellIndexRoute
   '/library': typeof FocusLibraryRoute
-  '/reset-password': typeof FocusResetPasswordRoute
-  '/verify-email': typeof FocusVerifyEmailRoute
   '/browse': typeof ShellBrowseRoute
   '/settings': typeof ShellSettingsRoute
   '/stats': typeof ShellStatsRoute
@@ -153,7 +139,7 @@ export interface FileRoutesByFullPath {
   '/study/$deckId': typeof StudyDeckIdRoute
   '/test/$deckId': typeof TestDeckIdRoute
   '/study/': typeof StudyIndexRoute
-  '/auth/forgot': typeof FocusAuthForgotRoute
+  '/auth/recover': typeof FocusAuthRecoverRoute
   '/import/anki': typeof FocusImportAnkiRoute
   '/notes/$noteId': typeof FocusNotesNoteIdRoute
   '/shared/$slug': typeof FocusSharedSlugRoute
@@ -166,8 +152,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof ShellIndexRoute
   '/library': typeof FocusLibraryRoute
-  '/reset-password': typeof FocusResetPasswordRoute
-  '/verify-email': typeof FocusVerifyEmailRoute
   '/browse': typeof ShellBrowseRoute
   '/settings': typeof ShellSettingsRoute
   '/stats': typeof ShellStatsRoute
@@ -175,7 +159,7 @@ export interface FileRoutesByTo {
   '/study/$deckId': typeof StudyDeckIdRoute
   '/test/$deckId': typeof TestDeckIdRoute
   '/study': typeof StudyIndexRoute
-  '/auth/forgot': typeof FocusAuthForgotRoute
+  '/auth/recover': typeof FocusAuthRecoverRoute
   '/import/anki': typeof FocusImportAnkiRoute
   '/notes/$noteId': typeof FocusNotesNoteIdRoute
   '/shared/$slug': typeof FocusSharedSlugRoute
@@ -190,8 +174,6 @@ export interface FileRoutesById {
   '/_focus': typeof FocusRouteWithChildren
   '/_shell': typeof ShellRouteWithChildren
   '/_focus/library': typeof FocusLibraryRoute
-  '/_focus/reset-password': typeof FocusResetPasswordRoute
-  '/_focus/verify-email': typeof FocusVerifyEmailRoute
   '/_shell/browse': typeof ShellBrowseRoute
   '/_shell/settings': typeof ShellSettingsRoute
   '/_shell/stats': typeof ShellStatsRoute
@@ -200,7 +182,7 @@ export interface FileRoutesById {
   '/test/$deckId': typeof TestDeckIdRoute
   '/_shell/': typeof ShellIndexRoute
   '/study/': typeof StudyIndexRoute
-  '/_focus/auth/forgot': typeof FocusAuthForgotRoute
+  '/_focus/auth/recover': typeof FocusAuthRecoverRoute
   '/_focus/import/anki': typeof FocusImportAnkiRoute
   '/_focus/notes/$noteId': typeof FocusNotesNoteIdRoute
   '/_focus/shared/$slug': typeof FocusSharedSlugRoute
@@ -215,8 +197,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/library'
-    | '/reset-password'
-    | '/verify-email'
     | '/browse'
     | '/settings'
     | '/stats'
@@ -224,7 +204,7 @@ export interface FileRouteTypes {
     | '/study/$deckId'
     | '/test/$deckId'
     | '/study/'
-    | '/auth/forgot'
+    | '/auth/recover'
     | '/import/anki'
     | '/notes/$noteId'
     | '/shared/$slug'
@@ -237,8 +217,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/library'
-    | '/reset-password'
-    | '/verify-email'
     | '/browse'
     | '/settings'
     | '/stats'
@@ -246,7 +224,7 @@ export interface FileRouteTypes {
     | '/study/$deckId'
     | '/test/$deckId'
     | '/study'
-    | '/auth/forgot'
+    | '/auth/recover'
     | '/import/anki'
     | '/notes/$noteId'
     | '/shared/$slug'
@@ -260,8 +238,6 @@ export interface FileRouteTypes {
     | '/_focus'
     | '/_shell'
     | '/_focus/library'
-    | '/_focus/reset-password'
-    | '/_focus/verify-email'
     | '/_shell/browse'
     | '/_shell/settings'
     | '/_shell/stats'
@@ -270,7 +246,7 @@ export interface FileRouteTypes {
     | '/test/$deckId'
     | '/_shell/'
     | '/study/'
-    | '/_focus/auth/forgot'
+    | '/_focus/auth/recover'
     | '/_focus/import/anki'
     | '/_focus/notes/$noteId'
     | '/_focus/shared/$slug'
@@ -311,20 +287,6 @@ declare module '@tanstack/react-router' {
       path: '/library'
       fullPath: '/library'
       preLoaderRoute: typeof FocusLibraryRouteImport
-      parentRoute: typeof FocusRoute
-    }
-    '/_focus/reset-password': {
-      id: '/_focus/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof FocusResetPasswordRouteImport
-      parentRoute: typeof FocusRoute
-    }
-    '/_focus/verify-email': {
-      id: '/_focus/verify-email'
-      path: '/verify-email'
-      fullPath: '/verify-email'
-      preLoaderRoute: typeof FocusVerifyEmailRouteImport
       parentRoute: typeof FocusRoute
     }
     '/_shell/': {
@@ -390,11 +352,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FocusAuthIndexRouteImport
       parentRoute: typeof FocusRoute
     }
-    '/_focus/auth/forgot': {
-      id: '/_focus/auth/forgot'
-      path: '/auth/forgot'
-      fullPath: '/auth/forgot'
-      preLoaderRoute: typeof FocusAuthForgotRouteImport
+    '/_focus/auth/recover': {
+      id: '/_focus/auth/recover'
+      path: '/auth/recover'
+      fullPath: '/auth/recover'
+      preLoaderRoute: typeof FocusAuthRecoverRouteImport
       parentRoute: typeof FocusRoute
     }
     '/_focus/import/anki': {
@@ -451,9 +413,7 @@ declare module '@tanstack/react-router' {
 
 interface FocusRouteChildren {
   FocusLibraryRoute: typeof FocusLibraryRoute
-  FocusResetPasswordRoute: typeof FocusResetPasswordRoute
-  FocusVerifyEmailRoute: typeof FocusVerifyEmailRoute
-  FocusAuthForgotRoute: typeof FocusAuthForgotRoute
+  FocusAuthRecoverRoute: typeof FocusAuthRecoverRoute
   FocusImportAnkiRoute: typeof FocusImportAnkiRoute
   FocusNotesNoteIdRoute: typeof FocusNotesNoteIdRoute
   FocusSharedSlugRoute: typeof FocusSharedSlugRoute
@@ -464,9 +424,7 @@ interface FocusRouteChildren {
 
 const FocusRouteChildren: FocusRouteChildren = {
   FocusLibraryRoute: FocusLibraryRoute,
-  FocusResetPasswordRoute: FocusResetPasswordRoute,
-  FocusVerifyEmailRoute: FocusVerifyEmailRoute,
-  FocusAuthForgotRoute: FocusAuthForgotRoute,
+  FocusAuthRecoverRoute: FocusAuthRecoverRoute,
   FocusImportAnkiRoute: FocusImportAnkiRoute,
   FocusNotesNoteIdRoute: FocusNotesNoteIdRoute,
   FocusSharedSlugRoute: FocusSharedSlugRoute,

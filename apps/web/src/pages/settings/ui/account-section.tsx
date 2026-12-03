@@ -1,16 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import {
-  CloudCheck,
-  CloudOff,
-  LogOut,
-  MailWarning,
-  MonitorSmartphone,
-  RefreshCw,
-} from "lucide-react";
+import { CloudCheck, CloudOff, KeyRound, LogOut, MonitorSmartphone, RefreshCw } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { sessionApi, useSession } from "@/entities/session";
+import { useSession } from "@/entities/session";
 import { useSignOut } from "@/features/auth/sign-out";
 import { errorMessage } from "@/shared/api";
 import { formatRelative } from "@/shared/lib/relative-time";
@@ -22,14 +15,17 @@ import { Button, buttonVariants } from "@/shared/ui/button";
 const SessionsDialog = lazy(async () => ({
   default: (await import("@/features/auth/sessions")).SessionsDialog,
 }));
+const RecoveryCodeDialog = lazy(async () => ({
+  default: (await import("@/features/auth/by-password")).RecoveryCodeDialog,
+}));
 
 /** Who is signed in, or an invitation to sign in so cards are kept on every device. */
 export function AccountSection() {
   const { t } = useTranslation();
   const user = useSession((state) => state.user);
   const signOut = useSignOut();
-  const [resending, setResending] = useState(false);
   const [sessionsOpen, setSessionsOpen] = useState(false);
+  const [recoveryOpen, setRecoveryOpen] = useState(false);
 
   if (!user) {
     return (
@@ -53,19 +49,8 @@ export function AccountSection() {
     );
   }
 
-  const name = user.displayName ?? user.email ?? t("account.unnamed");
-
-  async function resend() {
-    setResending(true);
-    try {
-      await sessionApi.resendVerification();
-      toast.success(t("account.resent"));
-    } catch (error) {
-      toast.error(errorMessage(error, t));
-    } finally {
-      setResending(false);
-    }
-  }
+  const name = user.displayName ?? user.username ?? user.email ?? t("account.unnamed");
+  const handle = user.username ? `@${user.username}` : user.email;
 
   return (
     <div className="grid gap-4">
@@ -75,21 +60,11 @@ export function AccountSection() {
         </span>
         <div className="grid min-w-0">
           <p className="truncate font-semibold">{name}</p>
-          {user.email && user.displayName && (
-            <p className="truncate text-sm text-muted-foreground">{user.email}</p>
+          {handle && user.displayName && (
+            <p className="truncate text-sm text-muted-foreground">{handle}</p>
           )}
         </div>
       </div>
-
-      {user.email && !user.emailVerified && (
-        <div className="flex items-center gap-3 rounded-2xl bg-amber-500/10 px-3 py-2.5 text-sm text-amber-800 dark:text-amber-200">
-          <MailWarning className="size-4.5 shrink-0" />
-          <span className="flex-1">{t("account.notVerified")}</span>
-          <Button variant="ghost" size="sm" disabled={resending} onClick={() => void resend()}>
-            {t("account.resend")}
-          </Button>
-        </div>
-      )}
 
       <SyncRow />
 
@@ -98,6 +73,20 @@ export function AccountSection() {
         {t("sessions.title")}
       </Button>
       <Suspense>{sessionsOpen && <SessionsDialog open onOpenChange={setSessionsOpen} />}</Suspense>
+
+      {user.providers.includes("password") && (
+        <Button
+          variant="outline"
+          className="h-11 rounded-full"
+          onClick={() => setRecoveryOpen(true)}
+        >
+          <KeyRound />
+          {t("recovery.newTitle")}
+        </Button>
+      )}
+      <Suspense>
+        {recoveryOpen && <RecoveryCodeDialog open onOpenChange={setRecoveryOpen} />}
+      </Suspense>
 
       <Button
         variant="outline"

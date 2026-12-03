@@ -4,8 +4,10 @@ export type AuthProvider = "password" | "google" | "telegram";
 
 export interface AuthUser {
   id: string;
+  /** Null for accounts created through Google or Telegram. */
+  username: string | null;
+  /** Only for accounts created through Google. */
   email: string | null;
-  emailVerified: boolean;
   displayName: string | null;
   providers: AuthProvider[];
 }
@@ -16,12 +18,26 @@ export interface AuthResponse {
   user: AuthUser;
 }
 
+/** Sign-up and recovery also return a new recovery code. It is shown once and never stored. */
+export interface RecoveryResponse extends AuthResponse {
+  recoveryCode: string;
+}
+
+export interface RecoveryCodeResponse {
+  recoveryCode: string;
+}
+
+/** Recovery codes use Crockford's base32: no I, L, O or U, so they are easy to read and type. */
+export const RECOVERY_CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+/** 16 characters of 32 symbols: 80 random bits. */
+export const RECOVERY_CODE_LENGTH = 16;
+
 /** Error codes the API returns in `{ code }`, so clients can show a translated message. */
 export const AuthErrorCode = {
   InvalidInput: "invalid_input",
-  EmailTaken: "email_taken",
+  UsernameTaken: "username_taken",
   InvalidCredentials: "invalid_credentials",
-  InvalidToken: "invalid_token",
+  InvalidRecoveryCode: "invalid_recovery_code",
   ProviderNotConfigured: "provider_not_configured",
   Unauthorized: "unauthorized",
   TooManyRequests: "too_many_requests",

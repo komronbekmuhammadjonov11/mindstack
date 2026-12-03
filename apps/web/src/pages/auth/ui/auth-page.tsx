@@ -2,7 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { EmailAuthForm } from "@/features/auth/by-email";
+import { PasswordAuthForm } from "@/features/auth/by-password";
 import { ProviderButtons } from "@/features/auth/by-provider";
 import { cn } from "@/shared/lib/utils";
 import { PageContent } from "@/shared/ui/page-content";
@@ -53,11 +53,11 @@ export function AuthPage() {
           ))}
         </div>
 
-        <EmailAuthForm key={mode} mode={mode} onDone={done} />
+        <PasswordAuthForm key={mode} mode={mode} onDone={done} />
 
         {mode === "signIn" && (
           <Link
-            to="/auth/forgot"
+            to="/auth/recover"
             className="justify-self-center text-sm font-medium text-primary hover:underline"
           >
             {t("auth.forgot")}

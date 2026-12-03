@@ -1,7 +1,8 @@
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { RECOVERY_CODE_ALPHABET, RECOVERY_CODE_LENGTH } from "@flashcard/shared";
 import { hash, verify } from "@node-rs/argon2";
 
-/** A random, URL-safe secret for refresh tokens and email links. */
+/** A random, URL-safe secret for refresh tokens. */
 export function randomToken(): string {
   return randomBytes(32).toString("base64url");
 }
@@ -28,4 +29,20 @@ export async function verifyPassword(passwordHash: string, password: string): Pr
   } catch {
     return false;
   }
+}
+
+/**
+ * A new recovery code, shown as `XXXX-XXXX-XXXX-XXXX`. Each byte picks one of 32 symbols, and 256
+ * is a multiple of 32, so every symbol is equally likely.
+ */
+export function newRecoveryCode(): string {
+  const chars = [...randomBytes(RECOVERY_CODE_LENGTH)].map(
+    (byte) => RECOVERY_CODE_ALPHABET[byte % RECOVERY_CODE_ALPHABET.length],
+  );
+  return chars.join("").match(/.{4}/g)?.join("-") ?? "";
+}
+
+/** The stored form of a recovery code: SHA-256 of its bare uppercase characters. */
+export function recoveryCodeHash(code: string): string {
+  return sha256(code.toUpperCase().replace(/[^0-9A-Z]/g, ""));
 }

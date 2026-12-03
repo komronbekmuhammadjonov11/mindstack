@@ -3,16 +3,17 @@ import {
   type AuthProviders,
   type AuthResponse,
   type AuthUser,
-  forgotPasswordInputSchema,
   googleLoginInputSchema,
   idSchema,
   loginInputSchema,
+  newRecoveryCodeInputSchema,
+  type RecoveryCodeResponse,
+  type RecoveryResponse,
+  recoverInputSchema,
   registerInputSchema,
-  resetPasswordInputSchema,
   type SessionInfo,
   type TelegramLoginInput,
   telegramLoginInputSchema,
-  verifyEmailInputSchema,
 } from "@flashcard/shared";
 import {
   Body,
@@ -34,13 +35,13 @@ import { ZodPipe } from "../../common/zod-pipe.js";
 import { ENV } from "../../config/config-module.js";
 import type { Env } from "../../config/env.js";
 import { AuthGuard, CurrentAuth } from "./auth-guard.js";
-import { AuthService, type SignedIn } from "./auth-service.js";
+import { AuthService, type SignedIn, type SignedInWithCode } from "./auth-service.js";
 import { ProviderAuthService } from "./provider-auth-service.js";
 import { clearRefreshCookie, readRefreshCookie, setRefreshCookie } from "./refresh-cookie.js";
-import { requestLocale, userAgent } from "./request-context.js";
+import { userAgent } from "./request-context.js";
 import { type AccessClaims } from "./token-service.js";
 
-// Guessing passwords or flooding mailboxes should be slow: 10 attempts a minute per address.
+// Guessing passwords should be slow: 10 attempts a minute per address.
 @Controller("auth")
 @UseGuards(ThrottlerGuard)
 @Throttle({ default: { ttl: 60_000, limit: 10 } })
@@ -54,28 +55,53 @@ export class AuthController {
   @Post("register")
   async register(
     @Body(new ZodPipe(registerInputSchema)) body: {
-      email: string;
+      username: string;
       password: string;
       displayName?: string;
     },
     @Req() request: FastifyRequest,
     @Res({ passthrough: true }) reply: FastifyReply,
-  ): Promise<AuthResponse> {
-    const signedIn = await this.auth.register(body, {
-      userAgent: userAgent(request),
-      locale: requestLocale(request),
-    });
-    return this.respond(signedIn, reply);
+  ): Promise<RecoveryResponse> {
+    const signedIn = await this.auth.register(body, { userAgent: userAgent(request) });
+    return this.respondWithCode(signedIn, reply);
   }
 
   @Post("login")
   @HttpCode(200)
   async login(
-    @Body(new ZodPipe(loginInputSchema)) body: { email: string; password: string },
+    @Body(new ZodPipe(loginInputSchema)) body: { username: string; password: string },
     @Req() request: FastifyRequest,
     @Res({ passthrough: true }) reply: FastifyReply,
   ): Promise<AuthResponse> {
     return this.respond(await this.auth.login(body, { userAgent: userAgent(request) }), reply);
+  }
+
+  /** Forgotten password: a new one with the recovery code. Stricter limit against guessing. */
+  @Post("recover")
+  @HttpCode(200)
+  @Throttle({ default: { ttl: 60_000, limit: 5 } })
+  async recover(
+    @Body(new ZodPipe(recoverInputSchema)) body: {
+      username: string;
+      recoveryCode: string;
+      password: string;
+    },
+    @Req() request: FastifyRequest,
+    @Res({ passthrough: true }) reply: FastifyReply,
+  ): Promise<RecoveryResponse> {
+    const signedIn = await this.auth.recover(body, { userAgent: userAgent(request) });
+    return this.respondWithCode(signedIn, reply);
+  }
+
+  @Post("recovery-code")
+  @HttpCode(200)
+  @UseGuards(AuthGuard)
+  @Throttle({ default: { ttl: 60_000, limit: 5 } })
+  async newRecoveryCode(
+    @CurrentAuth() auth: AccessClaims,
+    @Body(new ZodPipe(newRecoveryCodeInputSchema)) body: { password: string },
+  ): Promise<RecoveryCodeResponse> {
+    return { recoveryCode: await this.auth.newRecoveryCode(auth.userId, body.password) };
   }
 
   /** Which optional sign-in buttons the client should show. */
@@ -165,43 +191,12 @@ export class AuthController {
     await this.auth.revokeOtherSessions(auth.userId, auth.sessionId);
   }
 
-  @Post("verify-email")
-  @HttpCode(204)
-  async verifyEmail(
-    @Body(new ZodPipe(verifyEmailInputSchema)) body: { token: string },
-  ): Promise<void> {
-    await this.auth.verifyEmail(body.token);
-  }
-
-  @Post("resend-verification")
-  @HttpCode(204)
-  @UseGuards(AuthGuard)
-  async resendVerification(
-    @CurrentAuth() auth: AccessClaims,
-    @Req() request: FastifyRequest,
-  ): Promise<void> {
-    await this.auth.resendVerification(auth.userId, requestLocale(request));
-  }
-
-  @Post("forgot-password")
-  @HttpCode(204)
-  async forgotPassword(
-    @Body(new ZodPipe(forgotPasswordInputSchema)) body: { email: string },
-    @Req() request: FastifyRequest,
-  ): Promise<void> {
-    await this.auth.forgotPassword(body.email, requestLocale(request));
-  }
-
-  @Post("reset-password")
-  @HttpCode(204)
-  async resetPassword(
-    @Body(new ZodPipe(resetPasswordInputSchema)) body: { token: string; password: string },
-  ): Promise<void> {
-    await this.auth.resetPassword(body.token, body.password);
-  }
-
   private respond(signedIn: SignedIn, reply: FastifyReply): AuthResponse {
     setRefreshCookie(reply, signedIn.refreshToken, this.env);
     return { accessToken: signedIn.accessToken, user: signedIn.user };
+  }
+
+  private respondWithCode(signedIn: SignedInWithCode, reply: FastifyReply): RecoveryResponse {
+    return { ...this.respond(signedIn, reply), recoveryCode: signedIn.recoveryCode };
   }
 }

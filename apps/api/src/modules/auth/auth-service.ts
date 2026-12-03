@@ -2,25 +2,28 @@ import {
   AuthErrorCode,
   type AuthProvider,
   type AuthUser,
-  type Locale,
   newId,
   type SessionInfo,
 } from "@flashcard/shared";
 import { ConflictException, Inject, Injectable, UnauthorizedException } from "@nestjs/common";
 import { and, desc, eq, gt, isNull, ne } from "drizzle-orm";
-import { ENV } from "../../config/config-module.js";
-import type { Env } from "../../config/env.js";
 import { type Database, DB } from "../../database/database-module.js";
-import { authIdentities, emailTokens, sessions, users } from "../../database/schema/index.js";
-import { MailService } from "../mail/mail-service.js";
-import { MAIL_TEMPLATES } from "../mail/mail-templates.js";
-import { hashPassword, randomToken, sameHash, sha256, verifyPassword } from "./crypto.js";
+import { authIdentities, sessions, users } from "../../database/schema/index.js";
+import {
+  hashPassword,
+  newRecoveryCode,
+  randomToken,
+  recoveryCodeHash,
+  sameHash,
+  sha256,
+  verifyPassword,
+} from "./crypto.js";
 import { TokenService } from "./token-service.js";
 
 /** A refresh token lives this long without use; every refresh extends it. */
 export const SESSION_TTL_MS = 60 * 24 * 60 * 60 * 1000;
-const VERIFY_EMAIL_TTL_MS = 48 * 60 * 60 * 1000;
-const RESET_PASSWORD_TTL_MS = 60 * 60 * 1000;
+/** Postgres error code for a broken unique constraint. */
+const UNIQUE_VIOLATION = "23505";
 
 type UserRow = typeof users.$inferSelect;
 
@@ -31,44 +34,54 @@ export interface SignedIn {
   user: AuthUser;
 }
 
+export interface SignedInWithCode extends SignedIn {
+  recoveryCode: string;
+}
+
 @Injectable()
 export class AuthService {
-  /** A real hash to check against for unknown emails, so login timing does not reveal them. */
+  /** A real hash to check against for unknown usernames, so login timing does not reveal them. */
   private readonly dummyHash = hashPassword(randomToken());
 
   constructor(
     @Inject(DB) private readonly db: Database,
-    @Inject(ENV) private readonly env: Env,
     private readonly tokens: TokenService,
-    private readonly mail: MailService,
   ) {}
 
+  /** Creates an account. The recovery code in the result is shown to the user once. */
   async register(
-    input: { email: string; password: string; displayName?: string | undefined },
-    context: { userAgent: string | null; locale: Locale },
-  ): Promise<SignedIn> {
-    const existing = await this.findByEmail(input.email);
-    if (existing) throw new ConflictException({ code: AuthErrorCode.EmailTaken });
-    const [user] = await this.db
-      .insert(users)
-      .values({
-        id: newId(),
-        email: input.email,
-        passwordHash: await hashPassword(input.password),
-        displayName: input.displayName ?? null,
-      })
-      .returning();
+    input: { username: string; password: string; displayName?: string | undefined },
+    context: { userAgent: string | null },
+  ): Promise<SignedInWithCode> {
+    if (await this.findByUsername(input.username)) throw this.usernameTaken();
+    const recoveryCode = newRecoveryCode();
+    let user: UserRow | undefined;
+    try {
+      [user] = await this.db
+        .insert(users)
+        .values({
+          id: newId(),
+          username: input.username,
+          passwordHash: await hashPassword(input.password),
+          recoveryCodeHash: recoveryCodeHash(recoveryCode),
+          displayName: input.displayName ?? null,
+        })
+        .returning();
+    } catch (error) {
+      // Two sign-ups with the same name at once: the second one loses here.
+      if (isUniqueViolation(error)) throw this.usernameTaken();
+      throw error;
+    }
     if (!user) throw new Error("User was not created");
-    await this.sendVerification(user, context.locale);
-    return this.startSession(user, context.userAgent);
+    return { ...(await this.startSession(user, context.userAgent)), recoveryCode };
   }
 
   async login(
-    input: { email: string; password: string },
+    input: { username: string; password: string },
     context: { userAgent: string | null },
   ): Promise<SignedIn> {
-    const user = await this.findByEmail(input.email);
-    // Check a password either way, so the response time does not reveal whether the email exists.
+    const user = await this.findByUsername(input.username);
+    // Check a password either way, so the response time does not reveal whether the name exists.
     const valid = await verifyPassword(
       user?.passwordHash ?? (await this.dummyHash),
       input.password,
@@ -77,6 +90,56 @@ export class AuthService {
       throw new UnauthorizedException({ code: AuthErrorCode.InvalidCredentials });
     }
     return this.startSession(user, context.userAgent);
+  }
+
+  /**
+   * Sets a new password with the recovery code. The code is used up and replaced by a new one, and
+   * every other device is signed out, in case the old password was known to someone else.
+   */
+  async recover(
+    input: { username: string; recoveryCode: string; password: string },
+    context: { userAgent: string | null },
+  ): Promise<SignedInWithCode> {
+    const user = await this.findByUsername(input.username);
+    const matches =
+      user?.recoveryCodeHash != null &&
+      sameHash(user.recoveryCodeHash, recoveryCodeHash(input.recoveryCode));
+    if (!user || !matches) {
+      throw new UnauthorizedException({ code: AuthErrorCode.InvalidRecoveryCode });
+    }
+    const recoveryCode = newRecoveryCode();
+    const now = new Date();
+    const [updated] = await this.db.transaction(async (tx) => {
+      await tx
+        .update(sessions)
+        .set({ revokedAt: now })
+        .where(and(eq(sessions.userId, user.id), isNull(sessions.revokedAt)));
+      return tx
+        .update(users)
+        .set({
+          passwordHash: await hashPassword(input.password),
+          recoveryCodeHash: recoveryCodeHash(recoveryCode),
+          updatedAt: now,
+        })
+        .where(eq(users.id, user.id))
+        .returning();
+    });
+    if (!updated) throw this.unauthorized();
+    return { ...(await this.startSession(updated, context.userAgent)), recoveryCode };
+  }
+
+  /** Replaces the recovery code, for a user who lost it. Needs the current password. */
+  async newRecoveryCode(userId: string, password: string): Promise<string> {
+    const user = await this.findById(userId);
+    if (!user?.passwordHash || !(await verifyPassword(user.passwordHash, password))) {
+      throw new UnauthorizedException({ code: AuthErrorCode.InvalidCredentials });
+    }
+    const recoveryCode = newRecoveryCode();
+    await this.db
+      .update(users)
+      .set({ recoveryCodeHash: recoveryCodeHash(recoveryCode), updatedAt: new Date() })
+      .where(eq(users.id, user.id));
+    return recoveryCode;
   }
 
   /**
@@ -179,49 +242,6 @@ export class AuthService {
     return this.toAuthUser(user);
   }
 
-  async resendVerification(userId: string, locale: Locale): Promise<void> {
-    const user = await this.findById(userId);
-    if (user?.email && !user.emailVerifiedAt) await this.sendVerification(user, locale);
-  }
-
-  async verifyEmail(token: string): Promise<void> {
-    const row = await this.useEmailToken(token, "verify_email");
-    await this.db
-      .update(users)
-      .set({ emailVerifiedAt: new Date(), updatedAt: new Date() })
-      .where(eq(users.id, row.userId));
-  }
-
-  /** Always succeeds, so the response does not reveal which emails have accounts. */
-  async forgotPassword(email: string, locale: Locale): Promise<void> {
-    const user = await this.findByEmail(email);
-    if (!user?.email) return;
-    const token = await this.createEmailToken(user.id, "reset_password", RESET_PASSWORD_TTL_MS);
-    const template = MAIL_TEMPLATES.resetPassword[locale];
-    await this.mail.send(
-      user.email,
-      template.subject,
-      template.text(this.appLink("/reset-password", token)),
-    );
-  }
-
-  /** Sets the new password and signs out every device, in case the old one was compromised. */
-  async resetPassword(token: string, password: string): Promise<void> {
-    const row = await this.useEmailToken(token, "reset_password");
-    const now = new Date();
-    await this.db.transaction(async (tx) => {
-      await tx
-        .update(users)
-        // Following an emailed link also proves the address.
-        .set({ passwordHash: await hashPassword(password), emailVerifiedAt: now, updatedAt: now })
-        .where(eq(users.id, row.userId));
-      await tx
-        .update(sessions)
-        .set({ revokedAt: now })
-        .where(and(eq(sessions.userId, row.userId), isNull(sessions.revokedAt)));
-    });
-  }
-
   /** Creates a session for a user who has just proven who they are. */
   async startSession(user: UserRow, userAgent: string | null): Promise<SignedIn> {
     const secret = randomToken();
@@ -238,6 +258,11 @@ export class AuthService {
       refreshToken: `${sessionId}.${secret}`,
       user: await this.toAuthUser(user),
     };
+  }
+
+  async findByUsername(username: string): Promise<UserRow | undefined> {
+    const [user] = await this.db.select().from(users).where(eq(users.username, username)).limit(1);
+    return user;
   }
 
   async findByEmail(email: string): Promise<UserRow | undefined> {
@@ -261,65 +286,27 @@ export class AuthService {
     ];
     return {
       id: user.id,
+      username: user.username,
       email: user.email,
-      emailVerified: user.emailVerifiedAt !== null,
       displayName: user.displayName,
       providers,
     };
   }
 
-  private async sendVerification(user: UserRow, locale: Locale): Promise<void> {
-    if (!user.email) return;
-    const token = await this.createEmailToken(user.id, "verify_email", VERIFY_EMAIL_TTL_MS);
-    const template = MAIL_TEMPLATES.verifyEmail[locale];
-    await this.mail.send(
-      user.email,
-      template.subject,
-      template.text(this.appLink("/verify-email", token)),
-    );
-  }
-
-  private async createEmailToken(
-    userId: string,
-    type: "verify_email" | "reset_password",
-    ttlMs: number,
-  ): Promise<string> {
-    const token = randomToken();
-    await this.db.insert(emailTokens).values({
-      id: newId(),
-      userId,
-      type,
-      tokenHash: sha256(token),
-      expiresAt: new Date(Date.now() + ttlMs),
-    });
-    return token;
-  }
-
-  /** Marks a link token as used, or rejects it if unknown, expired or already used. */
-  private async useEmailToken(token: string, type: "verify_email" | "reset_password") {
-    const [row] = await this.db
-      .update(emailTokens)
-      .set({ usedAt: new Date() })
-      .where(
-        and(
-          eq(emailTokens.tokenHash, sha256(token)),
-          eq(emailTokens.type, type),
-          isNull(emailTokens.usedAt),
-          gt(emailTokens.expiresAt, new Date()),
-        ),
-      )
-      .returning();
-    if (!row) throw new UnauthorizedException({ code: AuthErrorCode.InvalidToken });
-    return row;
-  }
-
-  private appLink(path: string, token: string): string {
-    const url = new URL(path, this.env.APP_URL);
-    url.searchParams.set("token", token);
-    return url.toString();
-  }
-
   private unauthorized() {
     return new UnauthorizedException({ code: AuthErrorCode.Unauthorized });
   }
+
+  private usernameTaken() {
+    return new ConflictException({ code: AuthErrorCode.UsernameTaken });
+  }
+}
+
+/** Drizzle wraps driver errors, so the Postgres code may sit on the error or on its cause. */
+function isUniqueViolation(error: unknown): boolean {
+  const codeOf = (value: unknown) => (value as { code?: unknown } | null)?.code;
+  return (
+    codeOf(error) === UNIQUE_VIOLATION ||
+    codeOf((error as { cause?: unknown } | null)?.cause) === UNIQUE_VIOLATION
+  );
 }
