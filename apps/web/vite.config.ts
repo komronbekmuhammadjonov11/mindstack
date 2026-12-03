@@ -48,6 +48,8 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,svg,png,ico,woff2}"],
         // SPA: when offline, any route serves the app shell.
         navigateFallback: "/index.html",
+        // API links (e.g. a sign-in redirect) must reach the server, not the app shell.
+        navigateFallbackDenylist: [/^\/api\//],
         // Take control of the page right after the first install. Without this, code that is
         // loaded on demand (dialogs, other languages) fails offline until the next reload.
         clientsClaim: true,

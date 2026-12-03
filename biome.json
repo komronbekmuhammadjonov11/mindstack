@@ -80,7 +80,7 @@
       }
     },
     {
-      "includes": ["apps/web/src/app/routes/**"],
+      "includes": ["apps/web/src/app/routes/**", "functions/**"],
       "linter": {
         "rules": {
           "style": {
