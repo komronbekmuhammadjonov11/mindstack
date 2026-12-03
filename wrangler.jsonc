@@ -1,0 +1,16 @@
+// Cloudflare Workers deploy for the web app (apps/web). It sits in the repo root because
+// Workers Builds runs `npx wrangler deploy` here. "name" must match the Worker in the dashboard.
+// The landing has its own config: npx wrangler deploy --config apps/landing/wrangler.jsonc
+{
+  "name": "mindstack",
+  "main": "apps/web/worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  // API_ORIGIN is set in the dashboard; keep it on deploy.
+  "keep_vars": true,
+  "assets": {
+    "directory": "apps/web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  }
+}
