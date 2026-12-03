@@ -96,8 +96,13 @@ const face =
 </figure>
 
 <script>
-  const demo = document.querySelector<HTMLElement>("[data-demo]");
-  if (demo) {
+  // The client router swaps in a new page without reloading, so this sets up whichever demo is
+  // on the page now, and marks it so that it is never set up twice.
+  function setUpDemo() {
+    const demo = document.querySelector<HTMLElement>("[data-demo]:not([data-ready])");
+    if (!demo) return;
+    demo.toggleAttribute("data-ready", true);
+
     const cards: { front: string; back: string }[] = JSON.parse(demo.dataset.cards ?? "[]");
     const card = demo.querySelector<HTMLElement>("[data-card]");
     const flip = demo.querySelector<HTMLElement>("[data-flip]");
@@ -132,4 +137,7 @@ const face =
     }
     for (const button of rateButtons) button.addEventListener("click", next);
   }
+
+  setUpDemo();
+  document.addEventListener("astro:page-load", setUpDemo);
 </script>

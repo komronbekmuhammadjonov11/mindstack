@@ -13,16 +13,6 @@
   }
 }
 
-/* Moving between the language versions cross-fades instead of flashing a blank page. */
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.2s;
-}
-
 /*
  * Motion. Everything here is calm and runs once: things fade and rise a little as they come
  * into view. `html.motion` is set before first paint only when the visitor allows motion and
@@ -139,11 +129,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
   }
 
   .demo-card,

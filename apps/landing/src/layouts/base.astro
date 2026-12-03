@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@flashcard/shared";
 import { localePath } from "../i18n";
 
@@ -44,61 +45,65 @@ const OG_LOCALES: Record<Locale, string> = { uz: "uz_UZ", ru: "ru_RU", en: "en_U
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
     <slot name="head" />
+    <ClientRouter />
     <script is:inline>
-      // Follows the device color scheme. Runs before first paint, so there is no flash.
-      const dark = matchMedia("(prefers-color-scheme: dark)");
-      const sync = () => document.documentElement.classList.toggle("dark", dark.matches);
-      sync();
-      dark.addEventListener("change", sync);
-      // A language switch opens the same page in another language. It comes back to the same
-      // place without replaying the entrance animations, so it feels like the text just changed.
-      const switchedAt = sessionStorage.getItem("mindstack:language-switch");
-      if (switchedAt !== null) {
-        sessionStorage.removeItem("mindstack:language-switch");
-        document.documentElement.dataset.restoreScroll = switchedAt;
-      } else if (
+      // Runs once: the client router keeps this identical script when it swaps pages, so every
+      // listener below lives for the whole visit.
+      {
+        const root = document.documentElement;
+
+        // Follows the device color scheme. Runs before first paint, so there is no flash.
+        const dark = matchMedia("(prefers-color-scheme: dark)");
+        const syncTheme = () => root.classList.toggle("dark", dark.matches);
+        syncTheme();
+        dark.addEventListener("change", syncTheme);
+
         // Entrance animations only when the visitor allows motion; otherwise nothing is hidden.
-        !matchMedia("(prefers-reduced-motion: reduce)").matches &&
-        "IntersectionObserver" in window
-      ) {
-        document.documentElement.classList.add("motion");
+        // A page swap replaces the <html> classes, so they play on the first page only.
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+          root.classList.add("motion");
+        }
+
+        // Reveals each [data-reveal] element once, when it scrolls into view.
+        const observer =
+          "IntersectionObserver" in window
+            ? new IntersectionObserver(
+                (entries) => {
+                  for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                  }
+                },
+                { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+              )
+            : null;
+
+        // The header gets its background and border once the page is scrolled.
+        const syncHeader = () =>
+          document.querySelector("[data-header]")?.toggleAttribute("data-scrolled", scrollY > 8);
+        addEventListener("scroll", syncHeader, { passive: true });
+
+        document.addEventListener("astro:page-load", () => {
+          syncHeader();
+          if (!observer || !root.classList.contains("motion")) return;
+          for (const element of document.querySelectorAll("[data-reveal]")) observer.observe(element);
+        });
+
+        // Switching language swaps the text in place: same theme, same scroll position.
+        let keepScroll = null;
+        document.addEventListener("astro:before-preparation", (event) => {
+          keepScroll = event.sourceElement?.closest?.("[data-locale-link]") ? scrollY : null;
+        });
+        document.addEventListener("astro:after-swap", () => {
+          syncTheme();
+          if (keepScroll !== null) scrollTo({ top: keepScroll, behavior: "instant" });
+          keepScroll = null;
+        });
       }
     </script>
   </head>
   <body class="flex min-h-dvh flex-col">
     <slot />
-    <script is:inline>
-      // Runs as soon as the page is parsed, before it is shown, so there is no jump from the top.
-      const restore = document.documentElement.dataset.restoreScroll;
-      if (restore) window.scrollTo({ top: Number(restore), behavior: "instant" });
-    </script>
-    <script>
-      for (const link of document.querySelectorAll("[data-locale-link]")) {
-        link.addEventListener("click", () => {
-          sessionStorage.setItem("mindstack:language-switch", String(Math.round(window.scrollY)));
-        });
-      }
-
-      // Reveals each [data-reveal] element once, when it scrolls into view.
-      if (document.documentElement.classList.contains("motion")) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          },
-          { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
-        );
-        for (const element of document.querySelectorAll("[data-reveal]")) observer.observe(element);
-      }
-
-      // The header gets its background and border once the page is scrolled.
-      const header = document.querySelector("[data-header]");
-      const onScroll = () => header?.toggleAttribute("data-scrolled", window.scrollY > 8);
-      onScroll();
-      window.addEventListener("scroll", onScroll, { passive: true });
-    </script>
   </body>
 </html>
