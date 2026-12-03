@@ -5,8 +5,10 @@
   "name": "mindstack",
   "main": "apps/web/worker/index.ts",
   "compatibility_date": "2026-10-01",
-  // API_ORIGIN is set in the dashboard; keep it on deploy.
-  "keep_vars": true,
+  // Where /api/* is forwarded (the API on Render).
+  "vars": {
+    "API_ORIGIN": "https://mindstack-api-xsum.onrender.com"
+  },
   "assets": {
     "directory": "apps/web/dist",
     "binding": "ASSETS",

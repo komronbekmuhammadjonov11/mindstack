@@ -1,7 +1,7 @@
 // Cloudflare Worker for the web app. Static files are served by Workers Assets; this script runs
 // only for /api/* (see wrangler.jsonc in the repo root) and forwards it to the API server. The web
 // app and the API then share one origin, so the refresh-token cookie (SameSite=Lax, path
-// /api/auth) keeps working. Set API_ORIGIN (e.g. https://mindstack-api.onrender.com) in the
+// /api/auth) keeps working. API_ORIGIN comes from "vars" in wrangler.jsonc, not the
 // Worker's settings.
 
 interface Env {
