@@ -50,15 +50,35 @@ const OG_LOCALES: Record<Locale, string> = { uz: "uz_UZ", ru: "ru_RU", en: "en_U
       const sync = () => document.documentElement.classList.toggle("dark", dark.matches);
       sync();
       dark.addEventListener("change", sync);
-      // Entrance animations only when the visitor allows motion; otherwise nothing is hidden.
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      // A language switch opens the same page in another language. It comes back to the same
+      // place without replaying the entrance animations, so it feels like the text just changed.
+      const switchedAt = sessionStorage.getItem("mindstack:language-switch");
+      if (switchedAt !== null) {
+        sessionStorage.removeItem("mindstack:language-switch");
+        document.documentElement.dataset.restoreScroll = switchedAt;
+      } else if (
+        // Entrance animations only when the visitor allows motion; otherwise nothing is hidden.
+        !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        "IntersectionObserver" in window
+      ) {
         document.documentElement.classList.add("motion");
       }
     </script>
   </head>
   <body class="flex min-h-dvh flex-col">
     <slot />
+    <script is:inline>
+      // Runs as soon as the page is parsed, before it is shown, so there is no jump from the top.
+      const restore = document.documentElement.dataset.restoreScroll;
+      if (restore) window.scrollTo({ top: Number(restore), behavior: "instant" });
+    </script>
     <script>
+      for (const link of document.querySelectorAll("[data-locale-link]")) {
+        link.addEventListener("click", () => {
+          sessionStorage.setItem("mindstack:language-switch", String(Math.round(window.scrollY)));
+        });
+      }
+
       // Reveals each [data-reveal] element once, when it scrolls into view.
       if (document.documentElement.classList.contains("motion")) {
         const observer = new IntersectionObserver(
