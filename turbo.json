@@ -4,6 +4,8 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      // The landing's canonical links, sitemap and robots.txt need the site address.
+      "env": ["SITE_URL"],
       "outputs": ["dist/**", ".astro/**"]
     },
     "dev": {
