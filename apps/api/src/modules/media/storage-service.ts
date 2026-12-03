@@ -25,7 +25,7 @@ const UPLOAD_URL_TTL_SECONDS = 10 * 60;
 const DOWNLOAD_URL_TTL_SECONDS = 5 * 60;
 
 /**
- * S3-compatible object storage (MinIO locally, S3 or R2 in production). The browser uploads and
+ * S3-compatible object storage (MinIO locally, Cloudflare R2 in production). The browser uploads and
  * downloads files directly with short-lived signed URLs, so image bytes never pass through the API.
  * Production buckets need a CORS rule allowing PUT and GET from the app's origin.
  */
@@ -41,6 +41,10 @@ export class StorageService implements OnModuleInit {
       ? new S3Client({
           region: env.S3_REGION,
           ...(env.S3_ENDPOINT && { endpoint: env.S3_ENDPOINT, forcePathStyle: true }),
+          // By default the SDK puts a CRC32 of the (empty) request body into signed upload URLs, so
+          // the browser's real upload fails the check. Checksums only where S3 requires them.
+          requestChecksumCalculation: "WHEN_REQUIRED",
+          responseChecksumValidation: "WHEN_REQUIRED",
           ...(env.S3_ACCESS_KEY &&
             env.S3_SECRET_KEY && {
               credentials: { accessKeyId: env.S3_ACCESS_KEY, secretAccessKey: env.S3_SECRET_KEY },
