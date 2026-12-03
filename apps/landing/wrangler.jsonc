@@ -1,0 +1,9 @@
+// Cloudflare Workers deploy for the landing: npx wrangler deploy --config apps/landing/wrangler.jsonc
+// "name" must match the Worker's name in the Cloudflare dashboard.
+{
+  "name": "flash-card-landing",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
