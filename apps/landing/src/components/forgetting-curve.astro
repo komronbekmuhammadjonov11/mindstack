@@ -1,0 +1,114 @@
+---
+import type { TFunction } from "i18next";
+
+interface Props {
+  t: TFunction;
+}
+
+const { t } = Astro.props;
+
+// An illustration, not data: how much of a fact you still remember over 30 days, without
+// reviews and with reviews spread further and further apart.
+const WIDTH = 600;
+const HEIGHT = 290;
+const LEFT = 52;
+const RIGHT = 588;
+const TOP = 20;
+const BOTTOM = 240;
+const DAYS = 30;
+const FLOOR = 0.2;
+
+// A square-root day axis gives the first, closest reviews room to be seen.
+const x = (day: number) => LEFT + Math.sqrt(day / DAYS) * (RIGHT - LEFT);
+const y = (memory: number) => BOTTOM - memory * (BOTTOM - TOP);
+const point = (day: number, memory: number) => `${x(day).toFixed(1)} ${y(memory).toFixed(1)}`;
+const decay = (age: number, stability: number) => FLOOR + (1 - FLOOR) * Math.exp(-age / stability);
+
+function curve(segments: { from: number; to: number; stability: number }[]): string {
+  const parts: string[] = [];
+  for (const { from, to, stability } of segments) {
+    parts.push(`${parts.length ? "L" : "M"} ${point(from, 1)}`);
+    for (let step = 1; step <= 24; step += 1) {
+      const day = from + ((to - from) * step) / 24;
+      parts.push(`L ${point(day, decay(day - from, stability))}`);
+    }
+  }
+  return parts.join(" ");
+}
+
+const REVIEWS = [1, 3, 7, 15];
+// Each review lets memory last longer: the drop before the next one gets smaller.
+const ENDS = [0.62, 0.68, 0.74, 0.8, 0.86];
+const bounds = [0, ...REVIEWS, DAYS];
+const withReviews = curve(
+  ENDS.map((end, index) => {
+    const from = bounds[index] ?? 0;
+    const to = bounds[index + 1] ?? DAYS;
+    return { from, to, stability: (to - from) / -Math.log((end - FLOOR) / (1 - FLOOR)) };
+  }),
+);
+const withoutReviews = curve([{ from: 0, to: DAYS, stability: 1.6 }]);
+const ticks = [0, ...REVIEWS, DAYS];
+---
+
+<figure class="rounded-3xl border bg-card p-5 shadow-sm sm:p-6" aria-label={t("science.chartLabel")}>
+  <figcaption class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+    <span class="inline-flex items-center gap-2">
+      <span class="h-0.5 w-6 rounded-full bg-primary"></span>
+      {t("science.with")}
+    </span>
+    <span class="inline-flex items-center gap-2 text-muted-foreground">
+      <span class="h-0 w-6 border-t-2 border-dashed border-muted-foreground/60"></span>
+      {t("science.without")}
+    </span>
+  </figcaption>
+  <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} class="mt-4 h-auto w-full overflow-visible" role="img">
+    <title>{t("science.chartLabel")}</title>
+    <g class="text-border" stroke="currentColor" stroke-width="1">
+      {[0, 0.5, 1].map((level) => <line x1={LEFT} x2={RIGHT} y1={y(level)} y2={y(level)} stroke-dasharray={level ? "3 4" : undefined} />)}
+    </g>
+    <g class="fill-muted-foreground text-[11px]" font-size="11">
+      {[0, 0.5, 1].map((level) => (
+        <text x={LEFT - 10} y={y(level) + 4} text-anchor="end">{`${level * 100}%`}</text>
+      ))}
+      {ticks.map((day) => (
+        <text x={x(day)} y={BOTTOM + 20} text-anchor="middle">{day}</text>
+      ))}
+      <text x={RIGHT} y={BOTTOM + 42} text-anchor="end">{t("science.days")} →</text>
+      <text x={LEFT} y={BOTTOM + 42} text-anchor="start">{t("science.memory")} ↑</text>
+    </g>
+    <path
+      d={withoutReviews}
+      fill="none"
+      class="curve-fade text-muted-foreground/60"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-dasharray="5 5"
+      stroke-linecap="round"
+    />
+    <path
+      d={withReviews}
+      fill="none"
+      class="curve-draw text-primary"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      pathLength="1"
+    />
+    {
+      REVIEWS.map((day, index) => (
+        <circle
+          cx={x(day)}
+          cy={y(1)}
+          r="5"
+          class="curve-dot fill-primary stroke-card"
+          stroke-width="2.5"
+          style={`--delay: ${500 + index * 260}ms`}
+        >
+          <title>{`${t("science.review")} · ${day}`}</title>
+        </circle>
+      ))
+    }
+  </svg>
+</figure>

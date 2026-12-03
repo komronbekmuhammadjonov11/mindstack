@@ -50,9 +50,35 @@ const OG_LOCALES: Record<Locale, string> = { uz: "uz_UZ", ru: "ru_RU", en: "en_U
       const sync = () => document.documentElement.classList.toggle("dark", dark.matches);
       sync();
       dark.addEventListener("change", sync);
+      // Entrance animations only when the visitor allows motion; otherwise nothing is hidden.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("motion");
+      }
     </script>
   </head>
   <body class="flex min-h-dvh flex-col">
     <slot />
+    <script>
+      // Reveals each [data-reveal] element once, when it scrolls into view.
+      if (document.documentElement.classList.contains("motion")) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+        );
+        for (const element of document.querySelectorAll("[data-reveal]")) observer.observe(element);
+      }
+
+      // The header gets its background and border once the page is scrolled.
+      const header = document.querySelector("[data-header]");
+      const onScroll = () => header?.toggleAttribute("data-scrolled", window.scrollY > 8);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    </script>
   </body>
 </html>

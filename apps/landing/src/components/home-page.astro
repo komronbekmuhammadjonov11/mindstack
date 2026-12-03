@@ -2,6 +2,9 @@
 import { LOCALE_NAMES, LOCALES, type Locale } from "@flashcard/shared";
 import { getT, localePath } from "../i18n";
 import Base from "../layouts/base.astro";
+import DemoCard from "./demo-card.astro";
+import ForgettingCurve from "./forgetting-curve.astro";
+import Icon from "./icon.astro";
 
 interface Props {
   locale: Locale;
@@ -10,43 +13,53 @@ interface Props {
 const { locale } = Astro.props;
 const t = getT(locale);
 const appUrl = import.meta.env.PUBLIC_APP_URL ?? "http://localhost:5173";
+const libraryUrl = `${appUrl.replace(/\/$/, "")}/library`;
 
 // The highlighted word sits in a different place in each language, so translators mark it
 // with <accent>…</accent> inside the sentence instead of us gluing fragments together.
 const [, titleBefore = "", titleAccent = "", titleAfter = ""] =
   t("hero.title").match(/^(.*)<accent>(.*)<\/accent>(.*)$/s) ?? [];
 
-// Icon paths are from Lucide (ISC license), inlined so the page ships no icon library.
+const nav = [
+  { href: "#features", key: "features" },
+  { href: "#science", key: "science" },
+  { href: "#how", key: "how" },
+  { href: "#faq", key: "faq" },
+] as const;
+
+const heroPoints = ["free", "offline", "noSignUp"] as const;
+const highlights = ["free", "fsrs", "offline", "languages"] as const;
+const sciencePoints = ["timing", "effort", "control"] as const;
 const features = [
-  {
-    key: "offline",
-    icon: "M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01",
-  },
-  { key: "srs", icon: "M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z" },
-  {
-    key: "devices",
-    icon: "M12 18h.01M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z",
-  },
-  {
-    key: "import",
-    icon: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3",
-  },
-  {
-    key: "voice",
-    icon: "M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5ZM16 9a5 5 0 0 1 0 6M19.4 18.4a9 9 0 0 0 0-12.8",
-  },
-  { key: "stats", icon: "M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3" },
+  "srs",
+  "offline",
+  "devices",
+  "import",
+  "voice",
+  "games",
+  "starter",
+  "share",
+  "stats",
 ] as const;
-
+const audience = ["languages", "exams", "students", "everyone"] as const;
 const steps = ["one", "two", "three"] as const;
-const faq = ["free", "srs", "offline", "anki", "account", "languages"] as const;
-
-const ratings = [
-  { key: "again", className: "bg-rose-500/10 text-rose-700 dark:text-rose-300" },
-  { key: "hard", className: "bg-amber-500/10 text-amber-700 dark:text-amber-300" },
-  { key: "good", className: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" },
-  { key: "easy", className: "bg-sky-500/10 text-sky-700 dark:text-sky-300" },
+const faq = [
+  "free",
+  "srs",
+  "time",
+  "offline",
+  "install",
+  "anki",
+  "account",
+  "privacy",
+  "share",
+  "languages",
 ] as const;
+
+const eyebrow = "text-sm font-semibold tracking-wide text-primary uppercase";
+const sectionTitle = "mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl";
+const primaryButton =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-7 text-base font-medium text-primary-foreground shadow-lg shadow-primary/25 transition-[filter,translate,box-shadow] duration-200 hover:-translate-y-px hover:shadow-xl hover:shadow-primary/30 hover:brightness-110 active:translate-y-0";
 
 const structuredData = [
   {
@@ -75,123 +88,234 @@ const structuredData = [
 <Base locale={locale} title={t("meta.title")} description={t("meta.description")}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-  <header class="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-5 sm:px-6">
-    <a href={localePath(locale)} class="flex items-center gap-2 font-semibold tracking-tight">
-      <img src="/logo.svg" alt="" width="28" height="28" class="size-7 rounded-lg" />
-      Mindstack
-    </a>
-    <div class="flex items-center gap-2">
-      <nav aria-label={t("header.language")} class="flex rounded-lg bg-muted p-0.5 text-sm">
+  <header
+    data-header
+    class="sticky top-0 z-40 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-300 data-[scrolled]:border-border/70 data-[scrolled]:bg-background/80 data-[scrolled]:backdrop-blur-lg"
+  >
+    <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <a href={localePath(locale)} class="flex items-center gap-2 font-semibold tracking-tight">
+        <img src="/logo.svg" alt="" width="28" height="28" class="size-7 rounded-lg" />
+        Mindstack
+      </a>
+      <nav aria-label={t("header.menu")} class="hidden items-center gap-1 text-sm md:flex">
         {
-          LOCALES.map((code) => (
+          nav.map((item) => (
             <a
-              href={localePath(code)}
-              lang={code}
-              hreflang={code}
-              title={LOCALE_NAMES[code]}
-              aria-current={code === locale ? "page" : undefined}
-              class="rounded-md px-2.5 py-1.5 font-medium text-muted-foreground uppercase transition-colors hover:text-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground aria-[current=page]:shadow-sm"
+              href={item.href}
+              class="rounded-lg px-3 py-2 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              {code}
+              {t(`header.${item.key}`)}
             </a>
           ))
         }
       </nav>
-      <a
-        href={appUrl}
-        class="hidden h-10 items-center rounded-lg bg-secondary px-4 text-sm font-medium text-secondary-foreground transition-colors hover:bg-accent sm:inline-flex"
-      >
-        {t("header.signIn")}
-      </a>
+      <div class="flex items-center gap-2">
+        <nav aria-label={t("header.language")} class="flex rounded-lg bg-muted p-0.5 text-sm">
+          {
+            LOCALES.map((code) => (
+              <a
+                href={localePath(code)}
+                lang={code}
+                hreflang={code}
+                title={LOCALE_NAMES[code]}
+                aria-current={code === locale ? "page" : undefined}
+                class="rounded-md px-2.5 py-1.5 font-medium text-muted-foreground uppercase transition-colors hover:text-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground aria-[current=page]:shadow-sm"
+              >
+                {code}
+              </a>
+            ))
+          }
+        </nav>
+        <a
+          href={appUrl}
+          class="hidden h-10 items-center rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-85 sm:inline-flex"
+        >
+          {t("header.openApp")}
+        </a>
+      </div>
     </div>
   </header>
 
   <main class="flex-1">
-    <section
-      class="mx-auto grid max-w-5xl items-center gap-14 px-4 pt-12 pb-20 sm:px-6 sm:pt-20 md:grid-cols-[1.15fr_1fr]"
-    >
-      <div class="text-center md:text-left">
-        <p
-          class="inline-flex rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground"
+    <!-- Hero -->
+    <section class="relative isolate overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+        <div
+          class="absolute top-[-14rem] left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl dark:bg-primary/10"
         >
-          {t("hero.badge")}
-        </p>
-        <h1 class="mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-          {titleBefore}<span class="text-primary">{titleAccent}</span>{titleAfter}
-        </h1>
-        <p class="mx-auto mt-6 max-w-xl text-lg text-pretty text-muted-foreground md:mx-0">
-          {t("hero.text")}
-        </p>
-        <div class="mt-9 flex flex-wrap justify-center gap-3 md:justify-start">
-          <a
-            href={appUrl}
-            class="inline-flex h-12 items-center rounded-xl bg-primary px-7 text-base font-medium text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            {t("hero.cta")}
-          </a>
-          <a
-            href="#how"
-            class="inline-flex h-12 items-center rounded-xl border bg-card px-6 text-base font-medium transition-colors hover:bg-muted"
-          >
-            {t("hero.secondary")}
-          </a>
         </div>
-        <p class="mt-4 text-sm text-muted-foreground">{t("hero.note")}</p>
+        <div
+          class="absolute inset-0 bg-[radial-gradient(var(--border)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_55%_50%_at_50%_35%,black,transparent)] [background-size:22px_22px]"
+        >
+        </div>
       </div>
 
-      <figure class="relative mx-auto w-full max-w-sm" aria-label={t("demo.label")}>
-        <div aria-hidden="true" class="absolute inset-x-4 top-3 bottom-16 -rotate-3 rounded-3xl border bg-card/70"></div>
-        <div aria-hidden="true" class="absolute inset-x-2 top-4 bottom-14 rotate-2 rounded-3xl border bg-card/85"></div>
-        <div class="relative grid gap-4 rounded-3xl border bg-card p-6 shadow-xl shadow-black/5">
-          <div class="flex min-h-56 flex-col items-center justify-center gap-4 text-center">
-            <p class="text-base font-medium text-muted-foreground">{t("demo.front")}</p>
-            <div class="h-px w-16 bg-border"></div>
-            <p class="text-3xl font-semibold text-primary">{t("demo.back")}</p>
+      <div
+        class="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-10 pb-20 sm:px-6 sm:pt-16 md:grid-cols-[1.15fr_1fr] md:pb-28"
+      >
+        <div class="text-center md:text-left">
+          <p
+            class="hero-in inline-flex items-center gap-2 rounded-full border bg-card/80 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur"
+          >
+            <span class="size-1.5 rounded-full bg-emerald-500"></span>
+            {t("hero.badge")}
+          </p>
+          <h1
+            class="hero-in mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-6xl"
+            style="--delay: 80ms"
+          >
+            {titleBefore}<span
+              class="bg-gradient-to-r from-primary to-[color-mix(in_oklch,var(--primary),var(--foreground)_25%)] bg-clip-text text-transparent"
+              >{titleAccent}</span
+            >{titleAfter}
+          </h1>
+          <p
+            class="hero-in mx-auto mt-6 max-w-xl text-lg text-pretty text-muted-foreground md:mx-0"
+            style="--delay: 160ms"
+          >
+            {t("hero.text")}
+          </p>
+          <div
+            class="hero-in mt-9 flex flex-wrap justify-center gap-3 md:justify-start"
+            style="--delay: 240ms"
+          >
+            <a href={appUrl} class={primaryButton}>
+              {t("hero.cta")}
+              <Icon name="arrowRight" class="size-4.5" />
+            </a>
+            <a
+              href="#how"
+              class="inline-flex h-12 items-center rounded-xl border bg-card px-6 text-base font-medium transition-colors hover:bg-muted"
+            >
+              {t("hero.secondary")}
+            </a>
           </div>
-          <div class="grid grid-cols-4 gap-1.5">
+          <ul
+            class="hero-in mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground md:justify-start"
+            style="--delay: 320ms"
+          >
             {
-              ratings.map((rating) => (
-                <span
-                  class:list={[
-                    "grid place-items-center gap-0.5 rounded-xl py-2 text-sm font-semibold",
-                    rating.className,
-                  ]}
-                >
-                  {t(`demo.${rating.key}`)}
-                  <span class="text-xs font-medium opacity-75">{t(`demo.${rating.key}In`)}</span>
-                </span>
+              heroPoints.map((key) => (
+                <li class="inline-flex items-center gap-1.5">
+                  <Icon name="check" class="size-4 text-emerald-600 dark:text-emerald-400" strokeWidth={2.5} />
+                  {t(`hero.points.${key}`)}
+                </li>
               ))
             }
-          </div>
+          </ul>
         </div>
-      </figure>
+
+        <div class="hero-in" style="--delay: 200ms">
+          <DemoCard t={t} />
+        </div>
+      </div>
     </section>
 
-    <section class="mx-auto max-w-5xl px-4 pb-24 sm:px-6" aria-labelledby="features-title">
-      <h2 id="features-title" class="text-center text-3xl font-semibold tracking-tight text-balance">
-        {t("features.title")}
-      </h2>
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <!-- Highlights -->
+    <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6" aria-label={t("header.features")}>
+      <dl class="grid grid-cols-2 gap-3 md:grid-cols-4">
         {
-          features.map((feature) => (
-            <article class="rounded-2xl border bg-card p-6">
-              <span class="flex size-11 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-                <svg
-                  viewBox="0 0 24 24"
-                  class="size-5.5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d={feature.icon} />
-                </svg>
+          highlights.map((key, index) => (
+            <div
+              data-reveal
+              style={`--delay: ${index * 70}ms`}
+              class="flex flex-col-reverse gap-1 rounded-2xl border bg-card px-5 py-5"
+            >
+              <dt class="text-sm text-muted-foreground">{t(`highlights.${key}.label`)}</dt>
+              <dd class="text-2xl font-semibold tracking-tight sm:text-3xl">
+                {t(`highlights.${key}.value`)}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <!-- Science -->
+    <section id="science" class="mx-auto max-w-6xl px-4 pb-24 sm:px-6" aria-labelledby="science-title">
+      <div class="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
+        <div data-reveal>
+          <p class={eyebrow}>{t("science.eyebrow")}</p>
+          <h2 id="science-title" class={sectionTitle}>{t("science.title")}</h2>
+          <p class="mt-4 text-lg text-pretty text-muted-foreground">{t("science.text")}</p>
+          <ul class="mt-8 grid gap-5">
+            {
+              sciencePoints.map((key, index) => (
+                <li class="flex gap-4">
+                  <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-accent-foreground">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3 class="font-semibold">{t(`science.points.${key}.title`)}</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      {t(`science.points.${key}.text`)}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div data-reveal style="--delay: 120ms">
+          <ForgettingCurve t={t} />
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section
+      id="features"
+      class="border-y bg-muted/40"
+      aria-labelledby="features-title"
+    >
+      <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+        <div data-reveal class="mx-auto max-w-2xl text-center">
+          <p class={eyebrow}>{t("features.eyebrow")}</p>
+          <h2 id="features-title" class={sectionTitle}>{t("features.title")}</h2>
+          <p class="mt-4 text-lg text-pretty text-muted-foreground">{t("features.text")}</p>
+        </div>
+        <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            features.map((key, index) => (
+              <article
+                data-reveal
+                style={`--delay: ${(index % 3) * 80}ms`}
+                class="group rounded-2xl border bg-card p-6 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg hover:shadow-black/5"
+              >
+                <span class="flex size-11 items-center justify-center rounded-xl bg-accent text-accent-foreground transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                  <Icon name={key} class="size-5.5" />
+                </span>
+                <h3 class="mt-4 text-lg font-semibold">{t(`features.${key}.title`)}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {t(`features.${key}.text`)}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Audience -->
+    <section class="mx-auto max-w-6xl px-4 py-24 sm:px-6" aria-labelledby="audience-title">
+      <div data-reveal class="mx-auto max-w-2xl text-center">
+        <p class={eyebrow}>{t("audience.eyebrow")}</p>
+        <h2 id="audience-title" class={sectionTitle}>{t("audience.title")}</h2>
+      </div>
+      <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          audience.map((key, index) => (
+            <article
+              data-reveal
+              style={`--delay: ${index * 80}ms`}
+              class="rounded-2xl border bg-gradient-to-b from-card to-muted/40 p-6"
+            >
+              <span class="flex size-11 items-center justify-center rounded-full border bg-background text-primary">
+                <Icon name={key} class="size-5" />
               </span>
-              <h3 class="mt-4 text-lg font-semibold">{t(`features.${feature.key}.title`)}</h3>
+              <h3 class="mt-4 font-semibold">{t(`audience.${key}.title`)}</h3>
               <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {t(`features.${feature.key}.text`)}
+                {t(`audience.${key}.text`)}
               </p>
             </article>
           ))
@@ -199,93 +323,146 @@ const structuredData = [
       </div>
     </section>
 
-    <section id="how" class="scroll-mt-6 border-y bg-muted/40" aria-labelledby="how-title">
-      <div class="mx-auto max-w-5xl px-4 py-20 sm:px-6">
-        <h2 id="how-title" class="text-center text-3xl font-semibold tracking-tight">
-          {t("steps.title")}
-        </h2>
-        <ol class="mt-10 grid gap-8 md:grid-cols-3">
+    <!-- How it works -->
+    <section id="how" class="border-y bg-muted/40" aria-labelledby="how-title">
+      <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+        <div data-reveal class="text-center">
+          <p class={eyebrow}>{t("steps.eyebrow")}</p>
+          <h2 id="how-title" class={sectionTitle}>{t("steps.title")}</h2>
+        </div>
+        <div class="relative mt-14">
+          <div
+            aria-hidden="true"
+            class="absolute top-6 right-[16.5%] left-[16.5%] hidden h-px bg-gradient-to-r from-transparent via-border to-transparent md:block"
+          >
+          </div>
+          <ol class="relative grid gap-10 md:grid-cols-3 md:gap-8">
           {
             steps.map((step, index) => (
-              <li class="grid content-start gap-3">
-                <span class="flex size-10 items-center justify-center rounded-full bg-primary text-base font-semibold text-primary-foreground">
+              <li
+                data-reveal
+                style={`--delay: ${index * 120}ms`}
+                class="relative grid justify-items-center gap-3 text-center"
+              >
+                <span class="flex size-12 items-center justify-center rounded-full border-4 border-background bg-primary text-lg font-semibold text-primary-foreground shadow-md shadow-primary/20">
                   {index + 1}
                 </span>
-                <h3 class="text-lg font-semibold">{t(`steps.${step}.title`)}</h3>
-                <p class="text-sm leading-relaxed text-muted-foreground">{t(`steps.${step}.text`)}</p>
+                <h3 class="mt-1 text-lg font-semibold">{t(`steps.${step}.title`)}</h3>
+                <p class="max-w-xs text-sm leading-relaxed text-muted-foreground">
+                  {t(`steps.${step}.text`)}
+                </p>
               </li>
             ))
           }
-        </ol>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <section class="mx-auto max-w-3xl px-4 py-20 sm:px-6" aria-labelledby="faq-title">
-      <h2 id="faq-title" class="text-center text-3xl font-semibold tracking-tight">
-        {t("faq.title")}
-      </h2>
-      <div class="mt-10 grid gap-3">
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-3xl px-4 py-24 sm:px-6" aria-labelledby="faq-title">
+      <div data-reveal class="text-center">
+        <p class={eyebrow}>{t("faq.eyebrow")}</p>
+        <h2 id="faq-title" class={sectionTitle}>{t("faq.title")}</h2>
+      </div>
+      <div data-reveal class="mt-12 grid gap-3">
         {
           faq.map((key) => (
-            <details class="group rounded-2xl border bg-card px-5 py-4 [&_summary::-webkit-details-marker]:hidden">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+            <details class="group rounded-2xl border bg-card px-5 transition-colors hover:border-primary/30 [&_summary::-webkit-details-marker]:hidden">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium">
                 {t(`faq.${key}.q`)}
-                <svg
-                  viewBox="0 0 24 24"
-                  class="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
+                <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-transform duration-300 group-open:rotate-180">
+                  <Icon name="chevronDown" class="size-4" />
+                </span>
               </summary>
-              <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{t(`faq.${key}.a`)}</p>
+              <p class="pb-5 text-sm leading-relaxed text-muted-foreground">{t(`faq.${key}.a`)}</p>
             </details>
           ))
         }
       </div>
     </section>
 
-    <section class="mx-auto max-w-5xl px-4 pb-24 sm:px-6">
-      <div class="rounded-3xl bg-primary px-6 py-14 text-center text-primary-foreground">
-        <h2 class="text-3xl font-semibold tracking-tight text-balance">{t("cta.title")}</h2>
-        <p class="mt-3 text-base opacity-85">{t("cta.text")}</p>
-        <a
-          href={appUrl}
-          class="mt-8 inline-flex h-12 items-center rounded-xl bg-background px-7 text-base font-medium text-foreground transition-opacity hover:opacity-90"
-        >
-          {t("cta.button")}
-        </a>
+    <!-- Call to action -->
+    <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+      <div
+        data-reveal
+        class="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-[color-mix(in_oklch,var(--primary),black_25%)] px-6 py-16 text-center text-primary-foreground sm:py-20"
+      >
+        <div aria-hidden="true" class="absolute -top-24 -right-16 -z-10 size-72 rounded-full bg-white/10 blur-2xl"></div>
+        <div aria-hidden="true" class="absolute -bottom-28 -left-20 -z-10 size-80 rounded-full bg-black/10 blur-2xl"></div>
+        <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{t("cta.title")}</h2>
+        <p class="mx-auto mt-4 max-w-lg text-base text-pretty opacity-85">{t("cta.text")}</p>
+        <div class="mt-9 flex flex-wrap justify-center gap-3">
+          <a
+            href={appUrl}
+            class="inline-flex h-12 items-center gap-2 rounded-xl bg-background px-7 text-base font-medium text-foreground shadow-lg shadow-black/10 transition-[translate] duration-200 hover:-translate-y-px"
+          >
+            {t("cta.button")}
+            <Icon name="arrowRight" class="size-4.5" />
+          </a>
+          <a
+            href={libraryUrl}
+            class="inline-flex h-12 items-center rounded-xl border border-white/30 px-6 text-base font-medium transition-colors hover:bg-white/10"
+          >
+            {t("cta.secondary")}
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="border-t">
-    <div
-      class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6"
-    >
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm sm:px-6 md:grid-cols-[1.5fr_1fr_1fr]">
       <div>
-        <p class="flex items-center gap-2 font-semibold text-foreground">
-          <img src="/logo.svg" alt="" width="20" height="20" class="size-5 rounded-md" />
+        <p class="flex items-center gap-2 text-base font-semibold">
+          <img src="/logo.svg" alt="" width="24" height="24" class="size-6 rounded-md" />
           Mindstack
         </p>
-        <p class="mt-1">{t("footer.tagline")}</p>
+        <p class="mt-2 max-w-xs text-muted-foreground">{t("footer.tagline")}</p>
       </div>
-      <nav class="flex flex-wrap gap-x-5 gap-y-2">
-        <a href={appUrl} class="hover:text-foreground">{t("footer.app")}</a>
-        {
-          LOCALES.map((code) => (
-            <a href={localePath(code)} lang={code} hreflang={code} class="hover:text-foreground">
-              {LOCALE_NAMES[code]}
-            </a>
-          ))
-        }
+      <nav aria-label={t("footer.product")}>
+        <p class="font-semibold">{t("footer.product")}</p>
+        <ul class="mt-3 grid gap-2 text-muted-foreground">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} class="transition-colors hover:text-foreground">
+                  {t(`header.${item.key}`)}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href={appUrl} class="transition-colors hover:text-foreground">{t("footer.app")}</a></li>
+          <li>
+            <a href={libraryUrl} class="transition-colors hover:text-foreground">{t("footer.library")}</a>
+          </li>
+        </ul>
       </nav>
-      <p>© {new Date().getFullYear()} Mindstack</p>
+      <nav aria-label={t("footer.language")}>
+        <p class="font-semibold">{t("footer.language")}</p>
+        <ul class="mt-3 grid gap-2 text-muted-foreground">
+          {
+            LOCALES.map((code) => (
+              <li>
+                <a
+                  href={localePath(code)}
+                  lang={code}
+                  hreflang={code}
+                  aria-current={code === locale ? "page" : undefined}
+                  class="transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+                >
+                  {LOCALE_NAMES[code]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+    <div class="border-t">
+      <p class="mx-auto max-w-6xl px-4 py-6 text-sm text-muted-foreground sm:px-6">
+        © {new Date().getFullYear()} Mindstack
+      </p>
     </div>
   </footer>
 </Base>

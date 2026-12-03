@@ -5,3 +5,141 @@
 @theme inline {
   --font-sans: "Geist Variable", system-ui, sans-serif;
 }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+}
+
+/*
+ * Motion. Everything here is calm and runs once: things fade and rise a little as they come
+ * into view. `html.motion` is set before first paint only when the visitor allows motion and
+ * the browser can observe scrolling, so without it the page is simply static and fully visible.
+ */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.motion .hero-in {
+  animation: rise 0.8s var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* An animation rather than a transition, so it leaves the elements' own hover transitions alone. */
+.motion [data-reveal]:not(.is-visible) {
+  opacity: 0;
+}
+
+.motion [data-reveal].is-visible {
+  animation: rise 0.75s var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* The forgetting curve draws itself once its card is in view. */
+.motion .curve-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.45, 0, 0.25, 1) 0.2s;
+}
+
+.motion .curve-fade,
+.motion .curve-dot {
+  opacity: 0;
+  transition: opacity 0.6s ease var(--delay, 0.2s);
+}
+
+.motion .is-visible .curve-draw {
+  stroke-dashoffset: 0;
+}
+
+.motion .is-visible .curve-fade,
+.motion .is-visible .curve-dot {
+  opacity: 1;
+}
+
+/* The demo card in the hero. */
+.demo-card {
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.demo-card.is-leaving {
+  opacity: 0;
+  transform: translateX(-32px) rotate(-4deg);
+}
+
+.demo-card.is-entering {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition: none;
+}
+
+.demo-flip {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.demo-flip.is-instant {
+  transition: none;
+}
+
+[data-revealed] .demo-flip {
+  transform: rotateY(180deg);
+}
+
+.demo-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+
+.demo-back {
+  transform: rotateY(180deg);
+}
+
+/* FAQ answers slide open where the browser can animate to `height: auto`. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.3s var(--ease-out),
+      content-visibility 0.3s allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+/* Without .motion nothing fades in; these are the only other moving parts. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .demo-card,
+  .demo-flip {
+    transition: none;
+  }
+}
+
+/* Kept apart: a browser without ::details-content would drop the whole rule above. */
+@media (prefers-reduced-motion: reduce) {
+  details::details-content {
+    transition: none;
+  }
+}

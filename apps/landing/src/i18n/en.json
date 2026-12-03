@@ -1,110 +1,211 @@
 {
   "meta": {
-    "title": "Mindstack: flash cards with spaced repetition",
-    "description": "A free flash card app that works offline. The FSRS algorithm shows each card just before you would forget it. Import Anki decks and study on your phone or computer."
+    "title": "Mindstack: remember more with flash cards and spaced repetition",
+    "description": "A free flash card app that works offline. The FSRS algorithm shows each card right before you'd forget it. Import Anki decks and study on your phone and computer."
   },
   "header": {
-    "signIn": "Sign in",
     "language": "Language",
-    "openApp": "Open the app"
+    "openApp": "Open the app",
+    "menu": "Sections",
+    "features": "Features",
+    "science": "Method",
+    "how": "How it works",
+    "faq": "FAQ"
   },
   "hero": {
-    "badge": "Free · No ads · Works offline",
-    "title": "Never <accent>forget</accent> what you learn",
-    "text": "Flash cards and science-backed spaced repetition help you remember words, formulas and dates for the long term.",
+    "badge": "Works with Anki · Built on the FSRS algorithm",
+    "title": "Stop <accent>forgetting</accent> what you learn",
+    "text": "Remember words, formulas and dates for the long term with flash cards and science-based spaced repetition. 10–15 minutes a day is enough.",
     "cta": "Start for free",
     "secondary": "How it works",
-    "note": "Works without an account"
+    "points": {
+      "free": "Completely free",
+      "offline": "Works offline",
+      "noSignUp": "No sign-up needed"
+    }
   },
   "demo": {
     "label": "A sample card in Mindstack",
-    "front": "der Apfel",
-    "back": "the apple",
+    "hint": "Try it: reveal the answer and rate yourself",
+    "show": "Show answer",
+    "cards": [
+      { "front": "olma", "back": "apple" },
+      { "front": "Chemical formula of water", "back": "H₂O" },
+      { "front": "Year Amir Temur was born", "back": "1336" },
+      { "front": "Capital of Japan", "back": "Tokyo" }
+    ],
     "again": "Again",
     "hard": "Hard",
     "good": "Good",
     "easy": "Easy",
-    "againIn": "1m",
-    "hardIn": "6m",
-    "goodIn": "1d",
-    "easyIn": "4d"
+    "againIn": "1 min",
+    "hardIn": "6 min",
+    "goodIn": "1 day",
+    "easyIn": "4 days"
+  },
+  "highlights": {
+    "free": { "value": "$0", "label": "No subscriptions, no ads" },
+    "fsrs": { "value": "FSRS", "label": "A modern spaced repetition algorithm" },
+    "offline": { "value": "100%", "label": "Works offline" },
+    "languages": { "value": "3 languages", "label": "Uzbek, Russian and English" }
+  },
+  "science": {
+    "eyebrow": "Method",
+    "title": "Your brain forgets. Reviews stop it.",
+    "text": "Most new information is forgotten within a few days. But if you review it just before it slips away, the memory gets stronger each time, and the gap before the next review grows longer.",
+    "chartLabel": "The forgetting curve: without reviews and with Mindstack",
+    "without": "Without reviews",
+    "with": "With Mindstack",
+    "memory": "Memory",
+    "days": "Days",
+    "review": "Review",
+    "points": {
+      "timing": {
+        "title": "At the right time",
+        "text": "FSRS estimates how likely you are to forget each card and shows it on exactly the day you need it."
+      },
+      "effort": {
+        "title": "Less time",
+        "text": "Cards you know well come back only every few months. Your time goes to the hard ones."
+      },
+      "control": {
+        "title": "You're in control",
+        "text": "Choose how many new cards a day and what retention you want in the settings."
+      }
+    }
   },
   "features": {
+    "eyebrow": "Features",
     "title": "Everything you need to remember",
+    "text": "From simple cards to games and statistics: in one app, with no ads.",
     "offline": {
       "title": "Works offline",
-      "text": "Your cards live on your device. Keep reviewing on the subway or on a plane, and everything syncs on its own once you are back online."
+      "text": "Cards are stored on your device. Keep reviewing on the subway or on a plane: everything syncs by itself once you're back online."
     },
     "srs": {
-      "title": "Smart repetition",
-      "text": "The FSRS algorithm shows each card just before you would forget it. You spend less time studying and remember more."
+      "title": "Smart reviews",
+      "text": "The FSRS algorithm shows each card right before you'd forget it. Spend less time and remember more."
     },
     "devices": {
       "title": "On any device",
-      "text": "Phone, tablet or computer: one app with the same look everywhere. Add it to your home screen and use it like a regular app."
+      "text": "Phone, tablet or computer: one app that looks the same everywhere. Add it to your home screen and use it like a regular app."
     },
     "import": {
       "title": "Import from Anki and spreadsheets",
-      "text": "Bring over Anki .apkg files with their history and images, or add hundreds of cards at once from text or a spreadsheet."
+      "text": "Bring over Anki .apkg files with review history and images, or add hundreds of cards at once from text or a spreadsheet."
     },
     "voice": {
       "title": "Listen and type",
-      "text": "Cards are read aloud in the language you choose. Type your answers to practise spelling too."
+      "text": "Cards are read aloud in the language you choose. Type the answer to check it, and practise spelling at the same time."
+    },
+    "games": {
+      "title": "Test and match games",
+      "text": "Besides reviews, practise a deck with a quiz or a matching game: quick, fun and against the clock."
+    },
+    "starter": {
+      "title": "Ready-made decks",
+      "text": "English and Russian words, irregular verbs, world capitals, chemical elements: added with a single tap."
+    },
+    "share": {
+      "title": "Share by link",
+      "text": "Send a deck to friends or students with a link. They copy it into their own collection with one tap."
     },
     "stats": {
-      "title": "Watch yourself grow",
-      "text": "Daily streaks, an activity calendar, a forecast of upcoming reviews and results for every deck."
+      "title": "See your progress",
+      "text": "Daily streak, activity calendar, achievements, a forecast of upcoming reviews and results for every deck."
+    }
+  },
+  "audience": {
+    "eyebrow": "Who it's for",
+    "title": "For anyone who needs to remember",
+    "languages": {
+      "title": "Language learners",
+      "text": "IELTS, CEFR or just everyday words: hear the pronunciation and grow your vocabulary every day."
+    },
+    "exams": {
+      "title": "Exam takers",
+      "text": "History dates, formulas, terms: review everything step by step right up to the exam."
+    },
+    "students": {
+      "title": "University students",
+      "text": "Medicine, law or programming: learn large sets of terms and definitions in order."
+    },
+    "everyone": {
+      "title": "The curious",
+      "text": "Capitals, quotes from books or new knowledge: what you learn won't slip away."
     }
   },
   "steps": {
+    "eyebrow": "3 steps",
     "title": "How it works",
     "one": {
-      "title": "Make a card",
-      "text": "Write a question on the front and the answer on the back. Add a picture and a note, or import a ready-made deck."
+      "title": "Create a card",
+      "text": "Write a question on the front and the answer on the back. Add an image and a note if you like, or import a ready-made deck."
     },
     "two": {
       "title": "Review a little every day",
-      "text": "The app picks what to review today. Ten to fifteen minutes a day is enough."
+      "text": "The app picks what you need to review today. 10–15 minutes a day is enough."
     },
     "three": {
       "title": "Remember for the long term",
-      "text": "Every answer sets the date of the next review. Cards you know well come back less often, hard ones more often."
+      "text": "After each answer, the next review date is worked out. Cards you know well come up less often, hard ones more often."
     }
   },
   "faq": {
+    "eyebrow": "Questions",
     "title": "Frequently asked questions",
     "free": {
       "q": "Is Mindstack free?",
-      "a": "Yes. Cards, reviews, import and sync between your devices are free."
+      "a": "Yes. Cards, reviews, import and sync between devices are free. There are no ads either."
     },
     "srs": {
-      "q": "How does the repetition work?",
-      "a": "Mindstack uses the FSRS algorithm. From your answers it estimates when you would forget each card and shows it shortly before then."
+      "q": "How does spaced repetition work?",
+      "a": "Mindstack uses the FSRS algorithm. Based on your answers, it estimates when you'll forget each card and shows it shortly before that moment."
+    },
+    "time": {
+      "q": "How much time do I need each day?",
+      "a": "10–15 minutes for most people. The app shows an estimate for today's cards, and you set how many new cards you get."
     },
     "offline": {
       "q": "Does it work without internet?",
-      "a": "Yes. All your cards are stored on the device, so you can review offline. If you are signed in, changes sync once you are back online."
+      "a": "Yes. All cards are stored on the device, and reviews work offline. If you're signed in, changes sync when the connection comes back."
+    },
+    "install": {
+      "q": "How do I install it on my phone?",
+      "a": "Open the app in your browser and choose “Add to Home Screen” (on iPhone, it's in Safari's Share menu). It then opens like a regular app and works offline."
     },
     "anki": {
       "q": "Can I bring my Anki decks?",
-      "a": "Yes. Choose an .apkg or .colpkg file: decks, cards, images and, if you like, your study history come along."
+      "a": "Yes. Choose an .apkg or .colpkg file: decks, cards, images and, if you like, your review history come over. You can also export decks to .apkg for Anki."
     },
     "account": {
-      "q": "Do I need an account?",
-      "a": "No. You can start right away. An account is only needed to sync your cards between devices."
+      "q": "Do I need to sign up?",
+      "a": "No. You can use the app right away. An account is only needed to sync cards between devices and to share decks. A username and password are enough; no email is required."
+    },
+    "privacy": {
+      "q": "Is my data safe?",
+      "a": "Your cards live on your device first. At any time you can download all your decks, cards and review history in one file, and delete your account completely in the settings."
+    },
+    "share": {
+      "q": "Can I share decks with others?",
+      "a": "Yes. Create a link in the deck's settings and send it. Whoever opens it copies the deck into their own collection."
     },
     "languages": {
       "q": "Which languages is the app in?",
-      "a": "Uzbek, Russian and English. Your cards can be in any language."
+      "a": "Uzbek, Russian and English. You can create cards in any language."
     }
   },
   "cta": {
     "title": "Start remembering today",
-    "text": "Your first card takes a minute to make.",
-    "button": "Start for free"
+    "text": "Create your first card in a minute, or start with a ready-made deck.",
+    "button": "Start for free",
+    "secondary": "Ready-made decks"
   },
   "footer": {
     "tagline": "Remember through repetition",
-    "app": "App"
+    "product": "Product",
+    "app": "App",
+    "library": "Ready-made decks",
+    "language": "Language"
   }
 }

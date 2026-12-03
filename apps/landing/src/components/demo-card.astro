@@ -1,0 +1,135 @@
+---
+import type { TFunction } from "i18next";
+
+interface Props {
+  t: TFunction;
+}
+
+interface DemoCard {
+  front: string;
+  back: string;
+}
+
+const { t } = Astro.props;
+const cards = t("demo.cards", { returnObjects: true }) as unknown as DemoCard[];
+const [first] = cards;
+
+const ratings = [
+  {
+    key: "again",
+    className: "bg-rose-500/10 text-rose-700 hover:bg-rose-500/20 dark:text-rose-300",
+  },
+  {
+    key: "hard",
+    className: "bg-amber-500/10 text-amber-700 hover:bg-amber-500/20 dark:text-amber-300",
+  },
+  {
+    key: "good",
+    className: "bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300",
+  },
+  { key: "easy", className: "bg-sky-500/10 text-sky-700 hover:bg-sky-500/20 dark:text-sky-300" },
+] as const;
+
+const face =
+  "demo-face flex min-h-60 flex-col items-center justify-center gap-3 rounded-3xl border bg-card p-6 text-center shadow-xl shadow-black/5";
+---
+
+<!--
+  A working copy of a study card: the answer flips over, and any rating brings the next card.
+  Without JavaScript it simply shows the first question.
+-->
+<figure
+  data-demo
+  data-cards={JSON.stringify(cards)}
+  class="group relative mx-auto w-full max-w-sm"
+  aria-label={t("demo.label")}
+>
+  <div aria-hidden="true" class="absolute inset-x-5 top-3 bottom-20 -rotate-3 rounded-3xl border bg-card/60"></div>
+  <div aria-hidden="true" class="absolute inset-x-3 top-4 bottom-19 rotate-2 rounded-3xl border bg-card/80"></div>
+
+  <div class="relative [perspective:1400px]">
+    <div data-card class="demo-card">
+      <div data-flip class="demo-flip grid">
+        <button type="button" data-show class={`${face} cursor-pointer outline-none focus-visible:ring-3 focus-visible:ring-ring`}>
+          <span class="text-xs font-medium tracking-wide text-muted-foreground uppercase">?</span>
+          <span data-front class="text-2xl font-semibold text-balance">{first?.front}</span>
+        </button>
+        <div class={`${face} demo-back`} aria-live="polite">
+          <span data-front-small class="text-sm text-muted-foreground">{first?.front}</span>
+          <span class="h-px w-14 bg-border"></span>
+          <span data-back class="text-3xl font-semibold text-balance text-primary">{first?.back}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative mt-4 h-16">
+    <button
+      type="button"
+      data-show
+      class="absolute inset-0 inline-flex items-center justify-center rounded-2xl bg-primary text-base font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-[opacity,translate,filter] duration-300 hover:brightness-110 active:translate-y-px group-data-[revealed]:pointer-events-none group-data-[revealed]:translate-y-1 group-data-[revealed]:opacity-0"
+    >
+      {t("demo.show")}
+    </button>
+    <div
+      class="pointer-events-none absolute inset-0 grid translate-y-1 grid-cols-4 gap-1.5 opacity-0 transition-[opacity,translate] duration-300 group-data-[revealed]:pointer-events-auto group-data-[revealed]:translate-y-0 group-data-[revealed]:opacity-100"
+    >
+      {
+        ratings.map((rating) => (
+          <button
+            type="button"
+            data-rate
+            tabindex="-1"
+            class:list={[
+              "grid place-items-center content-center gap-0.5 rounded-2xl text-sm font-semibold transition-[background-color,scale] active:scale-95",
+              rating.className,
+            ]}
+          >
+            {t(`demo.${rating.key}`)}
+            <span class="text-xs font-medium opacity-75">{t(`demo.${rating.key}In`)}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <figcaption class="mt-3 text-center text-xs text-muted-foreground">{t("demo.hint")}</figcaption>
+</figure>
+
+<script>
+  const demo = document.querySelector<HTMLElement>("[data-demo]");
+  if (demo) {
+    const cards: { front: string; back: string }[] = JSON.parse(demo.dataset.cards ?? "[]");
+    const card = demo.querySelector<HTMLElement>("[data-card]");
+    const flip = demo.querySelector<HTMLElement>("[data-flip]");
+    const rateButtons = demo.querySelectorAll<HTMLButtonElement>("[data-rate]");
+    let index = 0;
+
+    const setRevealed = (revealed: boolean) => {
+      demo.toggleAttribute("data-revealed", revealed);
+      for (const button of rateButtons) button.tabIndex = revealed ? 0 : -1;
+    };
+
+    const next = () => {
+      if (!card || !flip) return;
+      card.classList.add("is-leaving");
+      window.setTimeout(() => {
+        index = (index + 1) % cards.length;
+        const { front = "", back = "" } = cards[index] ?? {};
+        // Turn the card back to its front without animating, while it is invisible.
+        flip.classList.add("is-instant");
+        setRevealed(false);
+        for (const el of demo.querySelectorAll("[data-front], [data-front-small]")) el.textContent = front;
+        for (const el of demo.querySelectorAll("[data-back]")) el.textContent = back;
+        card.classList.replace("is-leaving", "is-entering");
+        void card.offsetWidth;
+        flip.classList.remove("is-instant");
+        card.classList.remove("is-entering");
+      }, 260);
+    };
+
+    for (const button of demo.querySelectorAll("[data-show]")) {
+      button.addEventListener("click", () => setRevealed(true));
+    }
+    for (const button of rateButtons) button.addEventListener("click", next);
+  }
+</script>

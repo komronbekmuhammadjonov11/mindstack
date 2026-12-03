@@ -4,22 +4,48 @@
     "description": "Internetsiz ishlaydigan bepul flash kartalar ilovasi. FSRS algoritmi har bir kartani unutish arafasida ko'rsatadi. Anki decklarini import qiling, telefon va kompyuterda o'rganing."
   },
   "header": {
-    "signIn": "Kirish",
     "language": "Til",
-    "openApp": "Ilovani ochish"
+    "openApp": "Ilovani ochish",
+    "menu": "Bo'limlar",
+    "features": "Imkoniyatlar",
+    "science": "Usul",
+    "how": "Qanday ishlaydi",
+    "faq": "Savollar"
   },
   "hero": {
-    "badge": "Bepul · Reklamasiz · Internetsiz ishlaydi",
+    "badge": "Anki bilan mos · FSRS algoritmi asosida",
     "title": "O'rganganingizni <accent>unutmang</accent>",
-    "text": "Flash kartalar va ilmiy asoslangan takrorlash usuli bilan so'zlar, formulalar va sanalarni uzoq muddatga eslab qoling.",
+    "text": "Flash kartalar va ilmiy asoslangan takrorlash usuli bilan so'zlar, formulalar va sanalarni uzoq muddatga eslab qoling. Kuniga 10–15 daqiqa kifoya.",
     "cta": "Bepul boshlash",
     "secondary": "Qanday ishlaydi",
-    "note": "Ro'yxatdan o'tmasdan ham ishlaydi"
+    "points": {
+      "free": "Butunlay bepul",
+      "offline": "Internetsiz ishlaydi",
+      "noSignUp": "Ro'yxatdan o'tish shart emas"
+    }
   },
   "demo": {
     "label": "Mindstack'dagi karta namunasi",
-    "front": "apple",
-    "back": "olma",
+    "hint": "Sinab ko'ring: javobni oching va baholang",
+    "show": "Javobni ko'rsatish",
+    "cards": [
+      {
+        "front": "apple",
+        "back": "olma"
+      },
+      {
+        "front": "Suvning kimyoviy formulasi",
+        "back": "H₂O"
+      },
+      {
+        "front": "Amir Temur tug'ilgan yil",
+        "back": "1336"
+      },
+      {
+        "front": "Yaponiyaning poytaxti",
+        "back": "Tokio"
+      }
+    ],
     "again": "Yana",
     "hard": "Qiyin",
     "good": "Yaxshi",
@@ -29,8 +55,53 @@
     "goodIn": "1 kun",
     "easyIn": "4 kun"
   },
+  "highlights": {
+    "free": {
+      "value": "0 so'm",
+      "label": "Obuna va reklamasiz"
+    },
+    "fsrs": {
+      "value": "FSRS",
+      "label": "Zamonaviy takrorlash algoritmi"
+    },
+    "offline": {
+      "value": "100%",
+      "label": "Internetsiz ishlaydi"
+    },
+    "languages": {
+      "value": "3 til",
+      "label": "O'zbek, rus va ingliz"
+    }
+  },
+  "science": {
+    "eyebrow": "Usul",
+    "title": "Miya unutadi. Takrorlash buni to'xtatadi.",
+    "text": "Yangi ma'lumotning katta qismi bir necha kunda unutiladi. Lekin uni unutish arafasida takrorlasangiz, xotira har safar mustahkamroq bo'ladi va keyingi takrorgacha ko'proq vaqt o'tadi.",
+    "chartLabel": "Unutish egri chizig'i: takrorlashsiz va Mindstack bilan",
+    "without": "Takrorlashsiz",
+    "with": "Mindstack bilan",
+    "memory": "Xotira",
+    "days": "Kunlar",
+    "review": "Takror",
+    "points": {
+      "timing": {
+        "title": "To'g'ri vaqtda",
+        "text": "FSRS har bir karta uchun unutish ehtimolini hisoblaydi va uni aynan kerakli kuni ko'rsatadi."
+      },
+      "effort": {
+        "title": "Kamroq vaqt",
+        "text": "Yaxshi bilgan kartalaringiz oylab chiqmaydi. Vaqtingiz qiyin kartalarga ketadi."
+      },
+      "control": {
+        "title": "Siz boshqarasiz",
+        "text": "Kuniga nechta yangi karta va qancha aniqlik kerakligini sozlamalarda tanlaysiz."
+      }
+    }
+  },
   "features": {
+    "eyebrow": "Imkoniyatlar",
     "title": "Eslab qolish uchun kerak bo'lgan hamma narsa",
+    "text": "Oddiy kartalardan tortib o'yinlar va statistikagacha: bitta ilovada, reklamasiz.",
     "offline": {
       "title": "Internetsiz ishlaydi",
       "text": "Kartalar qurilmangizda saqlanadi. Metroda ham, samolyotda ham takrorlashda davom etasiz, internet paydo bo'lganda hammasi o'zi sinxronlanadi."
@@ -51,12 +122,45 @@
       "title": "Eshiting va yozing",
       "text": "Kartalar tanlangan tilda ovoz chiqarib o'qiladi. Javobni yozib tekshirsangiz, imloni ham mustahkamlaysiz."
     },
+    "games": {
+      "title": "Test va juftlash o'yinlari",
+      "text": "Takrordan tashqari deckni test yoki juftlash o'yini bilan mashq qiling: tez, qiziqarli va vaqt bilan."
+    },
+    "starter": {
+      "title": "Tayyor decklar",
+      "text": "Ingliz va rus so'zlari, noto'g'ri fe'llar, dunyo poytaxtlari, kimyoviy elementlar: bir bosishda qo'shiladi."
+    },
+    "share": {
+      "title": "Havola orqali ulashing",
+      "text": "Deckingizni havola bilan do'stlar yoki o'quvchilarga yuboring. Ular uni bir bosishda o'z kolleksiyasiga ko'chiradi."
+    },
     "stats": {
       "title": "O'sishingizni ko'ring",
-      "text": "Kunlik seriya, faollik kalendari, kelgusi takrorlar prognozi va har bir deck bo'yicha natijalar."
+      "text": "Kunlik seriya, faollik kalendari, yutuqlar, kelgusi takrorlar prognozi va har bir deck bo'yicha natijalar."
+    }
+  },
+  "audience": {
+    "eyebrow": "Kimlar uchun",
+    "title": "Eslab qolish kerak bo'lgan har bir kishi uchun",
+    "languages": {
+      "title": "Til o'rganuvchilar",
+      "text": "IELTS, CEFR yoki shunchaki kundalik so'zlar: talaffuzni eshiting va so'z boyligini har kuni oshiring."
+    },
+    "exams": {
+      "title": "Abituriyentlar",
+      "text": "Tarix sanalari, formulalar, atamalar: imtihongacha hammasini bosqichma-bosqich takrorlang."
+    },
+    "students": {
+      "title": "Talabalar",
+      "text": "Tibbiyot, huquq yoki dasturlash: katta hajmdagi atama va ta'riflarni tartib bilan yodlang."
+    },
+    "everyone": {
+      "title": "Qiziquvchanlar",
+      "text": "Poytaxtlar, kitobdagi iqtiboslar yoki yangi bilimlar: o'rganganingiz unutilib ketmaydi."
     }
   },
   "steps": {
+    "eyebrow": "3 qadam",
     "title": "Qanday ishlaydi",
     "one": {
       "title": "Karta yarating",
@@ -72,26 +176,43 @@
     }
   },
   "faq": {
+    "eyebrow": "Savollar",
     "title": "Ko'p beriladigan savollar",
     "free": {
       "q": "Mindstack bepulmi?",
-      "a": "Ha. Kartalar, takrorlash, import va qurilmalar orasida sinxronlash bepul."
+      "a": "Ha. Kartalar, takrorlash, import va qurilmalar orasida sinxronlash bepul. Reklama ham yo'q."
     },
     "srs": {
       "q": "Takrorlash usuli qanday ishlaydi?",
       "a": "Mindstack FSRS algoritmidan foydalanadi. U sizning javoblaringiz asosida har bir kartani qachon unutishingizni taxmin qiladi va kartani aynan shu paytdan oldin ko'rsatadi."
     },
+    "time": {
+      "q": "Kuniga qancha vaqt kerak?",
+      "a": "Ko'pchilik uchun 10–15 daqiqa. Ilova bugungi kartalar uchun taxminiy vaqtni ko'rsatadi, yangi kartalar sonini esa o'zingiz belgilaysiz."
+    },
     "offline": {
       "q": "Internet bo'lmasa ishlaydimi?",
       "a": "Ha. Barcha kartalar qurilmada saqlanadi, takrorlash internetsiz ishlaydi. Akkauntga kirgan bo'lsangiz, o'zgarishlar internet qaytganda sinxronlanadi."
     },
+    "install": {
+      "q": "Telefonga qanday o'rnataman?",
+      "a": "Ilovani brauzerda oching va «Bosh ekranga qo'shish» ni tanlang (iPhone'da Safari'ning «Ulashish» menyusida). Shundan keyin u oddiy ilovadek ochiladi va internetsiz ishlaydi."
+    },
     "anki": {
       "q": "Anki decklarimni ko'chira olamanmi?",
-      "a": "Ha. .apkg yoki .colpkg faylini tanlang: decklar, kartalar, rasmlar va xohlasangiz o'rganish tarixi ham ko'chadi."
+      "a": "Ha. .apkg yoki .colpkg faylini tanlang: decklar, kartalar, rasmlar va xohlasangiz o'rganish tarixi ham ko'chadi. Decklarni Anki uchun .apkg qilib eksport ham qilasiz."
     },
     "account": {
       "q": "Ro'yxatdan o'tish shartmi?",
-      "a": "Yo'q. Ilovani darhol ishlatishingiz mumkin. Akkaunt faqat kartalarni boshqa qurilmalar bilan sinxronlash uchun kerak."
+      "a": "Yo'q. Ilovani darhol ishlatishingiz mumkin. Akkaunt faqat kartalarni boshqa qurilmalar bilan sinxronlash va decklarni ulashish uchun kerak. Buning uchun foydalanuvchi nomi va parol yetarli, email so'ralmaydi."
+    },
+    "privacy": {
+      "q": "Ma'lumotlarim xavfsizmi?",
+      "a": "Kartalaringiz avvalo qurilmangizda turadi. Barcha decklar, kartalar va takrorlar tarixini istalgan payt bitta faylga yuklab olasiz, akkauntni esa sozlamalardan butunlay o'chirasiz."
+    },
+    "share": {
+      "q": "Decklarni boshqalar bilan ulasha olamanmi?",
+      "a": "Ha. Deck sozlamalarida havola yarating va uni yuboring. Havolani olgan kishi deckni o'z kolleksiyasiga nusxalaydi."
     },
     "languages": {
       "q": "Ilova qaysi tillarda?",
@@ -100,11 +221,15 @@
   },
   "cta": {
     "title": "Bugundan eslab qolishni boshlang",
-    "text": "Birinchi kartangizni bir daqiqada yarating.",
-    "button": "Bepul boshlash"
+    "text": "Birinchi kartangizni bir daqiqada yarating yoki tayyor deckdan boshlang.",
+    "button": "Bepul boshlash",
+    "secondary": "Tayyor decklar"
   },
   "footer": {
     "tagline": "Takrorlash orqali eslab qolish",
-    "app": "Ilova"
+    "product": "Mahsulot",
+    "app": "Ilova",
+    "library": "Tayyor decklar",
+    "language": "Til"
   }
 }
