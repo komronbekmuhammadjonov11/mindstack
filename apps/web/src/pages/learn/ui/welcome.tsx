@@ -1,9 +1,9 @@
-import { useNavigate } from "@tanstack/react-router";
-import { Plus } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { FileArchive, Library, Plus } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AddSampleDeckButton } from "@/features/deck/add-sample";
-import { Button } from "@/shared/ui/button";
+import { Button, buttonVariants } from "@/shared/ui/button";
 import { PageContent } from "@/shared/ui/page-content";
 import { TopBar } from "@/shared/ui/top-bar";
 
@@ -45,6 +45,29 @@ export function Welcome() {
           <AddSampleDeckButton
             onAdded={(deckId) => void navigate({ to: "/decks/$deckId", params: { deckId } })}
           />
+          {/* Other ways to start: ready-made decks, or a collection brought over from Anki. */}
+          <div className="grid gap-1">
+            <Link
+              to="/library"
+              className={buttonVariants({
+                variant: "ghost",
+                className: "h-11 w-full rounded-full text-muted-foreground",
+              })}
+            >
+              <Library />
+              {t("starterDecks.entry")}
+            </Link>
+            <Link
+              to="/import/anki"
+              className={buttonVariants({
+                variant: "ghost",
+                className: "h-11 w-full rounded-full text-muted-foreground",
+              })}
+            >
+              <FileArchive />
+              {t("ankiImport.entry")}
+            </Link>
+          </div>
         </div>
       </PageContent>
       <Suspense>{creating && <CreateDeckDialog open onOpenChange={setCreating} />}</Suspense>

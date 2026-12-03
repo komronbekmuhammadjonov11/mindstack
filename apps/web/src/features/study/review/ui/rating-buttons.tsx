@@ -32,7 +32,7 @@ export function RatingButtons({ card, scheduler, shownAt, disabled, onRate }: Ra
   const preview = scheduler.preview(card, shownAt);
 
   return (
-    <div className="grid grid-cols-4 gap-2">
+    <div className="grid animate-in grid-cols-4 gap-2 duration-200 fade-in-0 slide-in-from-bottom-1">
       {RATINGS.map((rating, index) => {
         const { value, unit } = describeInterval(shownAt, preview[rating].due);
         return (
@@ -43,7 +43,7 @@ export function RatingButtons({ card, scheduler, shownAt, disabled, onRate }: Ra
             onClick={() => onRate(rating)}
             aria-keyshortcuts={String(index + 1)}
             className={cn(
-              "flex h-16 flex-col items-center justify-center gap-0.5 rounded-2xl text-sm font-bold outline-none transition-[background-color,transform] focus-visible:ring-3 focus-visible:ring-ring active:scale-95 disabled:opacity-50",
+              "flex h-16 flex-col items-center justify-center gap-0.5 rounded-2xl text-sm font-bold outline-none transition-[background-color,scale] focus-visible:ring-3 focus-visible:ring-ring active:scale-95 disabled:opacity-50",
               STYLE[rating],
             )}
           >

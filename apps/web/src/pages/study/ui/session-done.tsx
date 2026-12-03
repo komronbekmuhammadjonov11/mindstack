@@ -30,7 +30,7 @@ export function SessionDone({
 
   return (
     <main className="flex flex-1 items-center justify-center px-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
-      <div className="flex w-full max-w-sm flex-col items-center gap-5 text-center">
+      <div className="flex w-full max-w-sm animate-in flex-col items-center gap-5 text-center duration-500 ease-out fade-in-0 zoom-in-95">
         <span className="flex size-16 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
           <PartyPopper className="size-8" />
         </span>

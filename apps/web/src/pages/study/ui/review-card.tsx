@@ -135,7 +135,8 @@ export function ReviewCard({ current, onRate, practice = false }: ReviewCardProp
             onPointerUp={onPointerEnd}
             onPointerCancel={onPointerEnd}
             className={cn(
-              "relative touch-pan-y",
+              // Each new card rises into place; the key on ReviewCard remounts it per card.
+              "relative animate-in touch-pan-y duration-300 ease-out fade-in-0 slide-in-from-bottom-2",
               dragStart.current === null && "transition-transform duration-200",
             )}
             style={{
@@ -207,12 +208,12 @@ export function ReviewCard({ current, onRate, practice = false }: ReviewCardProp
         <div className="mx-auto max-w-xl">
           {revealed ? (
             practice ? (
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid animate-in grid-cols-2 gap-2 duration-200 fade-in-0 slide-in-from-bottom-1">
                 <button
                   type="button"
                   onClick={() => rate(Rating.Again)}
                   aria-keyshortcuts="1"
-                  className="h-16 rounded-2xl bg-rose-500/10 text-base font-bold text-rose-700 transition-[background-color,transform] hover:bg-rose-500/20 active:scale-95 dark:text-rose-300"
+                  className="h-16 rounded-2xl bg-rose-500/10 text-base font-bold text-rose-700 transition-[background-color,scale] hover:bg-rose-500/20 active:scale-95 dark:text-rose-300"
                 >
                   {t("review.again")}
                 </button>
@@ -220,7 +221,7 @@ export function ReviewCard({ current, onRate, practice = false }: ReviewCardProp
                   type="button"
                   onClick={() => rate(Rating.Good)}
                   aria-keyshortcuts="Space"
-                  className="h-16 rounded-2xl bg-emerald-500/10 text-base font-bold text-emerald-700 transition-[background-color,transform] hover:bg-emerald-500/20 active:scale-95 dark:text-emerald-300"
+                  className="h-16 rounded-2xl bg-emerald-500/10 text-base font-bold text-emerald-700 transition-[background-color,scale] hover:bg-emerald-500/20 active:scale-95 dark:text-emerald-300"
                 >
                   {t("review.knewIt")}
                 </button>

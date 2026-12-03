@@ -34,4 +34,13 @@
   ::view-transition-new(root) {
     animation: none;
   }
+
+  /* Screens and cards appear without moving. Unlayered, so it wins over Tailwind utilities. */
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
 }
