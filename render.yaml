@@ -1,0 +1,33 @@
+# Render Blueprint for the API (Render → New → Blueprint → this repository).
+# The web app reaches it through the Cloudflare Worker, which forwards /api/* to this service.
+services:
+  - type: web
+    name: mindstack-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm turbo build --filter=@flashcard/api
+    # NODE_ENV is set here, not in envVars, so the build still installs devDependencies.
+    startCommand: NODE_ENV=production node apps/api/dist/main.js
+    healthCheckPath: /api/health
+    buildFilter:
+      paths:
+        - apps/api/**
+        - packages/shared/**
+        - package.json
+        - pnpm-lock.yaml
+        - tsconfig.base.json
+        - render.yaml
+    envVars:
+      - key: MIGRATE_ON_START
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      # Neon connection string (direct, not pooled), e.g. postgresql://...neon.tech/neondb?sslmode=require
+      - key: DATABASE_URL
+        sync: false
+      # The web app's address, e.g. https://mindstack.<account>.workers.dev
+      - key: CORS_ORIGINS
+        sync: false
+      - key: APP_URL
+        sync: false
