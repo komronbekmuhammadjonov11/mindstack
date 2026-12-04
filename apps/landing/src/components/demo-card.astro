@@ -8,6 +8,8 @@ interface Props {
 interface DemoCard {
   front: string;
   back: string;
+  /** Shown on the back with the answer, as in the app. */
+  image?: string;
 }
 
 const { t } = Astro.props;
@@ -31,7 +33,7 @@ const ratings = [
 ] as const;
 
 const face =
-  "demo-face flex min-h-60 flex-col items-center justify-center gap-3 rounded-3xl border bg-card p-6 text-center shadow-xl shadow-black/5";
+  "demo-face flex min-h-72 flex-col items-center justify-center gap-3 rounded-3xl border bg-card p-6 text-center shadow-xl shadow-black/5";
 ---
 
 <!--
@@ -57,6 +59,15 @@ const face =
         <div class={`${face} demo-back`} aria-live="polite">
           <span data-front-small class="text-sm text-muted-foreground">{first?.front}</span>
           <span class="h-px w-14 bg-border"></span>
+          <img
+            data-image
+            src={first?.image}
+            hidden={!first?.image}
+            alt=""
+            width="112"
+            height="112"
+            class="size-28 object-contain"
+          />
           <span data-back class="text-3xl font-semibold text-balance text-primary">{first?.back}</span>
         </div>
       </div>
@@ -103,7 +114,7 @@ const face =
     if (!demo) return;
     demo.toggleAttribute("data-ready", true);
 
-    const cards: { front: string; back: string }[] = JSON.parse(demo.dataset.cards ?? "[]");
+    const cards: { front: string; back: string; image?: string }[] = JSON.parse(demo.dataset.cards ?? "[]");
     const card = demo.querySelector<HTMLElement>("[data-card]");
     const flip = demo.querySelector<HTMLElement>("[data-flip]");
     const rateButtons = demo.querySelectorAll<HTMLButtonElement>("[data-rate]");
@@ -119,12 +130,16 @@ const face =
       card.classList.add("is-leaving");
       window.setTimeout(() => {
         index = (index + 1) % cards.length;
-        const { front = "", back = "" } = cards[index] ?? {};
+        const { front = "", back = "", image } = cards[index] ?? {};
         // Turn the card back to its front without animating, while it is invisible.
         flip.classList.add("is-instant");
         setRevealed(false);
         for (const el of demo.querySelectorAll("[data-front], [data-front-small]")) el.textContent = front;
         for (const el of demo.querySelectorAll("[data-back]")) el.textContent = back;
+        for (const el of demo.querySelectorAll<HTMLImageElement>("[data-image]")) {
+          el.hidden = !image;
+          if (image) el.src = image;
+        }
         card.classList.replace("is-leaving", "is-entering");
         void card.offsetWidth;
         flip.classList.remove("is-instant");

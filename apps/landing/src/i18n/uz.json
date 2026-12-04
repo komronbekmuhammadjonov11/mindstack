@@ -32,7 +32,8 @@
     "cards": [
       {
         "front": "apple",
-        "back": "olma"
+        "back": "olma",
+        "image": "/demo/apple.svg"
       },
       {
         "front": "Suvning kimyoviy formulasi",

@@ -30,7 +30,7 @@
     "hint": "Try it: reveal the answer and rate yourself",
     "show": "Show answer",
     "cards": [
-      { "front": "olma", "back": "apple" },
+      { "front": "olma", "back": "apple", "image": "/demo/apple.svg" },
       { "front": "Chemical formula of water", "back": "H₂O" },
       { "front": "Year Amir Temur was born", "back": "1336" },
       { "front": "Capital of Japan", "back": "Tokyo" }
