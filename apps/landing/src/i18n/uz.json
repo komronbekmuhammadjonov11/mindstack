@@ -4,6 +4,7 @@
     "description": "Internetsiz ishlaydigan bepul flash kartalar ilovasi. FSRS algoritmi har bir kartani unutish arafasida ko'rsatadi. Anki decklarini import qiling, telefon va kompyuterda o'rganing."
   },
   "header": {
+    "darkMode": "Qorong'i rejim",
     "language": "Til",
     "openApp": "Ilovani ochish",
     "menu": "Bo'limlar",

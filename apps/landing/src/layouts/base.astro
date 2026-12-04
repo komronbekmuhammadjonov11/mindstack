@@ -52,11 +52,37 @@ const OG_LOCALES: Record<Locale, string> = { uz: "uz_UZ", ru: "ru_RU", en: "en_U
       {
         const root = document.documentElement;
 
-        // Follows the device color scheme. Runs before first paint, so there is no flash.
+        // Light or dark: the visitor's choice from the header button, else the device color scheme.
+        // Runs before first paint, so there is no flash.
+        const MODE_KEY = "mindstack-mode";
         const dark = matchMedia("(prefers-color-scheme: dark)");
-        const syncTheme = () => root.classList.toggle("dark", dark.matches);
+        let mode = null;
+        try {
+          mode = localStorage.getItem(MODE_KEY);
+        } catch {
+          // Storage can be unavailable in private mode: the choice then lasts for this visit only.
+        }
+        const isDark = () => (mode ? mode === "dark" : dark.matches);
+        const syncTheme = () => {
+          root.classList.toggle("dark", isDark());
+          for (const button of document.querySelectorAll("[data-theme-toggle]")) {
+            button.setAttribute("aria-pressed", String(isDark()));
+          }
+        };
         syncTheme();
         dark.addEventListener("change", syncTheme);
+
+        // Choosing the device's own scheme forgets the choice, so the page follows the device again.
+        document.addEventListener("click", (event) => {
+          if (!event.target.closest?.("[data-theme-toggle]")) return;
+          const next = isDark() ? "light" : "dark";
+          mode = next === (dark.matches ? "dark" : "light") ? null : next;
+          try {
+            if (mode) localStorage.setItem(MODE_KEY, mode);
+            else localStorage.removeItem(MODE_KEY);
+          } catch {}
+          syncTheme();
+        });
 
         // Entrance animations only when the visitor allows motion; otherwise nothing is hidden.
         // A page swap replaces the <html> classes, so they play on the first page only.
@@ -85,6 +111,7 @@ const OG_LOCALES: Record<Locale, string> = { uz: "uz_UZ", ru: "ru_RU", en: "en_U
         addEventListener("scroll", syncHeader, { passive: true });
 
         document.addEventListener("astro:page-load", () => {
+          syncTheme();
           syncHeader();
           if (!observer || !root.classList.contains("motion")) return;
           for (const element of document.querySelectorAll("[data-reveal]")) observer.observe(element);

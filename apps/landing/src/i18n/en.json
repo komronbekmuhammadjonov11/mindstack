@@ -4,6 +4,7 @@
     "description": "A free flash card app that works offline. The FSRS algorithm shows each card right before you'd forget it. Import Anki decks and study on your phone and computer."
   },
   "header": {
+    "darkMode": "Dark mode",
     "language": "Language",
     "openApp": "Open the app",
     "menu": "Sections",

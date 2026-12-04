@@ -59,6 +59,18 @@ export const ICONS = {
   check: ["M20 6 9 17l-5-5"],
   arrowRight: ["M5 12h14", "m12 5 7 7-7 7"],
   chevronDown: ["m6 9 6 6 6-6"],
+  sun: [
+    "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
+    "M12 2v2",
+    "M12 20v2",
+    "m4.93 4.93 1.41 1.41",
+    "m17.66 17.66 1.41 1.41",
+    "M2 12h2",
+    "M20 12h2",
+    "m6.34 17.66-1.41 1.41",
+    "m19.07 4.93-1.41 1.41",
+  ],
+  moon: ["M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"],
 } as const satisfies Record<string, readonly string[]>;
 
 export type IconName = keyof typeof ICONS;

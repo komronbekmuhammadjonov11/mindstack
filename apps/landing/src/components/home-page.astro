@@ -110,6 +110,16 @@ const structuredData = [
         }
       </nav>
       <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-theme-toggle
+          aria-label={t("header.darkMode")}
+          title={t("header.darkMode")}
+          class="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <Icon name="moon" class="size-4.5 dark:hidden" />
+          <Icon name="sun" class="hidden size-4.5 dark:block" />
+        </button>
         <nav aria-label={t("header.language")} class="flex rounded-lg bg-muted p-0.5 text-sm">
           {
             LOCALES.map((code) => (
