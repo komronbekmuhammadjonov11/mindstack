@@ -8,7 +8,7 @@ interface Props {
 interface DemoCard {
   front: string;
   back: string;
-  /** Shown on the back with the answer, as in the app. */
+  /** Shown on both faces, so the picture is visible before the card is turned. */
   image?: string;
 }
 
@@ -54,6 +54,15 @@ const face =
       <div data-flip class="demo-flip grid">
         <button type="button" data-show class={`${face} cursor-pointer outline-none focus-visible:ring-3 focus-visible:ring-ring`}>
           <span class="text-xs font-medium tracking-wide text-muted-foreground uppercase">?</span>
+          <img
+            data-image
+            src={first?.image}
+            hidden={!first?.image}
+            alt=""
+            width="128"
+            height="128"
+            class="size-32 object-contain"
+          />
           <span data-front class="text-2xl font-semibold text-balance">{first?.front}</span>
         </button>
         <div class={`${face} demo-back`} aria-live="polite">
